@@ -12,7 +12,7 @@ use craft_anything_engine::tools::web_common::decode_png;
 use craft_anything_engine::workspace::Claim;
 
 /// What every game brief asks for, so its numbers can be measured in play.
-pub const PROBE_CONTRACT: &str = "For each number in app/mechanics.json that shows on screen (movement speed, jump height, fire rate), add a \"probe\" saying how to see it: {\"name\": \"walk speed\", \"value\": 4.5, \"unit\": \"m/s\", \"probe\": {\"measure\": \"speed_across\", \"key\": \"right\", \"hold_ms\": 1500, \"before\": [\"enter\"], \"pixels_per_unit\": 32}}. measure is speed_across, speed_down, rise (a jump's height) or rate (flashes a second while the key is held, such as shots); key is held while the window is pictured every 100 ms; before are keys tapped first to get into play; pixels_per_unit is how many pixels one unit covers at the window's starting size. Craft Anything plays the build that way after each build, and a measured value more than 25% off the sheet doesn't pass. Keep the view still while the player moves when you can: a camera that scrolls with the player can't be measured.";
+pub const PROBE_CONTRACT: &str = "For each number in app/mechanics.json that shows on screen (movement speed, jump height, fire rate), add a \"probe\" saying how to see it: {\"name\": \"walk speed\", \"value\": 4.5, \"unit\": \"m/s\", \"probe\": {\"measure\": \"speed_across\", \"key\": \"right\", \"hold_ms\": 1500, \"before\": [\"enter\"], \"pixels_per_unit\": 32}}. measure is speed_across, speed_down, rise (a jump's height) or rate (flashes a second while the key is held, such as shots); key is held while the window is pictured every 100 ms; before are keys tapped first to get into play; pixels_per_unit is how many pixels one unit covers at the window's starting size. Craft Anything plays the build that way after each build (at most six probes a round), and a measured value more than 25% off the sheet doesn't pass. Keep the view still while the player moves when you can: a camera that scrolls with the player can't be measured.";
 
 /// At most this many probes are played in one round; each starts the build once.
 const MAX_PROBES: usize = 6;
@@ -59,7 +59,7 @@ impl Check for BehaviourCheck {
             });
         }
         let dir = cx.ws.checks_dir().join(format!("round-{round}")).join("behaviour");
-        let play = |name: &str, script: Value| -> Result<Vec<Frame>, String> {
+        let play = |name: &str, script: Value| -> Result<(Vec<Frame>, bool), String> {
             let frames_dir = dir.join(name);
             std::fs::create_dir_all(&frames_dir).map_err(|e| e.to_string())?;
             let request = capture_request(&app, &program, &args, &frames_dir, false, craft_anything_platform::which::which)
@@ -73,29 +73,42 @@ impl Check for BehaviourCheck {
         };
         let mut claims = Vec::new();
         let mut notes = Vec::new();
-        let answered = match play("answers", answers_script()) {
-            Ok(frames) => answers(&frames),
-            Err(why) => Err(format!("it couldn't be played: {why}")),
-        };
-        claims.push(match &answered {
-            Ok(detail) => Claim::new("In play, the game answers keys and a click", true, detail.clone()),
-            Err(why) => Claim::new("In play, the game answers keys and a click", false, why.clone()),
-        });
         let mut unknowns = Vec::new();
+        let answered = match play("answers", answers_script()) {
+            Ok((frames, focused)) => answers(&frames).map_err(|why| (why, focused)),
+            Err(why) => Err((format!("it couldn't be played: {why}"), true)),
+        };
+        // Input that may not have reached the window says nothing about the build.
+        let answered = match answered {
+            Err((why, false)) => {
+                unknowns.push(format!("The game's window didn't take the focus, so the input may not have reached it: {why}"));
+                None
+            }
+            other => Some(other.map_err(|(why, _)| why)),
+        };
+        if let Some(a) = &answered {
+            claims.push(match a {
+                Ok(detail) => Claim::new("In play, the game answers keys and a click", true, detail.clone()),
+                Err(why) => Claim::new("In play, the game answers keys and a click", false, why.clone()),
+            });
+        }
         let sheet = mechanics::read(&cx.ws.mechanics_path()).ok();
-        let probed: Vec<(&Mechanic, f64, &Probe)> = sheet
+        let mut probed: Vec<(&Mechanic, f64, &Probe)> = sheet
             .iter()
             .flat_map(|s| &s.values)
             .filter_map(|m| match (&m.value, &m.probe) {
                 (MechanicValue::Number(v), Some(p)) => Some((m, *v, p)),
                 _ => None,
             })
-            .take(MAX_PROBES)
             .collect();
+        for (m, _, _) in probed.iter().skip(MAX_PROBES) {
+            unknowns.push(format!("{} wasn't measured in play: at most {MAX_PROBES} probes are played a round.", m.name));
+        }
+        probed.truncate(MAX_PROBES);
         let mut measured_ok = true;
         for (i, (m, value, probe)) in probed.iter().enumerate() {
             let title = format!("In play, {} is {} as app/mechanics.json says", m.name, with_unit(*value, &m.unit));
-            let measured = probe_script(probe).and_then(|script| play(&format!("probe-{}", i + 1), script)).and_then(|f| measure(&f, probe));
+            let measured = probe_script(probe).and_then(|script| play(&format!("probe-{}", i + 1), script)).and_then(|(f, _)| measure(&f, probe));
             match measured {
                 Ok((got, pictures)) => {
                     let ok = within(got, *value, probe.tolerance.unwrap_or(0.25));
@@ -108,21 +121,24 @@ impl Check for BehaviourCheck {
                 }
             }
         }
-        let passed = answered.is_ok() && measured_ok;
+        let passed = answered.as_ref().is_none_or(Result::is_ok) && measured_ok;
         match &answered {
-            Ok(detail) => notes.push(format!("Played with scripted input, the game answers keys and a click ({detail}).")),
-            Err(why) => notes.push(format!("Played with scripted input, the game doesn't answer keys or a click: {why}. Make the player respond to the arrow keys, space, enter and the mouse.")),
+            Some(Ok(detail)) => notes.push(format!("Played with scripted input, the game answers keys and a click ({detail}).")),
+            Some(Err(why)) => notes.push(format!("Played with scripted input, the game doesn't answer keys or a click: {why}. Make the player respond to the arrow keys, space, enter and the mouse.")),
+            None => notes.push("Whether the game answers keys and a click couldn't be seen: its window didn't take the focus.".into()),
         }
         let off: Vec<String> =
-            claims.iter().skip(1).filter(|c| !c.passed && !c.detail.starts_with("couldn't")).map(|c| format!("{} ({})", c.title, c.detail)).collect();
+            claims.iter().skip(usize::from(answered.is_some())).filter(|c| !c.passed && !c.detail.starts_with("couldn't")).map(|c| format!("{} ({})", c.title, c.detail)).collect();
         if !off.is_empty() {
             notes.push(format!("Measured in play, these values don't match app/mechanics.json: {}.", off.join("; ")));
         }
         if probed.is_empty() {
             notes.push(format!("No value in app/mechanics.json has a probe, so none was measured in play. {PROBE_CONTRACT}"));
             unknowns.push("No mechanics value was measured in play.".into());
-        } else if !unknowns.is_empty() {
-            notes.push(format!("{} of {} probes couldn't be measured.", unknowns.len(), probed.len()));
+        }
+        let unmeasured = claims.iter().filter(|c| c.detail.starts_with("couldn't")).count();
+        if unmeasured > 0 {
+            notes.push(format!("{unmeasured} of {} probes couldn't be measured.", probed.len()));
         }
         let artifacts = dir.strip_prefix(&cx.ws.root).ok().map(Path::to_path_buf).filter(|_| dir.is_dir()).into_iter().collect();
         Ok(CheckResult { artifacts, claims, unknowns, ..CheckResult::new(self.id(), round, passed, notes.join(" ")) })
@@ -140,20 +156,22 @@ fn within(got: f64, want: f64, tolerance: f64) -> bool {
     (got - want).abs() <= tolerance.clamp(0.0, 1.0) * want.abs().max(f64::EPSILON)
 }
 
-/// Two still pictures half a second apart (how much it changes by itself), then keys and a click
-/// and a picture after them.
+/// A click to give the window the focus (on Windows nothing else does), two still pictures at
+/// least as far apart as the input then takes (how much it changes by itself), then keys and a
+/// click and a picture after them.
 fn answers_script() -> Value {
     json!([
-        {"wait_ms": 500}, {"picture": true},
+        {"click": [-1, -1]}, {"wait_ms": 300}, {"picture": true},
+        {"wait_ms": 1500}, {"picture": true},
         {"key": "enter"}, {"key": "right", "hold_ms": 400}, {"key": "left", "hold_ms": 400}, {"key": "up"}, {"key": "space"},
         {"click": [-1, -1]}, {"wait_ms": 300}, {"picture": true}
     ])
 }
 
-/// Whether the picture changed more after input than by itself: frames are the first picture, the
-/// idle one and the one after input.
+/// Whether the picture changed more after input than by itself: frames are the picture before
+/// the script, the one after the first click, the idle one and the one after input.
 fn answers(frames: &[Frame]) -> Result<String, String> {
-    let [first, idle, .., after] = frames else { return Err("the pictures weren't taken".into()) };
+    let [_, first, idle, .., after] = frames else { return Err("the pictures weren't taken".into()) };
     let (Some(on_its_own), Some(input)) = (motion::change(&first.image, &idle.image), motion::change(&idle.image, &after.image)) else {
         return Err("the window changed size during play".into());
     };
@@ -172,7 +190,9 @@ fn probe_script(p: &Probe) -> Result<Value, String> {
     if !craft_anything_platform::input::key_known(&p.key) || p.before.iter().any(|k| !craft_anything_platform::input::key_known(k)) {
         return Err(format!("the probe names a key scripted input doesn't know ({})", p.key));
     }
-    let mut steps: Vec<Value> = p.before.iter().take(10).flat_map(|k| [json!({"key": k}), json!({"wait_ms": 300})]).collect();
+    // A click first gives the window the focus (on Windows nothing else does).
+    let mut steps = vec![json!({"click": [-1, -1]}), json!({"wait_ms": 300})];
+    steps.extend(p.before.iter().take(10).flat_map(|k| [json!({"key": k}), json!({"wait_ms": 300})]));
     steps.push(json!({"picture": true}));
     steps.push(json!({"down": p.key}));
     for _ in 0..hold / EVERY_MS {
@@ -190,14 +210,12 @@ fn probe_script(p: &Probe) -> Result<Value, String> {
 }
 
 /// The value a probe reads from its pictures, in the sheet's units, and how many pictures it read.
-/// The first picture is the program before the script; the probe's own start after the taps.
+/// The first picture is the program before the script; the probe's own start after the taps is
+/// the second, and a picture the tool adds after the script isn't read.
 fn measure(frames: &[Frame], p: &Probe) -> Result<(f64, usize), String> {
-    let start = frames.len().saturating_sub(
-        frames
-            .len()
-            .min(1 + (p.hold_ms.unwrap_or(HOLD_MS.0).clamp(EVERY_MS * 3, HOLD_MS.1) / EVERY_MS) as usize + if p.measure == Measure::Rise { 8 } else { 0 }),
-    );
-    let played = frames.get(start..).unwrap_or_default();
+    let count = 1 + (p.hold_ms.unwrap_or(HOLD_MS.0).clamp(EVERY_MS * 3, HOLD_MS.1) / EVERY_MS) as usize + if p.measure == Measure::Rise { 8 } else { 0 };
+    let played = frames.get(1..).unwrap_or_default();
+    let played = &played[..count.min(played.len())];
     let per_unit = p.pixels_per_unit.filter(|n| n.is_finite() && *n > 0.0).unwrap_or(1.0);
     let read = match p.measure {
         Measure::SpeedAcross => motion::speed(played, Axis::Across).map(|v| v / per_unit),
@@ -208,8 +226,10 @@ fn measure(frames: &[Frame], p: &Probe) -> Result<(f64, usize), String> {
     read.map(|v| (v, played.len())).ok_or_else(|| "nothing moved on its own over a still view in the pictures".into())
 }
 
-/// The pictures a capture saved, with when each was taken (`result.input.frames`).
-fn frames(evidence: &Value) -> Result<Vec<Frame>, String> {
+/// The pictures a capture saved, with when each was taken (`result.input.frames`), and whether
+/// the window took the focus (`result.input.focused`).
+fn frames(evidence: &Value) -> Result<(Vec<Frame>, bool), String> {
+    let focused = evidence.pointer("/result/input/focused").and_then(Value::as_bool).unwrap_or(true);
     let listed = evidence.pointer("/result/input/frames").and_then(Value::as_array).ok_or("the window was pictured but the script took no pictures")?;
     listed
         .iter()
@@ -219,6 +239,7 @@ fn frames(evidence: &Value) -> Result<Vec<Frame>, String> {
             Ok(Frame { at_ms: f.get("at_ms").and_then(Value::as_u64).unwrap_or(0), image })
         })
         .collect::<Result<Vec<_>, &str>>()
+        .map(|f| (f, focused))
         .map_err(str::to_string)
 }
 
@@ -243,11 +264,11 @@ mod tests {
 
     #[test]
     fn input_counts_only_when_it_changes_more_than_idle() {
-        let still = [frame(0, Some((10, 10))), frame(500, Some((10, 10))), frame(1500, Some((60, 40)))];
+        let still = [frame(0, None), frame(300, Some((10, 10))), frame(1800, Some((10, 10))), frame(3000, Some((60, 40)))];
         assert!(answers(&still).is_ok(), "a still game that moves on input answers");
-        let busy = [frame(0, Some((10, 10))), frame(500, Some((60, 40))), frame(1500, Some((10, 10)))];
+        let busy = [frame(0, None), frame(300, Some((10, 10))), frame(1800, Some((60, 40))), frame(3000, Some((10, 10)))];
         assert!(answers(&busy).unwrap_err().contains("on its own"), "a game that changes as much by itself proves nothing");
-        let dead = [frame(0, None), frame(500, None), frame(1500, None)];
+        let dead = [frame(0, None), frame(300, None), frame(1800, None), frame(3000, None)];
         assert!(answers(&dead).is_err(), "nothing changed");
     }
 
@@ -261,10 +282,15 @@ mod tests {
         let (got, pictures) = measure(&frames, &p).unwrap();
         assert!(within(got, 25.0, 0.1), "{got}");
         assert_eq!(pictures, 11, "the picture before the script isn't read");
+        // The tool adds a picture after the script when its last step isn't one; it isn't read.
+        frames.push(frame(2200, Some((100, 80))));
+        let (again, pictures) = measure(&frames, &p).unwrap();
+        assert!(within(again, got, 0.01) && pictures == 11, "the picture after the key is let go isn't read: {again}");
         assert!(!within(got, 40.0, 0.25), "a sheet value far off doesn't match");
         let script = probe_script(&p).unwrap();
         let pictures_taken = script.as_array().unwrap().iter().filter(|s| s.get("picture").is_some()).count();
         assert_eq!(pictures_taken, 11, "one still picture and one each 100 ms while held");
+        assert!(script.as_array().unwrap().first().is_some_and(|s| s.get("click").is_some()), "a click first gives the window the focus");
         let bad: Probe = serde_json::from_value(json!({"measure": "rate", "key": "fire"})).unwrap();
         assert!(probe_script(&bad).is_err());
     }

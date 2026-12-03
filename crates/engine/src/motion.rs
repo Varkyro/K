@@ -47,14 +47,19 @@ pub struct Frame {
     pub image: Image,
 }
 
+/// The centre of what changed from `a` to `b`, when one thing moved.
+fn moved(a: &Image, b: &Image) -> Option<(f64, f64)> {
+    let c = change(a, b)?;
+    c.centre.filter(|_| c.fraction >= QUIET && c.fraction <= WHOLE_VIEW)
+}
+
 /// Where the moving thing was, between each two pictures: (seconds, x, y).
 fn track(frames: &[Frame]) -> Vec<(f64, f64, f64)> {
     frames
         .windows(2)
         .filter_map(|pair| {
             let [a, b] = pair else { return None };
-            let c = change(&a.image, &b.image)?;
-            let (x, y) = c.centre.filter(|_| c.fraction >= QUIET && c.fraction <= WHOLE_VIEW)?;
+            let (x, y) = moved(&a.image, &b.image)?;
             Some(((a.at_ms + b.at_ms) as f64 / 2000.0, x, y))
         })
         .collect()
@@ -81,35 +86,48 @@ pub fn speed(frames: &[Frame], axis: Axis) -> Option<f64> {
     (var > 0.0).then(|| (points.iter().map(|(t, v)| (t - mt) * (v - mv)).sum::<f64>() / var).abs())
 }
 
-/// How far the moving thing rose above where it started, in pixels. `None` without at least
-/// three places.
+/// How far the moving thing rose above where it stood in the first picture, in pixels. `None`
+/// without at least three places.
+///
+/// Against the first picture, what changed is the thing where it started and where it is now,
+/// so the centre of the change lies halfway between the two. Two such centres and the centre of
+/// the change between their own pictures give where it started.
 pub fn rise(frames: &[Frame]) -> Option<f64> {
-    let points = track(frames);
-    let start = points.first()?.2;
-    if points.len() < 3 {
+    let (still, rest) = frames.split_first()?;
+    let from_still: Vec<Option<f64>> = rest.iter().map(|f| moved(&still.image, &f.image).map(|c| c.1)).collect();
+    let mut starts: Vec<f64> = rest
+        .windows(2)
+        .zip(from_still.windows(2))
+        .filter_map(|(pair, c)| {
+            let ([a, b], [Some(ca), Some(cb)]) = (pair, c) else { return None };
+            Some(ca + cb - moved(&a.image, &b.image)?.1)
+        })
+        .collect();
+    if from_still.iter().flatten().count() < 3 || starts.is_empty() {
         return None;
     }
-    Some(points.iter().map(|(_, _, y)| start - y).fold(0.0, f64::max))
+    starts.sort_by(f64::total_cmp);
+    let start = starts[starts.len() / 2];
+    Some(from_still.iter().flatten().map(|c| 2.0 * (start - c)).fold(0.0, f64::max))
 }
 
 /// How often the picture changes after being still, a second: shots fired, flashes, blinks.
 /// `None` over less than half a second.
+///
+/// A change is counted when the picture starts changing after a still pair, and when it leaves
+/// the first picture's look after matching it; the larger count is the rate. The second reads a
+/// flash shown every other picture, where no pair is ever still.
 pub fn rate(frames: &[Frame]) -> Option<f64> {
-    let secs = (frames.last()?.at_ms.saturating_sub(frames.first()?.at_ms)) as f64 / 1000.0;
+    let first = frames.first()?;
+    let secs = (frames.last()?.at_ms.saturating_sub(first.at_ms)) as f64 / 1000.0;
     if secs < 0.5 {
         return None;
     }
-    let mut quiet = true;
-    let mut bursts = 0u32;
-    for pair in frames.windows(2) {
-        let [a, b] = pair else { continue };
-        let active = change(&a.image, &b.image).is_some_and(|c| c.fraction >= QUIET);
-        if active && quiet {
-            bursts += 1;
-        }
-        quiet = !active;
-    }
-    Some(f64::from(bursts) / secs)
+    let active = |a: &Image, b: &Image| change(a, b).is_some_and(|c| c.fraction >= QUIET);
+    let onsets = |on: &[bool]| on.windows(2).filter(|w| !w[0] && w[1]).count() + usize::from(on.first() == Some(&true));
+    let between: Vec<bool> = frames.windows(2).map(|p| active(&p[0].image, &p[1].image)).collect();
+    let away: Vec<bool> = frames.iter().map(|f| active(&first.image, &f.image)).collect();
+    Some(onsets(&between).max(onsets(&away)) as f64 / secs)
 }
 
 #[cfg(test)]
@@ -148,6 +166,10 @@ mod tests {
         let frames: Vec<Frame> = ys.iter().enumerate().map(|(i, y)| Frame { at_ms: i as u64 * 50, image: square(70, *y) }).collect();
         let height = rise(&frames).unwrap();
         assert!(height > 25.0 && height < 40.0, "it rose about 34 px: {height}");
+        // A quick jump, where one picture's step is as large as the square.
+        let quick: Vec<Frame> = [90, 60, 50, 60, 90].iter().enumerate().map(|(i, y)| Frame { at_ms: i as u64 * 100, image: square(70, *y) }).collect();
+        let height = rise(&quick).unwrap();
+        assert!((height - 40.0).abs() < 4.0, "it rose 40 px from where it stood: {height}");
         let scrolled: Vec<Frame> =
             (0..6u8).map(|i| Frame { at_ms: u64::from(i) * 100, image: Image { width: W, height: H, rgba: vec![i * 40; (W * H * 4) as usize] } }).collect();
         assert_eq!(speed(&scrolled, Axis::Across), None, "the whole picture changing isn't one thing moving");
@@ -159,6 +181,10 @@ mod tests {
         let frames: Vec<Frame> = (0..21).map(|i| Frame { at_ms: i * 100, image: if i % 4 == 1 { square(30, 30) } else { square(200, 200) } }).collect();
         let r = rate(&frames).unwrap();
         assert!((r - 2.5).abs() < 0.3, "{r}");
+        // Shown every other picture: no two pictures in a row are the same.
+        let every_other: Vec<Frame> = (0..21).map(|i| Frame { at_ms: i * 100, image: if i % 2 == 1 { square(30, 30) } else { square(200, 200) } }).collect();
+        let fast = rate(&every_other).unwrap();
+        assert!((fast - 5.0).abs() < 0.5, "{fast}");
         assert_eq!(rate(&frames[..3]), None, "too short to say");
         assert_eq!(change(&square(0, 0), &Image { width: 1, height: 1, rgba: vec![0; 4] }), None, "different sizes don't compare");
     }

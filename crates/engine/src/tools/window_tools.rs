@@ -41,7 +41,11 @@ pub fn specs() -> Vec<ToolSpec> {
         summary: "Start a program (an app or a game), wait for its window, take a picture of it and close the program (Windows, macOS, and Linux with an X display). Optionally save the PNG to `output`, and the UI tree of its windows (as runtime_ui_read reads it; Windows and macOS) to `ui_tree` as JSON. With `input`, it then plays a short script on the window (keys tapped, held, pressed and released, text typed, the mouse moved and clicked, waits) and takes a picture at each `picture` step and at the end, saved to `frames_dir`; each picture says how much it differs from the first. Scripted input goes to the focused window, so the program's window is brought to the front first (on Windows, click inside it). It runs the program, so it needs consent.",
         beginner: "Opens a program for a few seconds and takes a picture of its window.",
         toolset: Toolset::Runtime,
-        effects: Effects::LAUNCHES_PROCESS.union(Effects::EXECUTES_FOREIGN_CODE).union(Effects::WRITES_FILESYSTEM).union(Effects::MUTATES_SESSION),
+        effects: Effects::LAUNCHES_PROCESS
+            .union(Effects::EXECUTES_FOREIGN_CODE)
+            .union(Effects::WRITES_FILESYSTEM)
+            .union(Effects::MUTATES_SESSION)
+            .union(Effects::CHANGES_UI_STATE),
         requires: Requires::Nothing,
         input_schema: schema_of::<CaptureParams>,
         run: native_window_capture,
@@ -389,7 +393,15 @@ fn native_window_capture(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
     let taken = match (&shot, input.as_mut()) {
         (Ok((owner, first)), Some(input)) => {
             let focused = craft_anything_platform::window::focus(*owner, name.as_deref());
-            Some(play(ctx, input, &script, *owner, name.as_deref(), first, || !running.is_finished()).map(|t| (focused, t)))
+            // Input goes to the focused window: without the focus it could land in another
+            // program, unless the script clicks inside this one first.
+            let clicks_first = matches!(script.iter().find(|s| matches!(s, Planned::Send(_))), Some(Planned::Send(Do::Click(..))));
+            Some(if focused || clicks_first {
+                play(ctx, input, &script, *owner, name.as_deref(), first, || !running.is_finished()).map(|t| (focused, t))
+            } else {
+                Err(ToolError::new(ErrorCode::FeatureMissing, "The program's window couldn't be given the focus, so no input was sent.")
+                    .with_remediation("Start the script with a click inside the window, which gives it the focus."))
+            })
         }
         _ => None,
     };

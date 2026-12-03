@@ -105,12 +105,10 @@ fn is_named(owner: &str, want: &str) -> bool {
     })
 }
 
-/// Picture the largest visible window that belongs to `pid`, or (when none does, as with a
-/// launcher that starts the real program) to a process whose name matches `app_name`.
+/// The windows as [`choose`] weighs them.
 #[cfg(any(windows, target_os = "macos"))]
-pub fn capture_window(pid: u32, app_name: Option<&str>) -> Result<WindowShot, ToolError> {
-    let windows = xcap::Window::all().map_err(|e| ToolError::new(ErrorCode::FeatureMissing, format!("Can't list windows on this computer: {e}")))?;
-    let candidates: Vec<Candidate> = windows
+fn candidates(windows: &[xcap::Window]) -> Vec<Candidate> {
+    windows
         .iter()
         .map(|w| Candidate {
             pid: w.pid().ok(),
@@ -119,8 +117,15 @@ pub fn capture_window(pid: u32, app_name: Option<&str>) -> Result<WindowShot, To
             height: w.height().unwrap_or(0),
             shown: !w.is_minimized().unwrap_or(true),
         })
-        .collect();
-    let w = choose(&candidates, pid, app_name).and_then(|i| windows.get(i)).ok_or_else(no_window)?;
+        .collect()
+}
+
+/// Picture the largest visible window that belongs to `pid`, or (when none does, as with a
+/// launcher that starts the real program) to a process whose name matches `app_name`.
+#[cfg(any(windows, target_os = "macos"))]
+pub fn capture_window(pid: u32, app_name: Option<&str>) -> Result<WindowShot, ToolError> {
+    let windows = xcap::Window::all().map_err(|e| ToolError::new(ErrorCode::FeatureMissing, format!("Can't list windows on this computer: {e}")))?;
+    let w = choose(&candidates(&windows), pid, app_name).and_then(|i| windows.get(i)).ok_or_else(no_window)?;
     let img = w.capture_image().map_err(|e| ToolError::new(ErrorCode::ProgramFailed, format!("Couldn't picture the window: {e}")))?;
     Ok(WindowShot {
         title: w.title().unwrap_or_default(),
@@ -163,8 +168,10 @@ pub fn focus(pid: u32, app_name: Option<&str>) -> bool {
     return x11::focus(pid, app_name);
     #[cfg(target_os = "macos")]
     {
-        let _ = app_name;
-        return bring_to_front(pid);
+        // The app whose window would be pictured: `pid`'s own, or the named program's.
+        let windows = xcap::Window::all().unwrap_or_default();
+        let owner = choose(&candidates(&windows), pid, app_name).and_then(|i| windows.get(i)).and_then(|w| w.pid().ok());
+        owner.is_some_and(bring_to_front)
     }
     #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     {

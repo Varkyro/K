@@ -124,10 +124,12 @@ pub(super) fn focus(pid: u32, app_name: Option<&str>) -> bool {
     };
     // Source 2: a pager or tool acting for the person, which window managers honour.
     let ask = ClientMessageEvent::new(32, id, active, [2, x11rb::CURRENT_TIME, 0, 0, 0]);
-    let sent = conn.send_event(false, screen.root, EventMask::SUBSTRUCTURE_REDIRECT | EventMask::SUBSTRUCTURE_NOTIFY, ask).is_ok();
-    let raised = conn.configure_window(id, &ConfigureWindowAux::new().stack_mode(StackMode::ABOVE)).is_ok();
-    let focused = conn.set_input_focus(InputFocus::PARENT, id, x11rb::CURRENT_TIME).is_ok();
-    conn.flush().is_ok() && sent && raised && focused
+    // Each request is checked: the X server reports a refusal (a window that can't take the
+    // focus) only when asked.
+    let sent = conn.send_event(false, screen.root, EventMask::SUBSTRUCTURE_REDIRECT | EventMask::SUBSTRUCTURE_NOTIFY, ask).is_ok_and(|c| c.check().is_ok());
+    let raised = conn.configure_window(id, &ConfigureWindowAux::new().stack_mode(StackMode::ABOVE)).is_ok_and(|c| c.check().is_ok());
+    let focused = conn.set_input_focus(InputFocus::PARENT, id, x11rb::CURRENT_TIME).is_ok_and(|c| c.check().is_ok());
+    sent && raised && focused
 }
 
 pub(super) fn capture(pid: u32, app_name: Option<&str>) -> Result<WindowShot, ToolError> {
