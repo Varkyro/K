@@ -22,6 +22,9 @@ pub fn unsupported() -> ToolError {
 pub struct WindowShot {
     pub title: String,
     pub app: String,
+    /// Where the pictured part's top-left corner is on the screen.
+    pub x: i32,
+    pub y: i32,
     pub width: u32,
     pub height: u32,
     pub rgba: Vec<u8>,
@@ -122,6 +125,8 @@ pub fn capture_window(pid: u32, app_name: Option<&str>) -> Result<WindowShot, To
     Ok(WindowShot {
         title: w.title().unwrap_or_default(),
         app: w.app_name().unwrap_or_default(),
+        x: w.x().unwrap_or(0),
+        y: w.y().unwrap_or(0),
         width: img.width(),
         height: img.height(),
         rgba: img.into_raw(),
@@ -146,6 +151,24 @@ pub fn bring_to_front(pid: u32) -> bool {
     #[cfg(not(target_os = "macos"))]
     {
         let _ = pid;
+        false
+    }
+}
+
+/// Give the window of `pid` (or, as [`capture_window`] finds it, of a program named `app_name`)
+/// the keyboard focus, so scripted input reaches it. False when it couldn't be asked: Windows,
+/// where a click inside the window gives it the focus instead, or no such window.
+pub fn focus(pid: u32, app_name: Option<&str>) -> bool {
+    #[cfg(target_os = "linux")]
+    return x11::focus(pid, app_name);
+    #[cfg(target_os = "macos")]
+    {
+        let _ = app_name;
+        return bring_to_front(pid);
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    {
+        let _ = (pid, app_name);
         false
     }
 }
