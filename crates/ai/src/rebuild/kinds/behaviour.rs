@@ -74,17 +74,20 @@ impl Check for BehaviourCheck {
         let mut claims = Vec::new();
         let mut notes = Vec::new();
         let mut unknowns = Vec::new();
+        // Only pictures of a focused window that show too little change fail the claim: a capture
+        // that failed, or input that may not have reached the window, says nothing about the build.
         let answered = match play("answers", answers_script()) {
-            Ok((frames, focused)) => answers(&frames).map_err(|why| (why, focused)),
-            Err(why) => Err((format!("it couldn't be played: {why}"), true)),
-        };
-        // Input that may not have reached the window says nothing about the build.
-        let answered = match answered {
-            Err((why, false)) => {
-                unknowns.push(format!("The game's window didn't take the focus, so the input may not have reached it: {why}"));
+            Ok((frames, focused)) => match answers(&frames) {
+                Err(why) if !focused => {
+                    unknowns.push(format!("The game's window didn't take the focus, so the input may not have reached it: {why}"));
+                    None
+                }
+                other => Some(other),
+            },
+            Err(why) => {
+                unknowns.push(format!("The game couldn't be pictured in play, so whether it answers input isn't known: {why}"));
                 None
             }
-            other => Some(other.map_err(|(why, _)| why)),
         };
         if let Some(a) = &answered {
             claims.push(match a {
@@ -108,7 +111,9 @@ impl Check for BehaviourCheck {
         let mut measured_ok = true;
         for (i, (m, value, probe)) in probed.iter().enumerate() {
             let title = format!("In play, {} is {} as app/mechanics.json says", m.name, with_unit(*value, &m.unit));
-            let measured = probe_script(probe).and_then(|script| play(&format!("probe-{}", i + 1), script)).and_then(|(f, _)| measure(&f, probe));
+            let measured = probe_script(probe).and_then(|script| play(&format!("probe-{}", i + 1), script)).and_then(|(f, focused)| {
+                if focused { measure(&f, probe) } else { Err("the window didn't take the focus, so the key may not have reached it".into()) }
+            });
             match measured {
                 Ok((got, pictures)) => {
                     let ok = within(got, *value, probe.tolerance.unwrap_or(0.25));
@@ -125,7 +130,7 @@ impl Check for BehaviourCheck {
         match &answered {
             Some(Ok(detail)) => notes.push(format!("Played with scripted input, the game answers keys and a click ({detail}).")),
             Some(Err(why)) => notes.push(format!("Played with scripted input, the game doesn't answer keys or a click: {why}. Make the player respond to the arrow keys, space, enter and the mouse.")),
-            None => notes.push("Whether the game answers keys and a click couldn't be seen: its window didn't take the focus.".into()),
+            None => notes.push("Whether the game answers keys and a click couldn't be seen (see unknowns).".into()),
         }
         let off: Vec<String> = claims
             .iter()

@@ -11,6 +11,9 @@ use crate::tools::web_common::Image;
 const NOISE: u8 = 24;
 /// A change over this share of the picture is the whole view moving, not one thing.
 const WHOLE_VIEW: f64 = 0.25;
+/// Estimates of where a rising thing started that differ by more than this many pixels don't
+/// describe one thing moving.
+const SAME_START: f64 = 1.0;
 /// A change under this share of the picture is quiet (nothing happened between two pictures).
 const QUIET: f64 = 0.0005;
 
@@ -108,6 +111,12 @@ pub fn rise(frames: &[Frame]) -> Option<f64> {
     }
     starts.sort_by(f64::total_cmp);
     let start = starts[starts.len() / 2];
+    // The halfway rule holds for a thing that moves clear of where it was, or overlaps it evenly;
+    // a lopsided shape overlapping itself breaks it, and its estimates of the start disagree.
+    let spread = starts.last()? - starts.first()?;
+    if spread > SAME_START {
+        return None;
+    }
     Some(from_still.iter().flatten().map(|c| 2.0 * (start - c)).fold(0.0, f64::max))
 }
 
@@ -123,10 +132,11 @@ pub fn rate(frames: &[Frame]) -> Option<f64> {
     if secs < 0.5 {
         return None;
     }
-    let active = |a: &Image, b: &Image| change(a, b).is_some_and(|c| c.fraction >= QUIET);
+    // Pictures that can't be compared (the window changed size) leave the rate unknown.
+    let active = |a: &Image, b: &Image| change(a, b).map(|c| c.fraction >= QUIET);
     let onsets = |on: &[bool]| on.windows(2).filter(|w| !w[0] && w[1]).count() + usize::from(on.first() == Some(&true));
-    let between: Vec<bool> = frames.windows(2).map(|p| active(&p[0].image, &p[1].image)).collect();
-    let away: Vec<bool> = frames.iter().map(|f| active(&first.image, &f.image)).collect();
+    let between: Vec<bool> = frames.windows(2).map(|p| active(&p[0].image, &p[1].image)).collect::<Option<_>>()?;
+    let away: Vec<bool> = frames.iter().map(|f| active(&first.image, &f.image)).collect::<Option<_>>()?;
     Some(onsets(&between).max(onsets(&away)) as f64 / secs)
 }
 
@@ -170,6 +180,23 @@ mod tests {
         let quick: Vec<Frame> = [90, 60, 50, 60, 90].iter().enumerate().map(|(i, y)| Frame { at_ms: i as u64 * 100, image: square(70, *y) }).collect();
         let height = rise(&quick).unwrap();
         assert!((height - 40.0).abs() < 4.0, "it rose 40 px from where it stood: {height}");
+        // A lopsided shape (a bar on a thin stem) that overlaps itself: read close to its 3 px, or
+        // not at all.
+        let tee = |y: u32| {
+            let mut img = square(200, 200);
+            for col in 70..78 {
+                let i = ((y * W + col) * 4) as usize;
+                img.rgba[i..i + 3].copy_from_slice(&[230, 230, 230]);
+            }
+            for row in y + 1..y + 16 {
+                let i = ((row * W + 73) * 4) as usize;
+                img.rgba[i..i + 3].copy_from_slice(&[230, 230, 230]);
+            }
+            img
+        };
+        let lopsided: Vec<Frame> = [90, 89, 88, 87, 88, 89, 90].iter().enumerate().map(|(i, y)| Frame { at_ms: i as u64 * 100, image: tee(*y) }).collect();
+        let read = rise(&lopsided);
+        assert!(read.is_none_or(|h| (h - 3.0).abs() <= 0.75), "a lopsided shape isn't misread: {read:?}");
         let scrolled: Vec<Frame> =
             (0..6u8).map(|i| Frame { at_ms: u64::from(i) * 100, image: Image { width: W, height: H, rgba: vec![i * 40; (W * H * 4) as usize] } }).collect();
         assert_eq!(speed(&scrolled, Axis::Across), None, "the whole picture changing isn't one thing moving");
@@ -186,6 +213,9 @@ mod tests {
         let fast = rate(&every_other).unwrap();
         assert!((fast - 5.0).abs() < 0.5, "{fast}");
         assert_eq!(rate(&frames[..3]), None, "too short to say");
+        let mut resized: Vec<Frame> = (0..6).map(|i| Frame { at_ms: i * 100, image: square(30, 30) }).collect();
+        resized[3].image = Image { width: 1, height: 1, rgba: vec![0; 4] };
+        assert_eq!(rate(&resized), None, "pictures of different sizes leave the rate unknown");
         assert_eq!(change(&square(0, 0), &Image { width: 1, height: 1, rgba: vec![0; 4] }), None, "different sizes don't compare");
     }
 }
