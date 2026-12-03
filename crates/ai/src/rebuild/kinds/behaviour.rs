@@ -127,8 +127,12 @@ impl Check for BehaviourCheck {
             Some(Err(why)) => notes.push(format!("Played with scripted input, the game doesn't answer keys or a click: {why}. Make the player respond to the arrow keys, space, enter and the mouse.")),
             None => notes.push("Whether the game answers keys and a click couldn't be seen: its window didn't take the focus.".into()),
         }
-        let off: Vec<String> =
-            claims.iter().skip(usize::from(answered.is_some())).filter(|c| !c.passed && !c.detail.starts_with("couldn't")).map(|c| format!("{} ({})", c.title, c.detail)).collect();
+        let off: Vec<String> = claims
+            .iter()
+            .skip(usize::from(answered.is_some()))
+            .filter(|c| !c.passed && !c.detail.starts_with("couldn't"))
+            .map(|c| format!("{} ({})", c.title, c.detail))
+            .collect();
         if !off.is_empty() {
             notes.push(format!("Measured in play, these values don't match app/mechanics.json: {}.", off.join("; ")));
         }
