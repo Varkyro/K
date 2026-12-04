@@ -77,13 +77,11 @@ impl Check for BehaviourCheck {
         // Only pictures of a focused window that show too little change fail the claim: a capture
         // that failed, or input that may not have reached the window, says nothing about the build.
         let answered = match play("answers", answers_script()) {
-            Ok((frames, focused)) => match answers(&frames) {
-                Err(why) if !focused => {
-                    unknowns.push(format!("The game's window didn't take the focus, so the input may not have reached it: {why}"));
-                    None
-                }
-                other => Some(other),
-            },
+            Ok((_, false)) => {
+                unknowns.push("The game's window wasn't confirmed to have the focus, so the input may not have reached it.".into());
+                None
+            }
+            Ok((frames, true)) => Some(answers(&frames)),
             Err(why) => {
                 unknowns.push(format!("The game couldn't be pictured in play, so whether it answers input isn't known: {why}"));
                 None
@@ -91,8 +89,8 @@ impl Check for BehaviourCheck {
         };
         if let Some(a) = &answered {
             claims.push(match a {
-                Ok(detail) => Claim::new("In play, the game answers keys and a click", true, detail.clone()),
-                Err(why) => Claim::new("In play, the game answers keys and a click", false, why.clone()),
+                Ok(detail) => Claim::new("In play, the picture changes more after keys and a click than on its own", true, detail.clone()),
+                Err(why) => Claim::new("In play, the picture changes more after keys and a click than on its own", false, why.clone()),
             });
         }
         let sheet = mechanics::read(&cx.ws.mechanics_path()).ok();
@@ -128,9 +126,11 @@ impl Check for BehaviourCheck {
         }
         let passed = answered.as_ref().is_none_or(Result::is_ok) && measured_ok;
         match &answered {
-            Some(Ok(detail)) => notes.push(format!("Played with scripted input, the game answers keys and a click ({detail}).")),
-            Some(Err(why)) => notes.push(format!("Played with scripted input, the game doesn't answer keys or a click: {why}. Make the player respond to the arrow keys, space, enter and the mouse.")),
-            None => notes.push("Whether the game answers keys and a click couldn't be seen (see unknowns).".into()),
+            Some(Ok(detail)) => notes.push(format!(
+                "Played with scripted input to its focused window, the picture changed more after keys and a click than on its own ({detail}). That shows something answered; which key or the click did isn't measured."
+            )),
+            Some(Err(why)) => notes.push(format!("Played with scripted input to its focused window, the picture barely changed: {why}. Make the player respond to the arrow keys, space, enter and the mouse.")),
+            None => notes.push("Whether the picture changes after keys and a click couldn't be seen (see unknowns).".into()),
         }
         let off: Vec<String> = claims
             .iter()

@@ -180,6 +180,27 @@ pub fn focus(pid: u32, app_name: Option<&str>) -> bool {
     }
 }
 
+/// Whether the window [`focus`] gives the focus to has it now (on macOS, whether its app is the
+/// active one). `None` where it can't be told (Windows, a Wayland window), which a caller sending
+/// input must take as no.
+pub fn has_focus(pid: u32, app_name: Option<&str>) -> Option<bool> {
+    #[cfg(target_os = "linux")]
+    return x11::has_focus(pid, app_name);
+    #[cfg(target_os = "macos")]
+    {
+        use objc2_app_kit::NSRunningApplication;
+        let windows = xcap::Window::all().ok()?;
+        let owner = choose(&candidates(&windows), pid, app_name).and_then(|i| windows.get(i)).and_then(|w| w.pid().ok())?;
+        let app = NSRunningApplication::runningApplicationWithProcessIdentifier(i32::try_from(owner).ok()?)?;
+        Some(app.isActive())
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    {
+        let _ = (pid, app_name);
+        None
+    }
+}
+
 /// Linux: a window on the X display (an X11 session, or XWayland under Wayland).
 #[cfg(target_os = "linux")]
 pub fn capture_window(pid: u32, app_name: Option<&str>) -> Result<WindowShot, ToolError> {

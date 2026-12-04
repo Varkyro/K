@@ -132,6 +132,29 @@ pub(super) fn focus(pid: u32, app_name: Option<&str>) -> bool {
     sent && raised && focused
 }
 
+/// Whether the program's window has the keyboard focus: it's the window manager's active window,
+/// or the X server's focus is on it or inside it. `None` when that can't be asked.
+pub(super) fn has_focus(pid: u32, app_name: Option<&str>) -> Option<bool> {
+    let (conn, screen, id, _) = find(pid, app_name).ok()?;
+    let active = conn.intern_atom(false, b"_NET_ACTIVE_WINDOW").ok()?.reply().ok()?.atom;
+    let is_active = property(&conn, screen.root, active, AtomEnum::WINDOW, 1).and_then(|p| p.value32().and_then(|mut v| v.next())).is_some_and(|w| w == id);
+    if is_active {
+        return Some(true);
+    }
+    // Without a window manager the focus is set directly; it may sit on a child of the window.
+    let mut at = conn.get_input_focus().ok()?.reply().ok()?.focus;
+    for _ in 0..16 {
+        if at == id {
+            return Some(true);
+        }
+        if at == screen.root || at == x11rb::NONE {
+            return Some(false);
+        }
+        at = conn.query_tree(at).ok()?.reply().ok()?.parent;
+    }
+    Some(false)
+}
+
 pub(super) fn capture(pid: u32, app_name: Option<&str>) -> Result<WindowShot, ToolError> {
     let (conn, screen, id, chosen) = find(pid, app_name)?;
     let atom = |name: &str| conn.intern_atom(false, name.as_bytes()).map_err(x_error)?.reply().map(|r| r.atom).map_err(x_error);

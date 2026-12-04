@@ -38,7 +38,7 @@ pub fn specs() -> Vec<ToolSpec> {
     vec![ToolSpec {
         id: "native_window_capture",
         title: "Picture a program's window",
-        summary: "Start a program (an app or a game), wait for its window, take a picture of it and close the program (Windows, macOS, and Linux with an X display). Optionally save the PNG to `output`, and the UI tree of its windows (as runtime_ui_read reads it; Windows and macOS) to `ui_tree` as JSON. With `input`, it then plays a short script on the window (keys tapped, held, pressed and released, text typed, the mouse moved and clicked, waits) and takes a picture at each `picture` step and at the end, saved to `frames_dir`; each picture says how much it differs from the first. Scripted input goes to the focused window, so the program's window is brought to the front first (on Windows, click inside it). It runs the program, so it needs consent.",
+        summary: "Start a program (an app or a game), wait for its window, take a picture of it and close the program (Windows, macOS, and Linux with an X display). Optionally save the PNG to `output`, and the UI tree of its windows (as runtime_ui_read reads it; Windows and macOS) to `ui_tree` as JSON. With `input`, it then plays a short script on the window (keys tapped, held, pressed and released, text typed, the mouse moved and clicked, waits) and takes a picture at each `picture` step and at the end, saved to `frames_dir`; each picture says how much it differs from the first. Scripted input goes to the focused window, so the program's window is brought to the front first, and input is sent only while it's confirmed to have the focus (X11 and XWayland on Linux, and macOS; elsewhere none is sent, and the result says so). It runs the program, so it needs consent.",
         beginner: "Opens a program for a few seconds and takes a picture of its window.",
         toolset: Toolset::Runtime,
         effects: Effects::LAUNCHES_PROCESS
@@ -239,17 +239,17 @@ struct Taken {
     shot: craft_anything_platform::window::WindowShot,
 }
 
-/// Play a checked script on the window `owner` shows (pictured first as `first`), and take its
-/// pictures, the first one included as taken at 0 ms. Keys still held at the end, or when it
+/// Play a checked script on the window `(owner, name)` shows (pictured first as `first`), and take
+/// its pictures, the first one included as taken at 0 ms. Keys still held at the end, or when it
 /// fails or is cancelled, are released.
 fn play(
     ctx: &Ctx<'_>,
     input: &mut craft_anything_platform::input::Input,
     script: &[Planned],
-    owner: u32,
-    name: Option<&str>,
+    (owner, name): (u32, Option<&str>),
     first: &craft_anything_platform::window::WindowShot,
     mut still_running: impl FnMut() -> bool,
+    mut still_focused: impl FnMut() -> bool,
 ) -> Result<Vec<Taken>, ToolError> {
     use craft_anything_platform::input::Action;
     use craft_anything_platform::window::capture_window;
@@ -267,12 +267,20 @@ fn play(
         }
         Ok(())
     };
-    for step in script {
+    for (n, step) in script.iter().enumerate() {
         if ctx.cancel.is_cancelled() {
             return Err(ToolError::cancelled());
         }
         if !still_running() {
             return Err(ToolError::new(ErrorCode::ProgramFailed, "The program closed during the input script."));
+        }
+        // Each input is sent only while the window still has the focus.
+        if matches!(step, Planned::Send(_)) && !still_focused() {
+            return Err(ToolError::new(
+                ErrorCode::ProgramFailed,
+                format!("The program's window lost the focus, so the input script stopped before step {} of {}.", n + 1, script.len()),
+            )
+            .with_remediation("Keep other windows from taking the focus while the script plays."));
         }
         // Points are relative to where the window is now; the latest picture says where.
         let window = taken.last().map_or(first, |t| &t.shot);
@@ -392,15 +400,16 @@ fn native_window_capture(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
     // The script plays while it still runs, on the window that was pictured.
     let taken = match (&shot, input.as_mut()) {
         (Ok((owner, first)), Some(input)) => {
-            let focused = craft_anything_platform::window::focus(*owner, name.as_deref());
-            // Input goes to the focused window: without the focus it could land in another
-            // program, unless the script clicks inside this one first.
-            let clicks_first = matches!(script.iter().find(|s| matches!(s, Planned::Send(_))), Some(Planned::Send(Do::Click(..))));
-            Some(if focused || clicks_first {
-                play(ctx, input, &script, *owner, name.as_deref(), first, || !running.is_finished()).map(|t| (focused, t))
+            use craft_anything_platform::window::{focus, has_focus};
+            // Input goes to the focused window, so it's sent only while this one is confirmed to
+            // have the focus; where that can't be told, none is sent.
+            let asked = focus(*owner, name.as_deref());
+            let focused = || has_focus(*owner, name.as_deref()) == Some(true);
+            Some(if asked && focused() {
+                play(ctx, input, &script, (*owner, name.as_deref()), first, || !running.is_finished(), focused).map(|t| (true, t))
             } else {
-                Err(ToolError::new(ErrorCode::FeatureMissing, "The program's window couldn't be given the focus, so no input was sent.")
-                    .with_remediation("Start the script with a click inside the window, which gives it the focus."))
+                Err(ToolError::new(ErrorCode::FeatureMissing, "The program's window couldn't be confirmed to have the focus, so no input was sent.")
+                    .with_remediation("Scripted input needs a window whose focus can be checked: X11 or XWayland on Linux, or macOS. Keep other windows from taking the focus while it plays."))
             })
         }
         _ => None,
