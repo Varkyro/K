@@ -146,6 +146,18 @@ the engine store
 a standard install folder
 an unpacked copy
 Ghidra {version}: {path}, from {source}.
+Show a project's git state
+Git
+Branch {branch}
+No branch (a detached commit)
+Everything is committed.
+{n} file(s) not committed.
+More than {n} file(s) not committed.
+{n} file(s) with an unfinished merge.
+Not linked to a branch on a server.
+Up to date with {upstream} as last fetched.
+{ahead} ahead of, {behind} behind {upstream} as last fetched.
+{upstream} isn't on this computer any more.
 Some searches didn't finish, so something may be missing: {searches}.
 coding agents other than OpenCode
 the server at {address}

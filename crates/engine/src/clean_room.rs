@@ -55,6 +55,7 @@ pub const TOOLS: &[&str] = &[
     "project_play",
     "project_preview",
     "project_open_folder",
+    "project_git_status",
     "project_assets_budget",
     "project_assets_allow",
     "project_build_budget",

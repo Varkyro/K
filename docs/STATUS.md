@@ -881,6 +881,20 @@ the tool opens an installer where supported, or reports the download page and re
 on loopback, and `project_open_folder` opens its folder. A preview lasts for the session; use
 `wait` to keep a CLI preview serving until cancellation. The desktop app calls these tools too.
 
+`project_git_status` reads a project's app folder when it's a git working copy: branch, commit,
+staged, changed, untracked and conflicted file counts, and ahead/behind its upstream as this
+computer last fetched it (it never fetches, takes no lock and turns fsmonitor off). Craft
+Anything's own records in the project folder (`OWN_NAMES`: craft.json, feed.json, inbox/,
+investigation.cany/...) are left out of those counts and reported apart (`own_changed`,
+`own_untracked`), so a project edited in place doesn't look full of new files. It runs in
+Clean room. A missing git or a folder that isn't a working copy is an error that says so. The
+Project screen shows the same state under "Built with", read on its facts worker; it leaves out
+a working copy whose top folder is above the project's own. Checked with real git 2.43 on Linux
+(clean, dirty, ahead and behind a local bare remote, not a repository, git not found, our own
+files beside a real new file); a reviewer ran it in the app on Windows; not run on macOS.
+Pull, commit, push, branches and
+`.gitignore` are still to come (#1789).
+
 `core_report_write` lists up to 30 distinct limitations and then says how many it omitted, in both
 Markdown and HTML; a report with 30 or fewer is unchanged. Checked with 31 synthetic limitations;
 the omitted marker is absent on the former renderer.

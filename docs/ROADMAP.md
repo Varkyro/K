@@ -2925,6 +2925,22 @@ Gaps found while using the app for real projects.
       - claimed: ilijachrchev, branch feature/57-browse-deep-findings
 - [ ] Ask about one row inside a saved record (one function of a saved functions list, one
       string), not only the whole record (#57)
+- [x] Show a project's git state when its app folder is a git working copy: branch, files with
+      uncommitted changes (staged, changed, untracked, conflicted) and ahead/behind its upstream
+      as last fetched, never fetching (`project_git_status`; the Project screen reads it on a
+      worker). First part of #1789
+      - claimed: ilijachrchev, branch feature/1789-git-status
+- [ ] Pull a project's app folder from its upstream from the Project screen, saying what
+      changed and stopping on a conflict (#1789)
+- [ ] Commit a project's changes with a message the person writes or the builder suggests (#1789)
+- [ ] Push a project's branch to its upstream, through the person's own git credentials, never
+      prompting (#1789)
+- [ ] Show, make and switch a project's branches (#1789)
+- [ ] Offer a `.gitignore` for the project's stack (dependencies, build output) when its app
+      folder has none (#1789)
+- [ ] The Project screen leaves out a working copy whose top folder is above the project's own
+      folder (a home folder kept in git), as that repository isn't the project's; decide whether
+      to show it, saying whose it is (#1789)
 - [ ] The local builder's core tool list (`LOCAL_BUILDER_CORE`, `crates/ai/src/agent.rs`) names
       `rebuild_words`, `assets_spent` and `assets_note`, which are functions, not tools. Drop them,
       and test that every name in the list is a registered tool (found reviewing #503)

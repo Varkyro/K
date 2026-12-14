@@ -19,6 +19,7 @@ pub const AGENT_APP_PREAPPROVED_TOOLS: &[&str] = &["rebuild_start", ASSETS_SPEND
 pub const ASSETS_SPENDING_TOOLS: [&str; 2] = ["assets_image_generate", "assets_model_generate"];
 pub mod failure_log;
 pub mod feed;
+pub mod git;
 pub mod inbox;
 pub mod journal;
 pub mod mechanics;

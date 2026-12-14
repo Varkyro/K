@@ -12,6 +12,7 @@ use craft_anything_ai::AgentEvent;
 use craft_anything_ai::rebuild::activity::{Action, ActivityNow};
 use craft_anything_ai::rebuild::feed::{self, apply};
 use craft_anything_ai::rebuild::{self, AppKind, KindRegistry, KindWords, Note, RebuildRun, RunEvent, RunOptions, Started, Step, Stopped, TargetKind};
+use craft_anything_engine::git::GitStatus;
 use craft_anything_engine::inbox::{Answer, Inbox, Request, RequestKind};
 use craft_anything_engine::outputs::CargoEnv;
 use craft_anything_engine::tools::project_tools::{BUILD_BUDGET_TOOL, COMMAND_LIMIT_TOOL, USAGE_RESET_TOOL};
@@ -1161,6 +1162,8 @@ pub struct Facts {
     pub assets: (usize, f64),
     /// The builder's open questions, most important first.
     pub open_questions: Vec<String>,
+    /// The app folder's git state, when it's a working copy of the project's own (#1789).
+    pub git: Option<GitStatus>,
 }
 
 impl Facts {
@@ -1168,6 +1171,7 @@ impl Facts {
         let dir = ws.app_dir();
         let a = ws.assets();
         Facts {
+            git: project_git(ws, &dir),
             root: ws.root.clone(),
             site: rebuild::site_dir(&dir).is_some(),
             program: craft_anything_engine::outputs::launch_in(&dir, godot, cargo).is_some(),
@@ -1178,6 +1182,40 @@ impl Facts {
             open_questions: craft_anything_ai::rebuild::self_check::open_questions(ws).into_iter().map(|u| u.question).collect(),
         }
     }
+}
+
+/// The app folder's git state (on a worker; git runs with a deadline), or `None` when git isn't
+/// installed, the folder isn't a working copy, or the working copy isn't the project's: one whose
+/// top folder is above the project's own (a home folder kept in git) says nothing about it.
+fn project_git(ws: &Workspace, app: &Path) -> Option<GitStatus> {
+    let s = craft_anything_engine::git::project_status(ws, &craft_anything_engine::tool::CancelToken::default()).ok()?;
+    let top = std::path::absolute(&s.root).unwrap_or_else(|_| s.root.clone());
+    let mine = [&ws.root, app].iter().any(|d| std::path::absolute(d).is_ok_and(|d| top.starts_with(&d)));
+    mine.then_some(s)
+}
+
+/// What the side panel says about a working copy: the branch, what isn't committed, and how it
+/// stands with its upstream as this computer last fetched it (nothing is fetched).
+fn git_lines(s: &GitStatus) -> Vec<String> {
+    let branch = s.branch.as_ref().map_or_else(|| tr("No branch (a detached commit)"), |b| trf("Branch {branch}", &[("branch", b)]));
+    let changes = match (s.changed, s.counts_capped) {
+        (0, false) => tr("Everything is committed."),
+        (_, true) => trf("More than {n} file(s) not committed.", &[("n", &s.changed.to_string())]),
+        (n, false) => trf("{n} file(s) not committed.", &[("n", &n.to_string())]),
+    };
+    let mut lines = vec![branch, changes];
+    if s.conflicted > 0 {
+        lines.push(trf("{n} file(s) with an unfinished merge.", &[("n", &s.conflicted.to_string())]));
+    }
+    lines.push(match (&s.upstream, s.ahead, s.behind) {
+        (None, ..) => tr("Not linked to a branch on a server."),
+        (Some(up), Some(0), Some(0)) => trf("Up to date with {upstream} as last fetched.", &[("upstream", up)]),
+        (Some(up), Some(a), Some(b)) => {
+            trf("{ahead} ahead of, {behind} behind {upstream} as last fetched.", &[("ahead", &a.to_string()), ("behind", &b.to_string()), ("upstream", up)])
+        }
+        (Some(up), ..) => trf("{upstream} isn't on this computer any more.", &[("upstream", up)]),
+    });
+    lines
 }
 
 /// Reading [`Facts`]: whether it's wanted again, the read under way, and when the last began.
@@ -1586,6 +1624,14 @@ fn side(app: &mut CraftApp, ui: &mut Ui, ws: &Workspace) {
         ui.add_space(theme::space::SM);
         widgets::caption(ui, "Built with");
         ui.label(RichText::new(&m.stack).color(t.text_dim));
+    }
+    // Read on a worker with the project's other facts; drawing never runs git.
+    if let Some(git) = &app.facts.git {
+        ui.add_space(theme::space::SM);
+        widgets::caption(ui, "Git");
+        for line in git_lines(git) {
+            ui.add(egui::Label::new(RichText::new(line).color(t.text_dim)).wrap());
+        }
     }
     // The one thing to do with it, as wide as the panel.
     if outcome(app).is_some() {
@@ -3018,6 +3064,68 @@ impl CraftApp {
 mod tests {
     use super::*;
     use craft_anything_ai::AgentEvent;
+
+    /// #1789: the side panel's git lines say what isn't committed and where the branch stands,
+    /// as last fetched.
+    #[test]
+    fn git_lines_say_the_branch_the_changes_and_the_upstream() {
+        let mut s = GitStatus { branch: Some("main".into()), ..GitStatus::default() };
+        assert_eq!(git_lines(&s), ["Branch main", "Everything is committed.", "Not linked to a branch on a server."]);
+        s.upstream = Some("origin/main".into());
+        (s.ahead, s.behind, s.changed, s.conflicted) = (Some(2), Some(1), 3, 1);
+        assert_eq!(
+            git_lines(&s),
+            ["Branch main", "3 file(s) not committed.", "1 file(s) with an unfinished merge.", "2 ahead of, 1 behind origin/main as last fetched."]
+        );
+        (s.ahead, s.behind, s.counts_capped, s.branch) = (None, None, true, None);
+        assert_eq!(
+            git_lines(&s),
+            [
+                "No branch (a detached commit)",
+                "More than 3 file(s) not committed.",
+                "1 file(s) with an unfinished merge.",
+                "origin/main isn't on this computer any more."
+            ]
+        );
+        (s.ahead, s.behind) = (Some(0), Some(0));
+        assert_eq!(git_lines(&s).last().map(String::as_str), Some("Up to date with origin/main as last fetched."));
+    }
+
+    /// #1789: a working copy in the app folder is the project's; one above the project's folder
+    /// (a home folder kept in git) isn't shown as if it were.
+    #[test]
+    fn only_the_projects_own_working_copy_is_shown() {
+        use craft_anything_platform::process::Process;
+        let Some(git) = craft_anything_engine::git::find_git(None) else {
+            assert_ne!(std::env::var("CRAFT_ANYTHING_GIT_REQUIRED").as_deref(), Ok("1"), "git isn't installed");
+            println!("SKIPPED only_the_projects_own_working_copy_is_shown: git isn't installed");
+            return;
+        };
+        let init = |dir: &Path| {
+            let out = Process::new(&git)
+                .arg("-C")
+                .arg(dir)
+                .args(["init", "-q"])
+                .env("GIT_CONFIG_GLOBAL", if cfg!(windows) { "NUL" } else { "/dev/null" })
+                .env("GIT_CONFIG_NOSYSTEM", "1")
+                .run()
+                .unwrap();
+            assert!(out.success, "{}", out.stderr_text());
+        };
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Notes", "A notes app", TargetRef::None).unwrap();
+        std::fs::create_dir_all(ws.app_dir()).unwrap();
+        if craft_anything_engine::git::status(d.path(), &Default::default()).is_ok() {
+            println!("SKIPPED only_the_projects_own_working_copy_is_shown: the temp folder is inside a git working copy");
+            return;
+        }
+        assert_eq!(project_git(&ws, &ws.app_dir()), None, "not a working copy");
+        init(d.path());
+        assert_eq!(project_git(&ws, &ws.app_dir()), None, "the working copy above the project isn't the project's");
+        init(&ws.app_dir());
+        let s = project_git(&ws, &ws.app_dir()).unwrap();
+        assert_eq!(s.changed, 0, "{s:?}");
+    }
 
     fn settle_conversation(app: &mut CraftApp) {
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
