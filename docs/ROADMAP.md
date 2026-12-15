@@ -1500,30 +1500,27 @@ Owner: open · Status: in progress
       `session/set_config_option` (`model`, `thought_level`), our MCP server on the session, and
       the CLI's own sign-in (`/login`, or `CODEBUDDY_API_KEY` with
       `CODEBUDDY_INTERNET_ENVIRONMENT`). A build runs in `--permission-mode default`, so a tool call
-      that its own allow rules don't settle is decided once; a chat and a question run in `plan`,
-      which refuses writes and commands, with those tools also denied outright (`--disallowedTools`),
-      so an allow rule can't settle such a call before `plan` refuses it.
+      that its own allow rules don't settle is decided once; a chat and a question run in `plan`
+      with those writing and command tools denied outright (`--disallowedTools`), because `plan`
+      delegates to the pre-plan mode and an allow rule could otherwise settle such a call.
       Clean room is refused, because the CLI reads files on its own in every mode. Extra arguments
       are refused, and the approval policy unwraps CodeBuddy's `DeferExecuteTool` wrapper to the
       action the named Craft tool is (a write is judged as `Write`, a command as a shell call; the
-      tool re-checks when it runs). Verified against a signed-in CodeBuddy CLI: both config ids, live
-      catalogue validation, `plan` refusing a write, `default` sending a permission request, and
-      our tools listed over the session. A whole build ran on 2026-11-25 here on macOS:
-      it wrote `app/` and built, and the check passed 4 of 5 (the mechanics comparison stays
-      unverified). Two earlier attempts had stalled because the project refused the builder's own
-      tools (`other_tools`) in Auto mode, not because of the model. It runs on this computer only:
-      Detect doesn't offer it on an SSH host, and a backend with `ssh_host` set is refused. The
-      ACP-over-ssh path itself was run live on an x86_64 Linux host and is in
-      place, but switched off (`acp_over_ssh()`) until a remote build can be checked (below). See
-      [CodeBuddy](codebuddy.md).
-  - [ ] Live-check CodeBuddy's detection and a first turn on Windows, where it installs through
-        npm and npm shims have failed starts here before (`docs/pitfalls.md`, "Found on Windows,
-        but isn't on your PATH when run"); until then Windows support is unknown, not assumed.
+      tool re-checks when it runs). Checked against CodeBuddy 2.191.1 on macOS and 2.191.3 on Linux
+      and Windows, signed in: both config ids, a live catalogue validation, `default` sending a
+      permission request, MCP tools listed over the session, and the read-only `--disallowedTools`
+      denial refusing `Write` and `Bash` despite project `allow` rules. It runs on this computer
+      only: Detect doesn't offer it on an SSH host, and a backend with `ssh_host` set is refused.
+      The ACP-over-ssh path is in place but switched off (`acp_over_ssh()`) until a remote build can
+      be checked (below). See [CodeBuddy](codebuddy.md).
+  - [ ] Live-check CodeBuddy's detection and a first turn on Windows through Craft Anything: the CLI
+        ACP session was checked on Windows (2.191.3), but detection and start are open, and npm
+        shims have failed starts here before (`docs/pitfalls.md`, "Found on Windows, but isn't on
+        your PATH when run").
   - [ ] Let a whole remote build be checked like a local one, then turn the remote case on
         (`acp_over_ssh()`): the project record and the target live on this computer, the builder
         writes on the host, and the stall check watches the local `app/`, so a working remote build
-        stops as unchanged (found live on 2026-11-25, after a whole build of the same game on the
-        host wrote `app/` and passed `cargo build`, the screenshot and the self-test).
+        stops as unchanged.
 - [x] Review hardening: cap target handoff at 128 while preserving the active target; propagate
       context-discovery cancellation, normalize CLI-only efforts for Claude requests, and name
       the configured agent in shared picker warnings, with focused regressions and translations

@@ -6,7 +6,7 @@ use super::*;
 /// The built-in tools a read-only run (a chat, a question) denies outright. `plan` refuses
 /// writes and commands itself, but an `allow` rule from the person's own CodeBuddy settings can
 /// settle a call before that refusal is reached; a denied tool no rule allows.
-const READ_ONLY_DENIED_TOOLS: &str = "Write,Edit,MultiEdit,NotebookEdit,Bash";
+const READ_ONLY_DENIED_TOOLS: &[&str] = &["Write", "Edit", "MultiEdit", "NotebookEdit", "Bash"];
 
 /// CodeBuddy's ACP-only adapter, on this computer. `acp = false` fails closed: the documented way to
 /// drive CodeBuddy from another program is `--acp`, and that session is the only channel our
@@ -119,10 +119,10 @@ impl AgentAdapter for CodeBuddy {
 
     /// A builder asks before a tool call that none of CodeBuddy's own `allow` rules resolves:
     /// `default` sends those to `session/request_permission`, and our policy answers that call only
-    /// (`allow_once`). A chat and a question run in `plan`, where the CLI refuses every write and
-    /// command itself; their writing and command tools are denied outright too, so no `allow` rule
-    /// from the person's own CodeBuddy settings can settle such a call before `plan` refuses it.
-    /// Both were checked against a signed-in CodeBuddy CLI.
+    /// (`allow_once`). A chat and a question run in `plan` (which delegates to the pre-plan mode)
+    /// with their writing and command tools denied outright, so no `allow` rule from the person's
+    /// own CodeBuddy settings can settle such a call. Both modes were checked against CodeBuddy
+    /// 2.191.1.
     fn acp_mode_options(&self, _options: &BackendOptions, access: Access) -> Vec<String> {
         let mode = match access {
             Access::Build => "default",
@@ -131,9 +131,10 @@ impl AgentAdapter for CodeBuddy {
         };
         let mut args = vec!["--permission-mode".into(), mode.into()];
         if access != Access::Build {
-            // One comma-joined argument: the flag takes a list, and a later flag must not be
-            // read as another tool name.
-            args.extend(["--disallowedTools".into(), READ_ONLY_DENIED_TOOLS.into()]);
+            // One argument per tool: CodeBuddy reads one comma-joined argument as a single unknown
+            // tool name, which denies nothing. The flag is last, so it swallows no later flag.
+            args.push("--disallowedTools".into());
+            args.extend(READ_ONLY_DENIED_TOOLS.iter().map(|tool| (*tool).to_string()));
         }
         args
     }
@@ -147,7 +148,7 @@ impl AgentAdapter for CodeBuddy {
             Access::CleanRoomAnalyse | Access::CleanRoomBuild | Access::CleanRoomQuestion => {
                 Err(ToolError::invalid("CodeBuddy reads files on its own in every permission mode, so a Clean room run can't keep the original out of reach.")
                     .with_remediation(
-                        "Use a deep build, a deep chat or a question. CodeBuddy's plan mode stops every write and command, but not its own reads.",
+                        "Use a deep build, a deep chat or a question. A chat or question denies CodeBuddy's write and command tools, but not its own reads.",
                     ))
             }
         }
@@ -236,27 +237,33 @@ mod tests {
         let options = BackendOptions::default();
         assert_eq!(CodeBuddy.acp_mode_options(&options, Access::Build), ["--permission-mode", "default"]);
         for access in [Access::Analyse, Access::Question] {
-            assert_eq!(CodeBuddy.acp_mode_options(&options, access), ["--permission-mode", "plan", "--disallowedTools", READ_ONLY_DENIED_TOOLS]);
+            assert_eq!(
+                CodeBuddy.acp_mode_options(&options, access),
+                ["--permission-mode", "plan", "--disallowedTools", "Write", "Edit", "MultiEdit", "NotebookEdit", "Bash"]
+            );
         }
         // Refused before a run, yet the arguments are still the restrictive ones.
         for access in [Access::CleanRoomAnalyse, Access::CleanRoomBuild, Access::CleanRoomQuestion] {
-            assert_eq!(CodeBuddy.acp_mode_options(&options, access), ["--permission-mode", "plan", "--disallowedTools", READ_ONLY_DENIED_TOOLS]);
+            assert_eq!(
+                CodeBuddy.acp_mode_options(&options, access),
+                ["--permission-mode", "plan", "--disallowedTools", "Write", "Edit", "MultiEdit", "NotebookEdit", "Bash"]
+            );
         }
     }
 
     /// A read-only run denies its writing and command tools outright, so an `allow` rule in the
     /// person's own CodeBuddy settings can't settle a write or a command before `plan` refuses
-    /// it; a build keeps asking, because its calls go through our approval policy.
+    /// it; a build keeps asking, because its calls go through our approval policy. Each tool is
+    /// its own argument: CodeBuddy 2.191.1 read one comma-joined argument as a single unknown
+    /// tool name, which let a matching allow rule run the tool.
     #[test]
     fn read_only_runs_deny_writes_and_commands_past_any_allow_rule() {
         let options = BackendOptions::default();
         for access in [Access::Analyse, Access::Question] {
             let args = CodeBuddy.acp_mode_options(&options, access);
             let denied = args.iter().position(|a| a == "--disallowedTools").expect("the tools are denied outright");
-            assert_eq!(args[denied + 1], READ_ONLY_DENIED_TOOLS, "one comma-joined list, so no later flag is read as a tool name");
-            for tool in READ_ONLY_DENIED_TOOLS.split(',') {
-                assert!(args[denied + 1].contains(tool), "{tool} is denied in {access:?}");
-            }
+            assert_eq!(&args[denied + 1..], ["Write", "Edit", "MultiEdit", "NotebookEdit", "Bash"]);
+            assert!(args[denied + 1..].iter().all(|a| !a.contains(',')), "one tool per argument: {args:?}");
         }
         let build = CodeBuddy.acp_mode_options(&options, Access::Build);
         assert!(!build.iter().any(|a| a.contains("disallowedTools")), "a build's calls are decided by our policy, not denied: {build:?}");
@@ -279,7 +286,7 @@ mod tests {
         for access in [Access::CleanRoomAnalyse, Access::CleanRoomBuild, Access::CleanRoomQuestion] {
             let error = CodeBuddy.validate_access(access).expect_err("the CLI's own reads can't be held back");
             assert!(error.message.contains("Clean room") && error.message.contains("reads files on its own"), "{}", error.message);
-            assert!(error.remediation.as_deref().is_some_and(|fix| fix.contains("plan mode")));
+            assert!(error.remediation.as_deref().is_some_and(|fix| fix.contains("denies CodeBuddy's write and command tools")));
         }
     }
 
