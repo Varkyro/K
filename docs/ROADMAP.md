@@ -1498,6 +1498,31 @@ Owner: open · Status: in progress
 - [ ] Kimi Code CLI: run a live deep build with a signed-in `kimi` and check that our server's
       tools reach the session, which edits and commands send `session/request_permission`, the
       model list `session/new` returns, and a saved session continuing with `session/load`.
+- [x] CodeBuddy CLI as a coding agent over ACP (`codebuddy --acp`): model and depth through
+      `session/set_config_option` (`model`, `thought_level`), our MCP server on the session, and
+      the CLI's own sign-in (`/login`, or `CODEBUDDY_API_KEY` with
+      `CODEBUDDY_INTERNET_ENVIRONMENT`). A build runs in `--permission-mode default`, so a tool call
+      that its own allow rules don't settle is decided once; a chat and a question run in `plan`
+      with those writing and command tools denied outright (`--disallowedTools`), because `plan`
+      delegates to the pre-plan mode and an allow rule could otherwise settle such a call.
+      Clean room is refused, because the CLI reads files on its own in every mode. Extra arguments
+      are refused, and the approval policy unwraps CodeBuddy's `DeferExecuteTool` wrapper to the
+      action the named Craft tool is (a write is judged as `Write`, a command as a shell call; the
+      tool re-checks when it runs). Checked against CodeBuddy 2.191.1 on macOS and 2.191.3 on Linux
+      and Windows, signed in: both config ids, a live catalogue validation, `default` sending a
+      permission request, MCP tools listed over the session, and the read-only `--disallowedTools`
+      denial refusing `Write` and `Bash` despite project `allow` rules. It runs on this computer
+      only: Detect doesn't offer it on an SSH host, and a backend with `ssh_host` set is refused.
+      The ACP-over-ssh path is in place but switched off (`acp_over_ssh()`) until a remote build can
+      be checked (below). See [CodeBuddy](codebuddy.md).
+  - [ ] Live-check CodeBuddy's detection and a first turn on Windows through Craft Anything: the CLI
+        ACP session was checked on Windows (2.191.3), but detection and start are open, and npm
+        shims have failed starts here before (`docs/pitfalls.md`, "Found on Windows, but isn't on
+        your PATH when run").
+  - [ ] Let a whole remote build be checked like a local one, then turn the remote case on
+        (`acp_over_ssh()`): the project record and the target live on this computer, the builder
+        writes on the host, and the stall check watches the local `app/`, so a working remote build
+        stops as unchanged.
 - [x] Review hardening: cap target handoff at 128 while preserving the active target; propagate
       context-discovery cancellation, normalize CLI-only efforts for Claude requests, and name
       the configured agent in shared picker warnings, with focused regressions and translations

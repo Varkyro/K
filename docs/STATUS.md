@@ -943,6 +943,27 @@ screen reader test was made.
   `session/new`. Clean room, deep chat, and questions are refused, as for Grok; a deep build is
   allowed, and an edit is gated only when Kimi sends `session/request_permission`. Scripted
   stand-in tests only: no live run yet.
+- CodeBuddy (`codebuddy --acp`) is offered when adding a coding agent and speaks ACP by default.
+  A deep build runs with `--permission-mode default`, so a tool call that none of CodeBuddy's own
+  `allow` rules resolves comes to `session/request_permission` and is decided once; a deep chat and
+  a question run with `--permission-mode plan`, with their writing and command tools denied outright
+  (`--disallowedTools`), because `plan` delegates to the pre-plan mode and an `allow` rule could
+  otherwise settle such a call. The chosen model and depth go through `session/set_config_option`
+  (`model`, then `thought_level`, because a model change can reset the depth). Our MCP server is
+  added on the session without a `"type"` field. Extra arguments are refused, and so is
+  `acp = false`: `--acp` is the only approval channel. Clean room is refused: the adapter declares
+  no file or terminal capability, so the CLI reads files itself in every mode.
+  Sign-in is the CLI's own (`/login` in a CLI session, or `CODEBUDDY_API_KEY`); nothing is read.
+  CodeBuddy reaches MCP tools through one wrapper (`DeferExecuteTool`), which the approval policy
+  unwraps to the action the named Craft tool is. Checked against CodeBuddy 2.191.1 on macOS and
+  2.191.3 on Linux and Windows, signed in: both config ids, a live catalogue validation, `default`
+  sending a permission request, MCP tools listed over the session, and the read-only
+  `--disallowedTools` denial refusing `Write` and `Bash` despite project `allow` rules. It runs on
+  this computer only: Detect doesn't offer it on an SSH host, and a backend with `ssh_host` set is
+  refused; the ACP-over-ssh path is in place but switched off until a remote build can be checked
+  (the stall check watches this computer's `app/`, which stays empty while a builder writes on the
+  host, so a working remote build stops as unchanged; open roadmap line). Craft Anything's own
+  detection and start on Windows are still open. See [codebuddy.md](codebuddy.md).
 - Maki (`maki -p`, or over ACP with `acp = true`) is offered when adding a coding agent and found by
   Detect. Over ACP it asks us before commands, our own tools and writes outside its working folder;
   writes inside that folder (a build's project folder, our own records included) and every read
