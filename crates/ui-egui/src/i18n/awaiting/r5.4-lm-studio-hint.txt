@@ -1,0 +1,2 @@
+LM Studio is installed, but its local server isn't running. Start the server in LM Studio, load a model, then press Detect.
+Model servers on this computer, such as llama.cpp, LM Studio or Ollama, are found only while they run. One on another port or computer can be added on the Custom endpoint tab.
