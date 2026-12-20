@@ -716,9 +716,20 @@ pub fn segmented(ui: &mut Ui, options: &[&str], selected: usize, size: ControlSi
 /// [`segmented`] at a given height and label size, with every size in it, padding too, multiplied
 /// by `scale` (the macOS title bar's, which keeps its size when the app zooms).
 pub fn segmented_scaled(ui: &mut Ui, options: &[&str], selected: usize, height: f32, text: f32, scale: f32) -> Option<usize> {
+    let keyed: Vec<(&str, &str)> = options.iter().map(|o| (*o, *o)).collect();
+    segmented_scaled_keyed(ui, &keyed, selected, height, text, scale)
+}
+
+/// [`segmented`] whose options have a stable key beside their display label, for callers whose
+/// labels can change with the language or repeat while the keys stay unique.
+pub fn segmented_keyed(ui: &mut Ui, options: &[(&str, &str)], selected: usize, size: ControlSize) -> Option<usize> {
+    segmented_scaled_keyed(ui, options, selected, size.height(), size.text(), 1.0)
+}
+
+fn segmented_scaled_keyed(ui: &mut Ui, options: &[(&str, &str)], selected: usize, height: f32, text: f32, scale: f32) -> Option<usize> {
     let t = Tokens::get(ui.ctx());
     let (height, pad) = (height * scale, SEGMENT_INSET * scale);
-    let galleys: Vec<_> = options.iter().map(|o| label_galley(ui, &tr(o), text * scale, t.text)).collect();
+    let galleys: Vec<_> = options.iter().map(|(_, label)| label_galley(ui, &tr(label), text * scale, t.text)).collect();
     let widths: Vec<f32> = galleys.iter().map(|g| g.size().x + segment_pad(text) * scale).collect();
     let total: f32 = widths.iter().sum::<f32>() + 2.0 * pad;
     let (rect, _) = ui.allocate_exact_size(Vec2::new(total, height), Sense::hover());
@@ -729,17 +740,18 @@ pub fn segmented_scaled(ui: &mut Ui, options: &[&str], selected: usize, height: 
     let mut segments = Vec::with_capacity(options.len());
     for (i, w) in widths.iter().enumerate() {
         let seg = egui::Rect::from_min_size(egui::pos2(x, rect.top() + pad), Vec2::new(*w, height - 2.0 * pad));
-        let name = options.get(i).copied().unwrap_or_default();
-        let resp = ui.interact(seg, ui.scope_id().with(("seg", name)), Sense::click());
+        let (key, name) = options.get(i).copied().unwrap_or_default();
+        let resp = ui.interact(seg, ui.scope_id().with(("seg", key)), Sense::click());
         let on = i == selected;
         resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, tr(name)));
         segments.push((seg, resp));
         x += w;
     }
     // The row scopes its controls with push_id. Keep the same animation as the layout moves,
-    // while letting rows with identical options slide independently.
+    // while letting rows with identical keys slide independently.
     let before: f32 = widths.iter().take(selected).sum();
-    let slide = |part: &str, to: f32| ui.ctx().animate_value_with_time(ui.scope_id().with(("seg-slide", part, options)), to, SLIDE);
+    let keys: Vec<&str> = options.iter().map(|(key, _)| *key).collect();
+    let slide = |part: &str, to: f32| ui.ctx().animate_value_with_time(ui.scope_id().with(("seg-slide", part, keys.as_slice())), to, SLIDE);
     let (card_x, card_w) = (slide("x", before), slide("w", widths.get(selected).copied().unwrap_or_default()));
     let card = egui::Rect::from_min_size(egui::pos2(rect.left() + pad + card_x, rect.top() + pad), Vec2::new(card_w, height - 2.0 * pad));
     ui.painter().rect(card, t.radius_sm, t.field, Stroke::new(scale, t.card_border), egui::StrokeKind::Inside);

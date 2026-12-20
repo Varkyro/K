@@ -103,12 +103,24 @@ fn tab_of_part(part: &Part) -> DetectTab {
     if part.finds_agents() { DetectTab::Harnesses } else { DetectTab::Providers }
 }
 
+/// Split the known `Found <agent> at <path>` reason, matching the agent's display name before
+/// the path so delimiters such as ` at ` or ` running at ` inside the path stay part of it.
+fn agent_path(rest: &str) -> Option<(&'static str, &str)> {
+    craft_anything_ai::cli_agents::KNOWN.iter().find_map(|(_, _, display)| {
+        let path = rest.strip_prefix(display)?.strip_prefix(" at ")?;
+        Some((*display, path))
+    })
+}
+
 /// Translate the plain-words reason a detected AI card carries. Reasons are built in the AI crate
 /// as English sentences, so their fixed parts are looked up here. A reason that matches none of
 /// the known forms (for example a test fixture) is shown unchanged.
 pub(crate) fn reason_words(reason: &str) -> String {
     use crate::i18n::{tr, trf};
     if let Some(rest) = reason.strip_prefix("Found ") {
+        if let Some((name, path)) = agent_path(rest) {
+            return trf("Found {name} at {path}", &[("name", name), ("path", path)]);
+        }
         if let Some(var) = rest.strip_suffix(" in your environment") {
             return trf("Found {var} in your environment", &[("var", var)]);
         }
@@ -123,9 +135,6 @@ pub(crate) fn reason_words(reason: &str) -> String {
         }
         if let Some((name, address)) = rest.rsplit_once(" running at ") {
             return trf("Found {name} running at {address}", &[("name", name), ("address", address)]);
-        }
-        if let Some((name, path)) = rest.rsplit_once(" at ") {
-            return trf("Found {name} at {path}", &[("name", name), ("path", path)]);
         }
     }
     if let Some(rest) = reason.strip_prefix("SSH host ")
@@ -233,6 +242,13 @@ mod tests {
         assert_eq!(resolve(Some(DetectTab::Harnesses), 2, 0), DetectTab::Harnesses, "a clicked empty tab stays");
         assert_eq!(resolve(Some(DetectTab::Providers), 0, 3), DetectTab::Providers, "a clicked empty tab stays");
         assert_eq!(resolve(Some(DetectTab::Harnesses), 2, 3), DetectTab::Harnesses);
+    }
+
+    #[test]
+    fn detected_agent_paths_keep_delimiters() {
+        assert_eq!(agent_path("Codex at /opt/AI at work/bin/codex"), Some(("Codex", "/opt/AI at work/bin/codex")));
+        assert_eq!(agent_path("Codex at /opt/AI running at work/bin/codex"), Some(("Codex", "/opt/AI running at work/bin/codex")));
+        assert_eq!(agent_path("Ollama running at http://127.0.0.1:11434/v1"), None);
     }
 
     /// #1358: hosted API providers accept a pasted key even when found in the environment, while

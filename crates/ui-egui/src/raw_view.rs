@@ -35,6 +35,20 @@ fn agent_label(agent: &str) -> String {
     agent.strip_prefix("Build: ").map_or_else(|| agent.to_string(), |name| trf("Build: {name}", &[("name", name)]))
 }
 
+/// Display labels for the raw-stream picker. When two translated labels collide (for example a
+/// backend named like a translated project build), the stream whose key differs from its label
+/// also shows its key so the two stay distinguishable.
+fn unique_labels(agents: &[String], labels: &[String]) -> Vec<String> {
+    agents
+        .iter()
+        .zip(labels)
+        .map(|(agent, label)| {
+            let repeated = labels.iter().filter(|other| *other == label).count() > 1;
+            if repeated && agent != label { format!("{label} ({agent})") } else { label.clone() }
+        })
+        .collect()
+}
+
 /// Record what builds polled this frame, each project's agent events together, in order.
 pub fn record_runs(raw: &mut RawStreams, events: &[(PathBuf, RunEvent)]) {
     let mut batch: Vec<AgentEvent> = Vec::new();
@@ -90,10 +104,11 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
     let current = app.state.raw_agent.clone().filter(|a| agents.contains(a)).or_else(|| agents.last().cloned()).unwrap_or_default();
     ui.horizontal_wrapped(|ui| {
         if agents.len() > 1 {
-            let labels: Vec<String> = agents.iter().map(|a| agent_label(a)).collect();
-            let names: Vec<&str> = labels.iter().map(String::as_str).collect();
+            let translated: Vec<String> = agents.iter().map(|a| agent_label(a)).collect();
+            let labels = unique_labels(&agents, &translated);
+            let options: Vec<(&str, &str)> = agents.iter().map(String::as_str).zip(labels.iter().map(String::as_str)).collect();
             let sel = agents.iter().position(|a| *a == current).unwrap_or(0);
-            if let Some(i) = widgets::segmented(ui, &names, sel, theme::ControlSize::Small) {
+            if let Some(i) = widgets::segmented_keyed(ui, &options, sel, theme::ControlSize::Small) {
                 app.state.raw_agent = agents.get(i).cloned();
             }
             ui.add_space(theme::space::SM);
@@ -203,6 +218,15 @@ mod tests {
         let texts = |root: &Path| raw.get(&build_agent(root)).map(|l| l.entries().map(|e| (e.kind, e.text.clone())).collect::<Vec<_>>()).unwrap_or_default();
         assert_eq!(texts(&a), vec![(RawKind::Sent, "make it faster".into()), (RawKind::Received, "Snake game.".into())]);
         assert_eq!(texts(&b), vec![(RawKind::Received, "Notes app.".into())]);
+    }
+
+    #[test]
+    fn duplicate_translated_stream_labels_keep_their_keys_apart() {
+        let agents = vec!["Build: snake".to_string(), "Ehitus: snake".to_string()];
+        let labels = vec!["Ehitus: snake".to_string(), "Ehitus: snake".to_string()];
+        assert_eq!(unique_labels(&agents, &labels), vec!["Ehitus: snake (Build: snake)".to_string(), "Ehitus: snake".to_string()]);
+        let single = vec!["Build: snake".to_string()];
+        assert_eq!(unique_labels(&single, &["Ehitus: snake".to_string()]), vec!["Ehitus: snake".to_string()]);
     }
 
     #[test]

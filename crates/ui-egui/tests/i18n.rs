@@ -166,7 +166,7 @@ fn builder_replacement_notices(dir: &Path) {
                     "Bu proje için seçilen yapay zekâ ({saved}) devre dışı bırakılmış veya artık yapılandırılmamış. Projeyi bunun yerine {used} oluşturacak."
                 )
             } else if estonian {
-                format!("Selle projekti jaoks valitud AI ({saved}) on välja lülitatud või pole enam seadistatud. Selle asemel ehitasid {used}.")
+                format!("Selle projekti jaoks valitud AI ({saved}) on välja lülitatud või pole enam seadistatud. Selle asemel ehitab {used}.")
             } else {
                 craft_anything_ai::rebuild::replaced_builder_notice(saved, used)
             }
