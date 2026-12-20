@@ -233,3 +233,75 @@ xhigh	väga kõrge
 max	maksimaalne
 Decompiled	Dekompileeritud
 Other	Muu
+{agent} hasn't reported its plan's usage limits, so they can't be shown.	{agent} pole oma plaani kasutuspiirangutest teatanud, seega ei saa neid näidata.
+Reported by {agent} {ago} ago.	Teatas {agent} {ago} tagasi.
+5-hour limit	5 tunni piirang
+Weekly limit	Nädalapiirang
+Weekly limit (Opus)	Nädalapiirang (Opus)
+Weekly limit (Sonnet)	Nädalapiirang (Sonnet)
+Extra usage	Lisakasutus
+Limit ({id})	Piirang ({id})
+Used up	Otsas
+{n}% used	{n}% kasutatud
+Near the limit	Piirangu lähedal
+Within the limit	Piirangu piires
+{used}, resets in {when}	{used}, lähtestub {when} pärast
+{used} before it reset	{used} enne lähtestamist
+Resize the list	Muuda loendi suurust
+Resize the side panel	Muuda külgpaneeli suurust
+Resize the console	Muuda konsooli suurust
+Automatic (recommended)	Automaatne (soovitatud)
+Takes effect the next time Craft Anything starts. Change this only if the window flickers, stays blank or keeps the processor busy while idle.	Mõjub Craft Anythingi järgmisel käivitamisel. Muuda seda ainult siis, kui aken vilgub, jääb tühjaks või hoiab protsessorit jõudeolekus hõivatuna.
+{renderer} couldn't open the window, so it draws as Automatic would until you choose another one and start Craft Anything again.	{renderer} ei suutnud akent avada, seega joonistatakse aken nii, nagu Automaatne teeks, kuni valid teise võimaluse ja käivitad Craft Anythingi uuesti.
+Your choice of {renderer} was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open.	Sinu valik {renderer} jäeti sellel käivitamisel kõrvale: Craft Anything ei suutnud seadete kõrvale märkust salvestada, mida see vajab juhuks, kui aken ei avane.
+The window couldn't open with {renderer}, the renderer chosen in Settings, so Craft Anything draws it as Automatic would until you choose another one in Settings › General and start Craft Anything again.	Akent ei õnnestunud avada valikuga {renderer}, mis on seadetes valitud, seega joonistab Craft Anything selle nii, nagu Automaatne teeks, kuni valid jaotises Seaded › Üldine teise võimaluse ja käivitad Craft Anythingi uuesti.
+Your choice of {renderer} in Settings was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open. The window draws as Automatic would until that note can be saved.	Sinu valik {renderer} seadetes jäeti sellel käivitamisel kõrvale: Craft Anything ei suutnud seadete kõrvale märkust salvestada, mida see vajab juhuks, kui aken ei avane. Aken joonistatakse nii, nagu Automaatne teeks, kuni selle märkuse saab salvestada.
+Set a project's build spending limit	Määra projekti ehituse kulutuspiirang
+Build limits	Ehituse piirangud
+Craft Anything doesn't run {builder}'s commands or set their time limit, so this limit doesn't reach them. A command that runs long is named in the build's feed.	Craft Anything ei käivita {builder} käske ega sea neile ajapiirangut, seega see piirang neid ei puuduta. Pikk käsk nimetatakse ehituse voos.
+From Settings ({time})	Seadetest ({time})
+No limit	Piiranguta
+Set a project's command time limit	Määra projekti käsu ajapiirang
+Stop at a limit	Peatu piirangu juures
+What API keys were billed isn't known: the usage record can't be read.	Pole teada, mida API võtmetele arvestati: kasutuskirjet ei saa lugeda.
+{n} h	{n} h
+{n} min	{n} min
+{time}, from Settings	{time}, seadetest
+Billed to API keys so far: {amount}	API võtmetele seni arvestatud: {amount}
+If {builder} uses an API key, the spending it reports counts against this limit. It is checked between the builder's turns, so one turn may go over the limit; Claude Code also stops itself at what is left. Builds on a plan don't count.	Kui {builder} kasutab API võtit, arvestatakse selle teatatud kulutused selle piirangu vastu. Seda kontrollitakse ehitaja voorude vahel, seega üks voor võib piirangu ületada; Claude Code peatub ise ka selle juures, mis alles jääb. Plaaniga tehtud ehitused ei loe.
+{builder} runs on another computer over SSH, where Craft Anything doesn't check whether it uses an API key, so this limit doesn't hold its builds.	{builder} töötab SSH kaudu teises arvutis, kus Craft Anything ei kontrolli, kas see kasutab API võtit, seega see piirang selle ehitustele ei kehti.
+Saving the last change…	Viimase muudatuse salvestamine…
+{builder} isn't billed to an API key, so its builds don't count against this limit.	{builder} ei ole API võtme peal arvel, seega selle ehitused selle piirangu vastu ei loe.
+{builder} runs on a server of your own, so its builds aren't billed and don't count against this limit.	{builder} töötab sinu oma serveris, seega selle ehituste eest ei arvestata ja need ei loe selle piirangu vastu.
+A build {builder} is already running keeps the limit it started with; a change here applies from the next build.	Juba töötav {builder} ehitus jätkab alguses kehtinud piiranguga; muudatus siin mõjub järgmisest ehitusest.
+Show the card	Näita kaarti
+Craft Anything counts only builds it bills to an API key itself, so {builder}'s builds aren't counted against a spending limit.	Craft Anything arvestab ainult ehitustega, mille see ise API võtmele arvele paneb, seega {builder} ehitused ei loe kulutuspiirangu vastu.
+{builder}'s builds count only when it uses an API key. Its spending is then checked between its turns, so one turn may go over the limit.	{builder} ehitused loevad ainult siis, kui see kasutab API võtit. Siis kontrollitakse selle kulutusi voorude vahel, seega üks voor võib piirangu ületada.
+This answer's cost isn't in the project's usage:	Selle vastuse kulu ei ole projekti kasutuses:
+Craft Anything {new} is available (you have {now}).	Craft Anything {new} on saadaval (sinul on {now}).
+Get it	Hangi see
+Later	Hiljem
+Check quietly	Kontrolli vaikselt
+When the app opens, check quietly for a newer Craft Anything and say so on Home. The check uses the ArtCraft release catalog or GitHub. These servers can see your public IP address and other connection metadata. No answer is fine.	Kui rakendus avaneb, kontrolli vaikselt, kas on uuem Craft Anything, ja ütle sellest avalehel. Kontroll kasutab ArtCrafti väljalaske-kataloogi või GitHubi. Need serverid näevad sinu avalikku IP-aadressi ja muid ühenduse metaandmeid. Vastuse puudumine on okei.
+Craft Anything doesn't set the time limit of {builder}'s own commands, so this limit reaches only the ones it runs through Craft Anything. A command that runs long is named in the build's feed.	Craft Anything ei sea {builder} enda käskudele ajapiirangut, seega see piirang kehtib ainult käskudele, mida see käivitab Craft Anythingi kaudu. Pikk käsk nimetatakse ehituse voos.
+LM Studio is installed, but its local server isn't running. Start the server in LM Studio, load a model, then press Detect.	LM Studio on paigaldatud, kuid selle kohalik server ei tööta. Käivita LM Studios server, laadi mudel ja vajuta seejärel Tuvasta.
+Model servers on this computer, such as llama.cpp, LM Studio or Ollama, are found only while they run. One on another port or computer can be added on the Custom endpoint tab.	Selles arvutis olevad mudeliserverid, nagu llama.cpp, LM Studio või Ollama, leitakse ainult siis, kui need töötavad. Teise pordi või arvuti oma saab lisada vahekaardil Oma otspunkt.
+Limits	Piirangud
+Limits on builds	Ehituse piirangud
+They keep a builder's work in bounds. Change them any time in Settings → Builds.	Need hoiavad ehitaja töö piirides. Neid saab igal ajal muuta jaotises Seaded → Ehitused.
+Command time limit	Käsu ajapiirang
+The longest one of the builder's commands may run. A command that asks for no limit stops after 20 minutes, or at this limit if it is lower; it may ask for up to this.	Kõige pikem aeg, mille jooksul üks ehitaja käsk võib töötada. Käsk, mis ei küsi ajapiirangut, peatub 20 minuti pärast või selle piirangul, kui see on lühem; see võib küsida kuni seda piirangut.
+Spending limit for new projects	Uute projektide kulutuspiirang
+A build stops and asks once API keys were billed this much for it. Each project keeps its own once created.	Ehitus peatub ja küsib, kui API võtmetele on selle eest nii palju arvestatud. Iga projekt hoiab pärast loomist oma piirangut.
+Spending limit	Kulutuspiirang
+A builder's command that asks for no time limit stops after 20 minutes, or this limit if it is lower; it may ask for up to this, at most 8 hours (480 minutes). New and existing projects use it unless the project sets its own.	Ehitaja käsk, mis ei küsi ajapiirangut, peatub 20 minuti pärast või selle piirangu juures, kui see on lühem; see võib küsida kuni seda piirangut, kõige rohkem 8 tundi (480 minutit). Uued ja olemasolevad projektid kasutavad seda, kui projekt ei määra oma.
+A build stops and asks once API keys were billed this much for it. Only builds billed to an API key count. A coding agent on an API key is checked between its turns, so one turn may go over; one run over SSH isn't checked. Each project keeps its own once created.	Ehitus peatub ja küsib, kui API võtmetele on selle eest nii palju arvestatud. Loeb ainult API võtmele arvestatud ehitused. Programmeerimisagent API võtmega on kontrollitud voorude vahel, seega üks voor võib ületada; SSH kaudu käivitatud ehitust ei kontrollita. Iga projekt hoiab pärast loomist oma piirangut.
+Show the limits before a new project's first build	Näita piiranguid enne uue projekti esimest ehitust
+A card names the limits a new project will use, and its build starts when you pick Start. Off, the build's feed names them instead.	Kaart nimetab piirangud, mida uus projekt kasutab, ja selle ehitus algab, kui vajutad Start. Väljas: ehituse voog nimetab need selle asemel.
+Check for a new version	Otsi uut versiooni
+Draw the window with	Akna joonistamise viis
+DirectX 12	DirectX 12
+Windows' software renderer	Windowsi tarkvaraline renderdaja
+Vulkan	Vulkan
+OpenGL	OpenGL
+min	min
