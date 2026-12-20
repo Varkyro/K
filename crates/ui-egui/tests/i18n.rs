@@ -179,8 +179,8 @@ fn raw_picker_keeps_final_labels_in_estonian(parent: &Path) {
     assert_eq!(i18n::language(), "et");
     assert_eq!(h.query_all_by_label("Messages").count(), 1);
     assert_eq!(h.query_all_by_label("Sõnumid").count(), 2, "one picker segment and the Messages filter checkbox");
-    assert_eq!(h.query_all_by_label("Ehitus: snake (Build: snake)").count(), 1);
-    assert_eq!(h.query_all_by_label("Ehitus: snake").count(), 1);
+    assert_eq!(h.query_all_by_label("Ehitus: snake (projekti ehitus)").count(), 1);
+    assert_eq!(h.query_all_by_label("Ehitus: snake (vestlus-AI)").count(), 1);
     i18n::set_language("en");
 }
 

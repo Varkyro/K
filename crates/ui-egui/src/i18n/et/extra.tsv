@@ -305,3 +305,5 @@ Windows' software renderer	Windowsi tarkvaraline renderdaja
 Vulkan	Vulkan
 OpenGL	OpenGL
 min	min
+project build	projekti ehitus
+console AI	vestlus-AI

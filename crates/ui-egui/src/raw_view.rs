@@ -9,7 +9,7 @@ use craft_anything_ai::AgentEvent;
 use craft_anything_ai::raw::{RawEntry, RawFilter, RawKind, RawStreamOrigin, RawStreams};
 use craft_anything_ai::rebuild::RunEvent;
 use egui::{RichText, Ui};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 /// Newest entries drawn at once; older ones stay in the record (the CLI prints them all).
@@ -50,34 +50,26 @@ fn stream_key(agent: &str, origin: RawStreamOrigin) -> String {
     }
 }
 
-/// Display labels for the raw-stream picker. Base labels that are shared are given a suffix with
-/// the stream's key, trying further numbered suffixes until the candidate collides with no base
-/// label or assigned label.
-fn unique_labels(agents: &[String], labels: &[String]) -> Vec<String> {
+/// Display labels for the raw-stream picker. A label shared by streams of different origins is
+/// suffixed with the producer (`project build` or `console AI`), so both stay distinguishable and
+/// the choice does not depend on which stream wrote first. Numbered suffixes keep any candidate
+/// from colliding with another base or assigned label.
+fn unique_labels(labels: &[String], origins: &[RawStreamOrigin]) -> Vec<String> {
     let reserved: HashSet<&str> = labels.iter().map(String::as_str).collect();
-    let mut owner: HashMap<&str, usize> = HashMap::new();
-    for (i, label) in labels.iter().enumerate() {
-        match owner.get(label.as_str()) {
-            None => {
-                owner.insert(label.as_str(), i);
-            }
-            Some(&held) if agents[held] != *label && agents[i] == *label => {
-                owner.insert(label.as_str(), i);
-            }
-            _ => {}
-        }
-    }
     let mut taken: HashSet<String> = HashSet::new();
-    let mut out = Vec::with_capacity(agents.len());
-    for (i, (agent, label)) in agents.iter().zip(labels).enumerate() {
-        if owner.get(label.as_str()) == Some(&i) {
+    let mut out = Vec::with_capacity(labels.len());
+    for (i, label) in labels.iter().enumerate() {
+        let repeated = labels.iter().filter(|other| *other == label).count() > 1;
+        if !repeated && !taken.contains(label) {
             taken.insert(label.clone());
             out.push(label.clone());
             continue;
         }
+        let origin = origins.get(i).copied().unwrap_or_default();
+        let producer = tr(if origin == RawStreamOrigin::Build { "project build" } else { "console AI" });
         let mut n = 1;
         let candidate = loop {
-            let candidate = if n == 1 { format!("{label} ({agent})") } else { format!("{label} ({agent}) {n}") };
+            let candidate = if n == 1 { format!("{label} ({producer})") } else { format!("{label} ({producer}) {n}") };
             if !reserved.contains(candidate.as_str()) && !taken.contains(&candidate) {
                 break candidate;
             }
@@ -144,9 +136,9 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
     let current = app.state.raw_agent.clone().filter(|key| streams.contains(key)).or_else(|| streams.last().cloned()).unwrap_or_default();
     ui.horizontal_wrapped(|ui| {
         if streams.len() > 1 {
-            let names: Vec<String> = streams.iter().map(|(a, _)| a.clone()).collect();
             let translated: Vec<String> = streams.iter().map(|(a, origin)| agent_label(a, *origin)).collect();
-            let labels = unique_labels(&names, &translated);
+            let origins: Vec<RawStreamOrigin> = streams.iter().map(|(_, origin)| *origin).collect();
+            let labels = unique_labels(&translated, &origins);
             let keys: Vec<String> = streams.iter().map(|(a, origin)| stream_key(a, *origin)).collect();
             let options: Vec<(&str, &str)> = keys.iter().map(String::as_str).zip(labels.iter().map(String::as_str)).collect();
             let sel = streams.iter().position(|key| *key == current).unwrap_or(0);
@@ -265,16 +257,15 @@ mod tests {
     #[test]
     fn duplicate_translated_stream_labels_keep_their_keys_apart() {
         assert_ne!(stream_key("Build: snake", RawStreamOrigin::Build), stream_key("Build: snake", RawStreamOrigin::Agent));
-        let agents = vec!["Build: snake".to_string(), "Ehitus: snake".to_string()];
         let labels = vec!["Ehitus: snake".to_string(), "Ehitus: snake".to_string()];
-        assert_eq!(unique_labels(&agents, &labels), vec!["Ehitus: snake (Build: snake)".to_string(), "Ehitus: snake".to_string()]);
-        let single = vec!["Build: snake".to_string()];
-        assert_eq!(unique_labels(&single, &["Ehitus: snake".to_string()]), vec!["Ehitus: snake".to_string()]);
-        let three = vec!["Build: snake".to_string(), "Ehitus: snake".to_string(), "Build: snake (Build: snake)".to_string()];
+        let origins = vec![RawStreamOrigin::Build, RawStreamOrigin::Agent];
+        assert_eq!(unique_labels(&labels, &origins), vec!["Ehitus: snake (project build)".to_string(), "Ehitus: snake (console AI)".to_string()]);
+        assert_eq!(unique_labels(&["Ehitus: snake".to_string()], &[RawStreamOrigin::Build]), vec!["Ehitus: snake".to_string()]);
         let three_labels = vec!["Ehitus: snake".to_string(), "Ehitus: snake".to_string(), "Ehitus: snake (Build: snake)".to_string()];
+        let three_origins = vec![RawStreamOrigin::Build, RawStreamOrigin::Agent, RawStreamOrigin::Agent];
         assert_eq!(
-            unique_labels(&three, &three_labels),
-            vec!["Ehitus: snake (Build: snake) 2".to_string(), "Ehitus: snake".to_string(), "Ehitus: snake (Build: snake)".to_string()]
+            unique_labels(&three_labels, &three_origins),
+            vec!["Ehitus: snake (project build)".to_string(), "Ehitus: snake (console AI)".to_string(), "Ehitus: snake (Build: snake)".to_string()]
         );
     }
 
