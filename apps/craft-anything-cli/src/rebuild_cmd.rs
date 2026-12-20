@@ -17,6 +17,10 @@ pub struct RebuildArgs {
     /// A web address, an absolute path to an app, game or file, or `-` for none. A folder that
     /// already holds a project keeps its saved target.
     pub target: String,
+    /// Treat TARGET as a public GitHub repository. Pass --deep and --build-with only for
+    /// trusted sources you may share with the selected AI. Requires a desktop confirmation.
+    #[arg(long, requires_all = ["deep", "build_with"], conflicts_with_all = ["project_folder", "continue_in", "generate_assets", "unattended"])]
+    pub repository: bool,
     /// What to make, in your words; a folder that already holds a project gets it as a follow-up.
     pub request: String,
     /// Where the new project folder goes (default: the projects folder from settings).
@@ -122,6 +126,43 @@ fn run(io: &mut Io<'_>, cli: &Cli, a: &RebuildArgs) -> Result<bool, ToolError> {
         rebuild::builder_backend(&hub.config(), Some(name))?;
     }
     let (ws, message) = match &a.continue_in {
+        None if a.repository => {
+            if engine.session().clean_room() || std::env::var_os(craft_anything_engine::AGENT_ENV).is_some() {
+                return Err(ToolError::invalid("Repository imports require Deep mode and a user-initiated run."));
+            }
+            let stack =
+                rebuild::project::build_with(a.build_with.as_deref().unwrap_or_default(), &a.request, &craft_anything_engine::workspace::TargetRef::None)?;
+            let settings = engine.session().settings.clone();
+            let parent = a.projects_dir.clone().unwrap_or_else(|| settings.projects_dir());
+            let snapshot = rebuild::repository::inspect(&a.target).map_err(ToolError::invalid)?;
+            outln!(io, "{} @ {} · license {} · {} text files, {} skipped", snapshot.repo, snapshot.commit, snapshot.license, snapshot.count, snapshot.skipped);
+            let selected = rebuild::builder_backend(&hub.config(), a.backend.as_deref())?;
+            // The caller controls argv, stdin and the agent marker. Ask outside those channels.
+            let desktop = std::env::current_exe()
+                .map_err(|e| ToolError::io("CLI location", e))?
+                .with_file_name(format!("craft-anything{}", std::env::consts::EXE_SUFFIX));
+            let approved = std::process::Command::new(desktop)
+                .arg("--confirm-repository-import")
+                .arg(&snapshot.repo)
+                .arg(&snapshot.commit)
+                .arg(snapshot.count.to_string())
+                .arg(&selected.config.name)
+                .status()
+                .is_ok_and(|status| status.code() == Some(rebuild::repository::APPROVED_EXIT));
+            if !approved {
+                return Err(ToolError::invalid(
+                    "Repository import declined or dialog unavailable. Install the matching desktop app beside the CLI and zenity on Linux. No project was created.",
+                ));
+            }
+            let fields = rebuild::project::NewProjectFields {
+                stack: Some(&stack.name),
+                budget: settings.assets.budget(),
+                build_budget: settings.build.spending_limit(),
+                generate_assets: false,
+                builder: Some(&selected.config.name),
+            };
+            (snapshot.create(&parent, &a.request, fields)?, None)
+        }
         Some(dir) => (Workspace::open(&std::path::absolute(dir).map_err(|e| ToolError::io(dir.display(), e))?)?, (!a.resume).then(|| a.request.clone())),
         None => {
             use craft_anything_ai::rebuild::project::Place;
@@ -348,6 +389,15 @@ pub(crate) fn prompt_answer(io: &mut Io<'_>, context: &crate::Context, r: &Reque
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn repository_import_cannot_be_unattended() {
+        use clap::Parser;
+        let args = ["craft-anything-cli", "rebuild", "--deep", "--repository", "--build-with", "Python", "https://github.com/example/project", "Build"];
+        assert!(Cli::try_parse_from(args).is_ok());
+        let err = Cli::try_parse_from(args.into_iter().chain(["--unattended"])).err().unwrap();
+        assert_eq!(err.kind(), clap::error::ErrorKind::ArgumentConflict);
+    }
 
     fn shown(events: &[AgentEvent]) -> (String, String) {
         let (mut out, mut err) = (Vec::new(), Vec::new());

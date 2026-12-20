@@ -159,6 +159,13 @@
       "type": "string",
       "default": ""
     },
+    "pending_import": {
+      "description": "Unique instance and digest for an import awaiting desktop confirmation.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "questions": {
       "description": "What the builder's questions get in this project; none: the app's default\n(`Settings::questions`). The person's, like the budget.",
       "anyOf": [
@@ -168,6 +175,20 @@
         {
           "type": "null"
         }
+      ]
+    },
+    "repository_instance": {
+      "description": "Stable identity for this repository import across deferred launches.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repository_recipient": {
+      "description": "Recipient approved by the person, independent of automated builder preferences.",
+      "type": [
+        "string",
+        "null"
       ]
     },
     "request": {
@@ -181,10 +202,7 @@
     },
     "start_files": {
       "description": "The names in the person's folder when the project started there (at most\n[`START_FILES_SHOWN`]), so the builder knows what to start from.",
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "$ref": "#/$defs/StartFiles"
     },
     "status": {
       "$ref": "#/$defs/Status",
@@ -444,6 +462,23 @@
           "description": "Answered at once with \"decide yourself and say what you chose\".",
           "type": "string",
           "const": "decide"
+        }
+      ]
+    },
+    "StartFiles": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "deep_repository",
+            "pending_repository_review"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       ]
     },

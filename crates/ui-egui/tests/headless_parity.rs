@@ -56,6 +56,7 @@ const fn a(ui: &'static str, does: &'static str, headless: Headless) -> Action {
 const ACTIONS: &[Action] = &[
     // ---- Projects: making something --------------------------------------------------------
     a("start_make",          "start a new project from the Home prompt",       Cli("rebuild <target> <request> --build-with --backend --generate-assets")),
+    a("New project › Repository", "rebuild a public repository from a pinned snapshot", Cli("rebuild <target> <request> --repository --deep --build-with")),
     a("New project › Work on my project", "edit a project the person already has, in place", Cli("rebuild <target> <request> --project-folder --existing")),
     a("set_backend_enabled", "turn an AI on or off",                           Cli("ai on <name> / ai off <name>")),
     a("remove_backend",      "remove an AI and its key",                       Cli("ai remove <name>")),
@@ -232,6 +233,7 @@ const PLUMBING: &[(&str, &str)] = &[
     ("apply_backends", "shows a numbered worker snapshot shared by the existing Settings actions"),
     ("select_backend", "part of choose_backend; also selects an AI that finished connecting"),
     ("tick", "the frame loop"), ("show", "drawing"), ("draw", "drawing"), ("toasts", "drawing"), ("shortcuts", "keys"),
+    ("waiting_for_repository_ai", "guards send and continue while the project recipient is changing"),
     ("builder_backend", "part of start_make"), ("need_builder", "part of start_make"), ("start_run", "part of start_make"), ("start_run_with", "part of start_run and continue_build"),
     ("resume", "part of follow_up"), ("resume_with_notes", "part of follow_up and poll_run; carries saved waiting-note identities"),
     ("read_conversation", "requests an existing project's display snapshot without changing its conversation"),

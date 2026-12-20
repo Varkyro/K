@@ -25,9 +25,29 @@ pub enum Screen {
     Workbench,
 }
 
+/// Ephemeral: the source snapshot and consent must never be restored from preferences.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct RepositoryDraft {
+    pub url: String,
+    pub stack: String,
+    pub job: Option<u64>,
+    pub snapshot: Option<std::sync::Arc<craft_anything_ai::rebuild::repository::Snapshot>>,
+    pub accepted: bool,
+}
+
+impl RepositoryDraft {
+    pub fn ready(&self, deep: bool) -> bool {
+        deep && self.accepted
+            && self.job.is_none()
+            && self.snapshot.as_ref().is_some_and(|s| craft_anything_ai::rebuild::repository::name(&self.url).as_ref() == Some(&s.repo))
+    }
+}
+
 /// What the person is about to make (the Home prompt).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MakeDraft {
+    #[serde(skip)]
+    pub repository: Option<RepositoryDraft>,
     pub target: TargetRef,
     /// The address being typed for a website target.
     pub url: String,
@@ -79,9 +99,21 @@ pub struct MakeDraft {
     pub game: bool,
 }
 
+impl MakeDraft {
+    /// A recheck of even the same commit is a new review, not the one that authorized Start.
+    pub(crate) fn same_review(&self, current: &Self) -> bool {
+        match (&self.repository, &current.repository) {
+            (None, None) => true,
+            (Some(old), Some(new)) => matches!((&old.snapshot, &new.snapshot), (Some(a), Some(b)) if std::sync::Arc::ptr_eq(a,b)) && self == current,
+            _ => false,
+        }
+    }
+}
+
 impl Default for MakeDraft {
     fn default() -> Self {
         MakeDraft {
+            repository: None,
             target: TargetRef::None,
             url: String::new(),
             request: String::new(),

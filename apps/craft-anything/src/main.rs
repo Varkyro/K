@@ -114,6 +114,17 @@ fn main() -> eframe::Result {
     let Some(launch_args) = prepare_launch() else {
         return Ok(());
     };
+    if let [flag, repo, commit, count, recipient] = launch_args.as_slice()
+        && flag == "--confirm-repository-import"
+    {
+        let prompt = craft_anything_ui_egui::confirm_repository_import(
+            &repo.to_string_lossy(),
+            &commit.to_string_lossy(),
+            &count.to_string_lossy(),
+            &recipient.to_string_lossy(),
+        );
+        std::process::exit(if prompt { craft_anything_ai::rebuild::repository::APPROVED_EXIT } else { 1 });
+    }
     let is_nightly = craft_nightly::current().is_some_and(craft_nightly::Profile::is_nightly);
     // A nightly build is updated by the Launcher only, so it never finishes a stable update helper.
     if !is_nightly && let Some(result) = craft_anything_ui_egui::updates::finish_helper() {

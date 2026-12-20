@@ -44,6 +44,7 @@ sys-locale = "0.3.2"
 muda = { version = "0.21.2", default-features = false }
 
 [dev-dependencies]
+craft-anything-ai = { workspace = true, features = ["test-support"] }
 craft-anything-testkit = { workspace = true }
 egui_kittest = { workspace = true, features = ["wgpu", "snapshot", "eframe"] }
 tempfile = "3"

@@ -48,7 +48,7 @@ pub fn normalize_url(s: &str) -> String {
 /// The target the draft will use: the picked one, the typed address, or an address in the request.
 /// "Work on my project" has none: an address in its request is a link to add, not an original.
 pub fn resolve_target(d: &MakeDraft) -> TargetRef {
-    if d.mine {
+    if d.mine || d.repository.is_some() {
         return TargetRef::None;
     }
     if d.target != TargetRef::None {
@@ -63,6 +63,9 @@ pub fn resolve_target(d: &MakeDraft) -> TargetRef {
 /// A game is being copied or made, so it's built with a game engine ("Build with").
 pub fn is_game(kinds: &craft_anything_ai::rebuild::KindRegistry, d: &MakeDraft) -> bool {
     use craft_anything_ai::rebuild::GameKind;
+    if d.repository.is_some() {
+        return false;
+    }
     if let Some(stack) = own_stack(kinds, d) {
         return craft_anything_engines::game::Builder::from_stack(stack).is_some();
     }
@@ -103,6 +106,9 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
     if let Some(i) = picked {
         let left = d.mine && i != 1;
         (d.mine, d.look) = (i == 1, i == 2);
+        if i != 0 {
+            d.repository = None;
+        }
         if d.mine {
             // The person's own project: there's nothing to recreate.
             (d.target, d.editing_url, d.found, d.builder, d.game) = (TargetRef::None, false, None, None, false);
@@ -134,6 +140,7 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
         // How closely the original may be looked at: in view from the start, chosen once there is one.
         ui.add_space(theme::space::LG);
         reach_choice(app, ui);
+        repository_panel(app, ui);
         ui.add_space(theme::space::LG);
         step_title(ui, 2, "Say what you want");
         ui.add_space(theme::space::MD);
@@ -141,6 +148,7 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
         // "Start fresh" contradicts the choice).
         let d = &app.state.make;
         let hint = match &d.target {
+            _ if d.repository.is_some() => "For example: rebuild the editor with a new design and add offline search",
             TargetRef::Local { .. } if d.game => "For example: the same game, with a high-score table",
             TargetRef::Local { .. } => "For example: the same app, but simpler",
             TargetRef::Website { .. } => "For example: recreate this website",
@@ -150,7 +158,7 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
         // Websites are photographed for the builder; anything else looks right from pictures.
         let website = matches!(resolve_target(d), TargetRef::Website { .. }) || d.editing_url;
         let submit = request_box(app, ui, hint, (!website).then_some("Add pictures of the original (optional: screenshots help it look right)"));
-        if app.state.make.request.trim().is_empty() {
+        if app.state.make.request.trim().is_empty() && app.state.make.repository.is_none() {
             ui.add_space(theme::space::SM);
             suggestions(app, ui);
         }
@@ -160,12 +168,19 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
             crate::builders::built_by(app, ui);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let ready = !app.state.make.request.trim().is_empty()
+                    && app.state.make.repository.as_ref().is_none_or(|r| r.ready(app.settings.deep_mode))
                     && url_problem(&app.state.make.url).is_none()
                     && app.creating.is_none()
                     && app.signing_in.is_none();
                 let start =
                     ui.add(widgets::Button::new(widgets::ButtonKind::Primary, "Start").icon(Some("sparkles")).size(theme::ControlSize::Hero).enabled(ready));
-                let wait = if app.signing_in.is_some() { "Finish signing in to the site first." } else { "Say what you want first." };
+                let wait = if app.state.make.repository.as_ref().is_some_and(|r| !r.ready(app.settings.deep_mode)) {
+                    "Review the repository and confirm permission first."
+                } else if app.signing_in.is_some() {
+                    "Finish signing in to the site first."
+                } else {
+                    "Say what you want first."
+                };
                 let start = if ready { start } else { start.on_disabled_hover_text(tr(wait)) };
                 if (start.clicked() || submit) && ready {
                     app.start_make();
@@ -174,7 +189,9 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
         });
         // Where it's saved: secondary to Start, so under it.
         ui.add_space(theme::space::SM);
-        crate::folders::make_line(app, ui);
+        if app.state.make.repository.is_none() {
+            crate::folders::make_line(app, ui);
+        }
     });
 }
 
@@ -393,17 +410,24 @@ fn choose_target(app: &mut CraftApp, ui: &mut Ui) {
     let d = &app.state.make;
     let local = matches!(d.target, TargetRef::Local { .. }).then_some(d.game);
     let website = local.is_none() && (d.editing_url || !d.url.is_empty());
-    let scratch = local.is_none() && !website;
+    let scratch = local.is_none() && !website && d.repository.is_none();
     let tile = |icon, label, on| widgets::Tile { icon, label, blurb: "", on };
     let tiles = [
         tile("globe", "A website", website),
         tile("app-window", "An app", local == Some(false)),
         tile("puzzle", "A game", local == Some(true)),
         tile("sparkles", "Start fresh", scratch),
+        tile("folder", "Repository", d.repository.is_some()),
     ];
-    let pick = widgets::choice_tiles(ui, &tiles, 4, 60.0);
+    let pick = widgets::choice_tiles(ui, &tiles, 5, 60.0);
     let m = &mut app.state.make;
-    if matches!(pick, Some(0) | Some(3)) {
+    if pick == Some(4) && m.repository.is_none() {
+        m.repository = Some(crate::state::RepositoryDraft { stack: "Python".into(), ..Default::default() });
+        (m.folder, m.folder_files, m.folder_stack, m.existing) = (None, None, None, None);
+    } else if pick.is_some() && pick != Some(4) {
+        m.repository = None;
+    }
+    if matches!(pick, Some(0) | Some(3) | Some(4)) {
         // A different kind of start: forget the last game's engine and the engine picked for it.
         m.found = None;
         m.builder = None;
@@ -423,6 +447,9 @@ fn choose_target(app: &mut CraftApp, ui: &mut Ui) {
         None => {}
     }
     let m = &mut app.state.make;
+    if m.repository.is_some() {
+        return;
+    }
     // Recomputed so the address field shows on the very frame "A website" is clicked.
     let website = !matches!(m.target, TargetRef::Local { .. }) && (m.editing_url || !m.url.is_empty());
     if let TargetRef::Local { path } = m.target.clone() {
@@ -468,6 +495,59 @@ fn choose_target(app: &mut CraftApp, ui: &mut Ui) {
     // A window already open stays in view (with its way out) whatever is picked meanwhile.
     if url.is_some() || app.signing_in.is_some() {
         sign_in(app, ui, url.as_deref(), from_request);
+    }
+}
+
+fn repository_panel(app: &mut CraftApp, ui: &mut Ui) {
+    use craft_anything_ai::rebuild::{repository, stacks};
+    let recipient = app.state.make.ai.clone().or_else(|| app.default_builder());
+    let Some(repo) = &mut app.state.make.repository else { return };
+    ui.add_space(theme::space::MD);
+    let label = ui.label(tr("Public GitHub repository"));
+    let field = ui.add(egui::TextEdit::singleline(&mut repo.url).hint_text("https://github.com/owner/project").desired_width(520.0)).labelled_by(label.id);
+    if field.changed() {
+        repo.snapshot = None;
+        repo.accepted = false;
+        repo.job = None;
+    }
+    let valid = repository::name(&repo.url).is_some();
+    if !valid && !repo.url.trim().is_empty() {
+        ui.label(tr("Paste the project root URL, without a branch or file path."));
+    }
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Build with"));
+        let choice = widgets::combo(ui, egui::ComboBox::from_id_salt("repository-stack"), 230.0, repo.stack.clone(), |ui| {
+            for stack in stacks::catalogue().iter().filter(|s| s.engine.is_none()) {
+                ui.selectable_value(&mut repo.stack, stack.name.clone(), &stack.name);
+            }
+        });
+        widgets::named(choice.response, "Build with");
+        let check = widgets::Button::new(widgets::ButtonKind::Secondary, "Check repository").enabled(valid && app.settings.deep_mode && repo.job.is_none());
+        if ui.add(check).clicked() {
+            let url = repo.url.clone();
+            repo.accepted = false;
+            repo.snapshot = None;
+            repo.job = Some(
+                app.jobs.spawn(tr("Check repository"), false, move |_| repository::inspect(&url).map(|s| crate::Done::Repository(std::sync::Arc::new(s)))),
+            );
+        }
+    });
+    if !app.settings.deep_mode {
+        ui.label(tr("Choose Deep above to read source files. This changes the mode for the whole app."));
+    } else if repo.job.is_some() {
+        ui.label(tr("Downloading and checking the repository…"));
+    } else if let Some(snapshot) = &repo.snapshot {
+        ui.label(format!("{} · {} · {} {}", snapshot.repo, &snapshot.commit[..10], tr("License reported by GitHub:"), snapshot.license));
+        ui.label(format!("{} {} · {} {}", snapshot.count, tr("text files"), snapshot.skipped, tr("skipped")));
+        ui.label(tr("Start shares reference text with the selected AI. The builder can run commands. Check the license and trust the source first."));
+        if ui
+            .add_enabled(recipient.is_some(), egui::Checkbox::new(&mut repo.accepted, tr("I trust this repository and have permission to use its contents.")))
+            .changed()
+            && repo.accepted
+        {
+            // Pin even the automatic selection to the recipient visible at approval.
+            app.state.make.ai = recipient;
+        }
     }
 }
 
@@ -649,7 +729,7 @@ fn mode_choice(app: &mut CraftApp, ui: &mut Ui) {
 /// With no original yet there's nothing to look inside: the tiles are dimmed and say so.
 fn reach_choice(app: &mut CraftApp, ui: &mut Ui) {
     let d = &app.state.make;
-    let original = matches!(d.target, TargetRef::Local { .. }) || d.editing_url || !d.url.is_empty();
+    let original = d.repository.is_some() || matches!(d.target, TargetRef::Local { .. }) || d.editing_url || !d.url.is_empty();
     ui.add_enabled_ui(original, |ui| look_inside(app, ui));
     if !original {
         let t = Tokens::get(ui.ctx());

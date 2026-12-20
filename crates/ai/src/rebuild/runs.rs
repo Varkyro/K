@@ -78,11 +78,14 @@ impl RunSet {
         // A new attempt must not show the previous run's Try again line, even when it is queued or
         // refused before a builder turn. The same reset is in a direct `RebuildRun::start`, and a
         // failed reset refuses the attempt instead of leaving the old line saved.
+        ws = ws.reopen_for_run()?;
         clear_last_run(&ws.root)?;
         // Queueing saves its waiting status too. Keep the last run's final session and builder
         // choices, rather than writing them back from the caller's older project snapshot.
-        ws.reload()?;
+        ws = ws.reopen_for_run()?;
+        ws.require_reviewed()?;
         let saved = queued_request::restore(&ws, &mut opts)?;
+        ws.require_recipient(opts.backend.as_deref())?;
         if self.active() < self.limit && self.queue.is_empty() {
             let root = ws.root.clone();
             let run = (self.starter)(hub, ws.clone(), opts)?;
@@ -110,7 +113,14 @@ impl RunSet {
             let Some((ws, opts)) = self.queue.pop_front() else { break };
             // The project as it is now (its Builder may have been changed while it waited), the copy
             // `RebuildRun::start` reads too.
-            let ws = Workspace::open(&ws.root).unwrap_or(ws);
+            let ws = match ws.reopen_for_run() {
+                Ok(current) => current,
+                Err(e) => {
+                    // Neither status nor queued requests belong to us in a replacement folder.
+                    out.push((ws.root, RunEvent::Finished { ok: false, message: e.for_people(), paused: false }));
+                    continue;
+                }
+            };
             let root = ws.root.clone();
             let mut keep = ws.clone();
             let saved = queued_request::QueuedRequest::from_options(&opts);
@@ -355,6 +365,36 @@ mod tests {
         let mut reopened = RunSet::new(1).with_starter(remembering_requests(seen.clone()));
         reopened.start(&hub, b, RunOptions::default()).unwrap();
         assert_eq!(seen.lock().unwrap()[0].0.as_deref(), Some("Retry this request"));
+    }
+
+    #[test]
+    fn repository_launch_rejects_reused_folders_before_start_and_at_queue_drain() {
+        for queued in [false, true] {
+            for same_builder in [false, true] {
+                let d = tempfile::tempdir().unwrap();
+                let create = || Workspace::create_repository(d.path(), "Repo", "Test", |m| m.builder = Some("Agent".into()), b"{}").unwrap();
+                let old = create();
+                let blocker = Workspace::create(d.path(), "Blocker", "Wait", TargetRef::None).unwrap();
+                let hub = hub();
+                let fake = StandIns::new();
+                let mut set = RunSet::new(1).with_starter(fake.starter());
+                if queued {
+                    set.start(&hub, blocker.clone(), RunOptions::default()).unwrap();
+                    set.start(&hub, old.clone(), RunOptions::default()).unwrap();
+                }
+                std::fs::rename(&old.root, d.path().join("moved")).unwrap();
+                let next = if same_builder { create() } else { Workspace::create(d.path(), "Repo", "Test", TargetRef::None).unwrap() };
+                assert_eq!(old.root, next.root);
+                if queued {
+                    fake.finish(&blocker.root);
+                    assert!(set.poll(&hub).iter().any(|(root, event)| root == &next.root && matches!(event, RunEvent::Finished { ok: false, .. })));
+                } else {
+                    assert!(set.start(&hub, old, RunOptions::default()).is_err());
+                }
+                assert!(!fake.started().contains(&next.root));
+                assert_eq!(Workspace::open(&next.root).unwrap().manifest, next.manifest);
+            }
+        }
     }
 
     #[test]

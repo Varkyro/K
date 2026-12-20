@@ -5572,6 +5572,22 @@ fn a_saved_builder_that_is_off_or_gone_is_named_for_headless_starts() {
     assert_eq!((r.saved.as_str(), r.used.as_str()), ("Gone", "Claude Code"));
 }
 
+#[test]
+fn repository_refuses_to_replace_a_disabled_or_missing_builder() {
+    use crate::{AiConfig, BackendConfig, BackendEntry, BackendKind};
+    let d = tempfile::tempdir().unwrap();
+    let ws = Workspace::create_repository(d.path(), "Repo", "Test", |m| m.builder = Some("Codex".into()), b"{}").unwrap();
+    let mut cfg = AiConfig::default();
+    for (name, enabled) in [("Other", true), ("Codex", false)] {
+        let config = BackendConfig { name: name.into(), kind: BackendKind::AgentCli, model: String::new(), base_url: None, ssh_host: None, enabled };
+        cfg.upsert(BackendEntry { config, options: Default::default() });
+    }
+    assert!(builder_backend(&cfg, super::project_builder(&cfg, &ws)).is_err());
+    cfg.backends.retain(|b| b.config.name != "Codex");
+    assert!(builder_backend(&cfg, super::project_builder(&cfg, &ws)).is_err());
+    assert!(builder_backend(&cfg, Some("Other")).is_ok());
+}
+
 /// A question answered by the default AI still says which saved builder it replaced.
 #[cfg(unix)]
 #[test]

@@ -93,6 +93,13 @@ pub fn ask(
     if question.is_empty() || question.len() > MAX_QUESTION {
         return Err(ToolError::invalid(format!("A question is 1 to {MAX_QUESTION} characters.")));
     }
+    let current = ws.reopen_for_run()?;
+    let ws = &current;
+    ws.require_reviewed()?;
+    if !settings.deep_mode && ws.manifest.start_files == [super::repository::FILE] {
+        return Err(ToolError::invalid("Repository project questions require Deep mode."));
+    }
+    ws.require_recipient(None)?;
     let cfg = crate::AiConfig::from_settings(settings);
     let builder_replacement = super::builder_replacement(&cfg, ws, None);
     let builder_notice = builder_replacement.as_ref().map(|r| super::replaced_builder_notice(&r.saved, &r.used));
@@ -346,6 +353,18 @@ fn ago(d: Duration) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn repository_questions_refuse_clean_room_before_choosing_an_answerer() {
+        let d = tempfile::tempdir().unwrap();
+        let engine = Arc::new(Engine::new(craft_anything_engine::testing::session()));
+        let hub = AiHub::with_stores(engine, d.path().join("settings.toml"), crate::KeyStore::file_only(d.path().join("keys.toml")));
+        let mut settings = hub.engine.session().settings.clone();
+        settings.deep_mode = false;
+        let ws = Workspace::create_repository(d.path(), "Repo", "Test", |_| {}, b"{}").unwrap();
+        let result = ask(&hub, &settings, None, &ws, "What is in this project?", &CancelToken::default());
+        assert!(result.err().is_some_and(|e| e.message.contains("Deep mode")));
+    }
 
     /// A file changed between 24 and 48 hours ago was listed as "1 days ago".
     #[test]

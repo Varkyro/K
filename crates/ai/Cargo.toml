@@ -9,6 +9,9 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+test-support = []
+
 [dependencies]
 schemars = { workspace = true }
 craft-anything-evidence = { workspace = true }

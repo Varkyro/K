@@ -365,6 +365,10 @@ fn project_builder_set(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, T
     let cfg = crate::AiConfig::from_settings(&ctx.session.settings);
     let mut ws = open(&p.project)?;
     if let Some(name) = p.builder.as_deref().map(str::trim).filter(|n| !n.is_empty()) {
+        ws.require_reviewed()?;
+        if ws.manifest.start_files == [super::repository::FILE] {
+            return Err(ToolError::invalid("Approve a new repository AI in the desktop project."));
+        }
         if name.eq_ignore_ascii_case("default") {
             ws.set_person(|m| m.builder = None)?;
         } else {
@@ -890,6 +894,12 @@ mod tests {
         let e = Engine::shared(s, specs());
         let ws = Workspace::create(d.path(), "Notes", "A notes app", TargetRef::None).unwrap();
         let call = |p: Value| e.call("project_builder_set", p, CallOptions::new(Caller::Cli)).map(|o| o.to_json()["result"].clone());
+
+        let repo = Workspace::create_repository(d.path(), "Repo", "Test", |m| m.builder = Some("Original".into()), b"{}").unwrap();
+        for name in ["Claude", "default"] {
+            assert!(call(json!({"project": repo.root, "builder": name})).is_err());
+        }
+        assert_eq!(Workspace::open(&repo.root).unwrap().manifest.builder.as_deref(), Some("Original"));
 
         // Nothing chosen yet: the app's own choice builds.
         let read = call(json!({"project": ws.root})).unwrap();
