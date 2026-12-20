@@ -780,7 +780,7 @@ fn ai(app: &mut CraftApp, ui: &mut Ui) {
                             .map(str::to_string)
                             .unwrap_or_else(|| if b.model == "opencode" { tr("OpenCode default") } else { tr("Model default") });
                         ui.label(trf("Model: {model}", &[("model", &current)]));
-                        let thinking = options.and_then(|o| o.cli_thinking).map(|d| d.title().to_string()).unwrap_or_else(|| tr("Model default"));
+                        let thinking = options.and_then(|o| o.cli_thinking).map(|d| tr(d.title())).unwrap_or_else(|| tr("Model default"));
                         ui.label(format!("{}: {thinking}", tr("Thinking depth")));
                         if let Some(picker) = app.agent_model_picker.as_mut().filter(|p| p.context.backend.config.name == b.name) {
                             let previous = picker.model.clone();
@@ -852,16 +852,15 @@ fn ai(app: &mut CraftApp, ui: &mut Ui) {
                             }
                             if !effort_levels.is_empty() {
                                 let label = ui.label(RichText::new(tr("Effort:")).color(t.text_faint).size(theme::CAPTION));
-                                let shown = effort.map_or("default", craft_anything_ai::Effort::as_str);
+                                let shown = tr(effort.map_or("default", craft_anything_ai::Effort::as_str));
                                 widgets::dropdown(("effort", &b.name))
                                     .selected_text(shown)
                                     .show_ui(ui, |ui| {
                                         // Claude always has a level; an OpenAI-style API is sent none until one is chosen.
                                         let unset = (effort_levels != craft_anything_ai::Effort::ALL).then_some(None);
                                         for e in unset.into_iter().chain(effort_levels.iter().map(|&e| Some(e))) {
-                                            if widgets::menu_item(ui, e == effort, e.map_or("default", craft_anything_ai::Effort::as_str)).clicked()
-                                                && e != effort
-                                            {
+                                            let wording = tr(e.map_or("default", craft_anything_ai::Effort::as_str));
+                                            if widgets::menu_item(ui, e == effort, wording).clicked() && e != effort {
                                                 chosen_effort = Some((b.name.clone(), e));
                                             }
                                         }
@@ -1261,9 +1260,10 @@ fn ai(app: &mut CraftApp, ui: &mut Ui) {
             let text_right = if right.width() > 0.0 { right.left() - ui.spacing().item_spacing.x } else { top.right() };
             let mut left_ui =
                 ui.new_child(egui::UiBuilder::new().max_rect(top.with_max_x(text_right.max(top.left()))).layout(egui::Layout::top_down(egui::Align::Min)));
+            let reason = crate::detect_tabs::reason_words(&d.reason);
             left_ui.add(egui::Label::new(RichText::new(&d.suggestion.name).font(theme::medium(theme::SMALL))).wrap());
             left_ui.add(
-                egui::Label::new(RichText::new(&d.reason).color(t.text_faint).size(theme::CAPTION).line_height(Some(theme::leading(theme::CAPTION)))).wrap(),
+                egui::Label::new(RichText::new(&reason).color(t.text_faint).size(theme::CAPTION).line_height(Some(theme::leading(theme::CAPTION)))).wrap(),
             );
             ui.advance_cursor_after_rect(left_ui.min_rect().union(right));
             // A host from ~/.ssh/config may run the agent under another name or path: give it
@@ -1934,11 +1934,10 @@ fn safety(app: &mut CraftApp, ui: &mut Ui) {
 }
 
 /// What to tell the person at startup when their settings couldn't be loaded: `why` names the
-/// file, and the rest says what that means until it's fixed. `None` when they loaded. English for
-/// now: the wording needs a native speaker's check before it joins the catalogs.
+/// file, and the rest says what that means until it's fixed. `None` when they loaded.
 pub(crate) fn not_loaded_warning(settings: &craft_anything_engine::Settings) -> Option<String> {
     let why = settings.not_loaded.as_deref()?;
-    Some(format!("{why}. Until that's fixed, Craft Anything uses its default settings and won't save over it."))
+    Some(trf("{why}. Until that's fixed, Craft Anything uses its default settings and won't save over it.", &[("why", why)]))
 }
 
 /// What a settings save that failed says: a line in the person's language first, then what the

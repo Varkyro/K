@@ -103,6 +103,45 @@ fn tab_of_part(part: &Part) -> DetectTab {
     if part.finds_agents() { DetectTab::Harnesses } else { DetectTab::Providers }
 }
 
+/// Translate the plain-words reason a detected AI card carries. Reasons are built in the AI crate
+/// as English sentences, so their fixed parts are looked up here. A reason that matches none of
+/// the known forms (for example a test fixture) is shown unchanged.
+pub(crate) fn reason_words(reason: &str) -> String {
+    use crate::i18n::{tr, trf};
+    if let Some(rest) = reason.strip_prefix("Found ") {
+        if let Some(var) = rest.strip_suffix(" in your environment") {
+            return trf("Found {var} in your environment", &[("var", var)]);
+        }
+        if let Some(name) = rest.strip_suffix(" running with 1 model") {
+            return trf("Found {name} running with 1 model", &[("name", name)]);
+        }
+        if let Some((name, n)) = rest.strip_suffix(" models").and_then(|s| s.rsplit_once(" running with "))
+            && !n.is_empty()
+            && n.chars().all(|c| c.is_ascii_digit())
+        {
+            return trf("Found {name} running with {n} models", &[("name", name), ("n", n)]);
+        }
+        if let Some((name, address)) = rest.rsplit_once(" running at ") {
+            return trf("Found {name} running at {address}", &[("name", name), ("address", address)]);
+        }
+        if let Some((name, path)) = rest.rsplit_once(" at ") {
+            return trf("Found {name} at {path}", &[("name", name), ("path", path)]);
+        }
+    }
+    if let Some(rest) = reason.strip_prefix("SSH host ")
+        && let Some((host, label)) = rest.split_once(" from ~/.ssh/config (adding it checks that ")
+        && let Some(label) = label.strip_suffix(" is installed there)")
+    {
+        return trf("SSH host {host} from ~/.ssh/config (adding it checks that {label} is installed there)", &[("host", host), ("label", label)]);
+    }
+    match reason {
+        "Gemini: paste a free key from Google AI Studio (aistudio.google.com/api-keys)"
+        | "OpenRouter: paste your key (it starts with sk-or-), then choose any model it offers"
+        | "OpenCode Go, with its key in your environment" => tr(reason),
+        _ => reason.to_string(),
+    }
+}
+
 /// One line naming the searches of `tab` that the last scan left out, so a short list isn't taken for
 /// all there is. It is a live region: it appears when the scan ends, away from keyboard focus. Nothing
 /// is drawn when each of the tab's searches answered.

@@ -30,6 +30,11 @@ pub fn build_agent(root: &Path) -> String {
     format!("Build: {name}")
 }
 
+/// The stream's name as shown in the picker: a project build's fixed `Build:` prefix is translated.
+fn agent_label(agent: &str) -> String {
+    agent.strip_prefix("Build: ").map_or_else(|| agent.to_string(), |name| trf("Build: {name}", &[("name", name)]))
+}
+
 /// Record what builds polled this frame, each project's agent events together, in order.
 pub fn record_runs(raw: &mut RawStreams, events: &[(PathBuf, RunEvent)]) {
     let mut batch: Vec<AgentEvent> = Vec::new();
@@ -85,7 +90,8 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
     let current = app.state.raw_agent.clone().filter(|a| agents.contains(a)).or_else(|| agents.last().cloned()).unwrap_or_default();
     ui.horizontal_wrapped(|ui| {
         if agents.len() > 1 {
-            let names: Vec<&str> = agents.iter().map(String::as_str).collect();
+            let labels: Vec<String> = agents.iter().map(|a| agent_label(a)).collect();
+            let names: Vec<&str> = labels.iter().map(String::as_str).collect();
             let sel = agents.iter().position(|a| *a == current).unwrap_or(0);
             if let Some(i) = widgets::segmented(ui, &names, sel, theme::ControlSize::Small) {
                 app.state.raw_agent = agents.get(i).cloned();

@@ -68,18 +68,17 @@ pub fn agent_model_picker(ui: &mut Ui, picker: &mut AgentModelPicker) -> bool {
     let depths = model.map(|m| m.thinking.as_slice()).unwrap_or_default();
     ui.label(tr("Thinking depth"));
     let default_depth = tr("Model default");
-    let response = widgets::dropdown(("agent-thinking", &picker.context.backend.config.name))
-        .selected_text(picker.thinking.map(|d| d.title()).unwrap_or(&default_depth))
-        .show_ui(ui, |ui| {
-            if widgets::menu_item(ui, picker.thinking.is_none(), &default_depth).clicked() {
-                picker.thinking = None;
+    let selected_depth = picker.thinking.map_or_else(|| default_depth.clone(), |d| tr(d.title()));
+    let response = widgets::dropdown(("agent-thinking", &picker.context.backend.config.name)).selected_text(selected_depth).show_ui(ui, |ui| {
+        if widgets::menu_item(ui, picker.thinking.is_none(), &default_depth).clicked() {
+            picker.thinking = None;
+        }
+        for depth in depths {
+            if widgets::menu_item(ui, picker.thinking == Some(*depth), tr(depth.title())).clicked() {
+                picker.thinking = Some(*depth);
             }
-            for depth in depths {
-                if widgets::menu_item(ui, picker.thinking == Some(*depth), depth.title()).clicked() {
-                    picker.thinking = Some(*depth);
-                }
-            }
-        });
+        }
+    });
     widgets::named(response.response, "Thinking depth");
     let unsupported = picker.thinking.is_some_and(|d| !depths.contains(&d));
     if unsupported {

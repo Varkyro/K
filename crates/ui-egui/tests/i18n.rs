@@ -159,11 +159,14 @@ fn builder_replacement_notices(dir: &Path) {
         let settings = Settings { mode: Mode::Beginner, first_run_done: true, language: code.into(), ..Default::default() };
         let mut h = harness(settings, &dir);
         let turkish = i18n::language() == "tr";
+        let estonian = i18n::language() == "et";
         let notice = |saved: &str, used: &str| {
             if turkish {
                 format!(
                     "Bu proje için seçilen yapay zekâ ({saved}) devre dışı bırakılmış veya artık yapılandırılmamış. Projeyi bunun yerine {used} oluşturacak."
                 )
+            } else if estonian {
+                format!("Selle projekti jaoks valitud AI ({saved}) on välja lülitatud või pole enam seadistatud. Selle asemel ehitasid {used}.")
             } else {
                 craft_anything_ai::rebuild::replaced_builder_notice(saved, used)
             }
