@@ -1260,7 +1260,7 @@ fn ai(app: &mut CraftApp, ui: &mut Ui) {
             let text_right = if right.width() > 0.0 { right.left() - ui.spacing().item_spacing.x } else { top.right() };
             let mut left_ui =
                 ui.new_child(egui::UiBuilder::new().max_rect(top.with_max_x(text_right.max(top.left()))).layout(egui::Layout::top_down(egui::Align::Min)));
-            let reason = crate::detect_tabs::reason_words(&d.reason);
+            let reason = crate::detect_tabs::reason_words(&d);
             left_ui.add(egui::Label::new(RichText::new(&d.suggestion.name).font(theme::medium(theme::SMALL))).wrap());
             left_ui.add(
                 egui::Label::new(RichText::new(&reason).color(t.text_faint).size(theme::CAPTION).line_height(Some(theme::leading(theme::CAPTION)))).wrap(),

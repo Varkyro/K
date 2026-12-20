@@ -31,6 +31,14 @@ pub const AGENTS: usize = 8;
 /// How far back a tool's result looks for its call (entries).
 const CALL_LOOKBACK: usize = 256;
 
+/// Where a raw stream comes from: the console's AI or a project's build.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum RawStreamOrigin {
+    #[default]
+    Agent,
+    Build,
+}
+
 /// What an entry is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -344,53 +352,69 @@ impl RawLog {
 /// One raw record per agent, so agents running at once each keep their own.
 #[derive(Debug, Default)]
 pub struct RawStreams {
-    /// In the order the agents first appeared, each with when it was last updated.
-    logs: Vec<(u64, RawLog)>,
+    /// In the order the agents first appeared, each with when it was last updated and where it
+    /// came from.
+    logs: Vec<(u64, RawLog, RawStreamOrigin)>,
     clock: u64,
 }
 
 impl RawStreams {
     /// The record for `agent`, started if there is none. Past [`AGENTS`], the record updated
     /// longest ago goes.
-    fn log_mut(&mut self, agent: &str) -> Option<&mut RawLog> {
+    fn log_mut(&mut self, agent: &str, origin: RawStreamOrigin) -> Option<&mut RawLog> {
         self.clock = self.clock.saturating_add(1);
         let now = self.clock;
-        if !self.logs.iter().any(|(_, l)| l.agent == agent) {
+        if !self.logs.iter().any(|(_, l, _)| l.agent == agent) {
             if self.logs.len() >= AGENTS
-                && let Some(oldest) = self.logs.iter().enumerate().min_by_key(|(_, (t, _))| *t).map(|(i, _)| i)
+                && let Some(oldest) = self.logs.iter().enumerate().min_by_key(|(_, (t, _, _))| *t).map(|(i, _)| i)
             {
                 self.logs.remove(oldest);
             }
-            self.logs.push((now, RawLog::new(agent)));
+            self.logs.push((now, RawLog::new(agent), origin));
         }
-        let slot = self.logs.iter_mut().find(|(_, l)| l.agent == agent)?;
+        let slot = self.logs.iter_mut().find(|(_, l, _)| l.agent == agent)?;
         slot.0 = now;
         Some(&mut slot.1)
     }
 
     /// A message `agent` was sent.
     pub fn record_sent(&mut self, agent: &str, text: &str) {
-        if let Some(log) = self.log_mut(agent) {
+        self.record_sent_as(agent, RawStreamOrigin::Agent, text);
+    }
+
+    /// A message `agent` with `origin` was sent.
+    pub fn record_sent_as(&mut self, agent: &str, origin: RawStreamOrigin, text: &str) {
+        if let Some(log) = self.log_mut(agent, origin) {
             log.record_sent(text);
         }
     }
 
     /// Events polled from `agent`'s conversation, in order.
     pub fn record(&mut self, agent: &str, events: &[AgentEvent]) {
+        self.record_as(agent, RawStreamOrigin::Agent, events);
+    }
+
+    /// Events polled from `agent`'s conversation with `origin`, in order.
+    pub fn record_as(&mut self, agent: &str, origin: RawStreamOrigin, events: &[AgentEvent]) {
         if !events.is_empty()
-            && let Some(log) = self.log_mut(agent)
+            && let Some(log) = self.log_mut(agent, origin)
         {
             log.record(events);
         }
     }
 
     pub fn get(&self, agent: &str) -> Option<&RawLog> {
-        self.logs.iter().map(|(_, l)| l).find(|l| l.agent == agent)
+        self.logs.iter().map(|(_, l, _)| l).find(|l| l.agent == agent)
+    }
+
+    /// Where `agent`'s stream came from; the console's AI when it has no record.
+    pub fn origin(&self, agent: &str) -> RawStreamOrigin {
+        self.logs.iter().find(|(_, l, _)| l.agent == agent).map_or(RawStreamOrigin::Agent, |(_, _, origin)| *origin)
     }
 
     /// The agents with a record, in the order they first appeared.
     pub fn agents(&self) -> impl Iterator<Item = &str> {
-        self.logs.iter().map(|(_, l)| l.agent.as_str())
+        self.logs.iter().map(|(_, l, _)| l.agent.as_str())
     }
 
     pub fn is_empty(&self) -> bool {
@@ -536,6 +560,16 @@ mod tests {
         assert_eq!(snake, vec![(RawKind::Sent, "build it".into()), (RawKind::Received, "Snake game.".into())]);
         assert_eq!(notes, vec![(RawKind::Sent, "make notes".into()), (RawKind::Received, "Notes app.".into())]);
         assert_eq!(s.agents().collect::<Vec<_>>(), vec!["builder: snake", "builder: notes"]);
+    }
+
+    #[test]
+    fn streams_remember_whether_they_are_builds() {
+        let mut s = RawStreams::default();
+        s.record_sent_as("Build: snake", RawStreamOrigin::Build, "build it");
+        s.record_sent("Claude", "hello");
+        assert_eq!(s.origin("Build: snake"), RawStreamOrigin::Build);
+        assert_eq!(s.origin("Claude"), RawStreamOrigin::Agent);
+        assert_eq!(s.origin("missing"), RawStreamOrigin::Agent);
     }
 
     #[test]

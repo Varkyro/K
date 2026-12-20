@@ -379,7 +379,7 @@ fn brain_card(app: &mut CraftApp, ui: &mut Ui, d: &Detected) {
         #[cfg(test)]
         lead.ctx().data_mut(|data| data.insert_temp(provider_icon_rect_id(&name), icon));
         lead.vertical(|ui| {
-            let reason = crate::detect_tabs::reason_words(&d.reason);
+            let reason = crate::detect_tabs::reason_words(d);
             ui.add(egui::Label::new(theme::heading(&name, theme::CARD)).truncate());
             ui.add(egui::Label::new(RichText::new(&reason).color(t.text_dim).size(theme::SMALL)).truncate()).on_hover_text(reason);
         });

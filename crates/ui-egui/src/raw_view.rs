@@ -6,9 +6,10 @@ use crate::i18n::{tr, trf};
 use crate::theme::{self, Tokens};
 use crate::{CraftApp, icons, widgets};
 use craft_anything_ai::AgentEvent;
-use craft_anything_ai::raw::{RawEntry, RawFilter, RawKind, RawStreams};
+use craft_anything_ai::raw::{RawEntry, RawFilter, RawKind, RawStreamOrigin, RawStreams};
 use craft_anything_ai::rebuild::RunEvent;
 use egui::{RichText, Ui};
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 /// Newest entries drawn at once; older ones stay in the record (the CLI prints them all).
@@ -30,23 +31,53 @@ pub fn build_agent(root: &Path) -> String {
     format!("Build: {name}")
 }
 
-/// The stream's name as shown in the picker: a project build's fixed `Build:` prefix is translated.
-fn agent_label(agent: &str) -> String {
+/// The stream's name as shown in the picker: only a project build's fixed `Build:` prefix is
+/// translated. A console backend may be named anything, including text starting with `Build: `,
+/// so its origin decides, not the key's spelling.
+fn agent_label(agent: &str, origin: RawStreamOrigin) -> String {
+    if origin != RawStreamOrigin::Build {
+        return agent.to_string();
+    }
     agent.strip_prefix("Build: ").map_or_else(|| agent.to_string(), |name| trf("Build: {name}", &[("name", name)]))
 }
 
-/// Display labels for the raw-stream picker. When two translated labels collide (for example a
-/// backend named like a translated project build), the stream whose key differs from its label
-/// also shows its key so the two stay distinguishable.
+/// Display labels for the raw-stream picker. Base labels that are shared are given a suffix with
+/// the stream's key, trying further numbered suffixes until the candidate collides with no base
+/// label or assigned label.
 fn unique_labels(agents: &[String], labels: &[String]) -> Vec<String> {
-    agents
-        .iter()
-        .zip(labels)
-        .map(|(agent, label)| {
-            let repeated = labels.iter().filter(|other| *other == label).count() > 1;
-            if repeated && agent != label { format!("{label} ({agent})") } else { label.clone() }
-        })
-        .collect()
+    let reserved: HashSet<&str> = labels.iter().map(String::as_str).collect();
+    let mut owner: HashMap<&str, usize> = HashMap::new();
+    for (i, label) in labels.iter().enumerate() {
+        match owner.get(label.as_str()) {
+            None => {
+                owner.insert(label.as_str(), i);
+            }
+            Some(&held) if agents[held] != *label && agents[i] == *label => {
+                owner.insert(label.as_str(), i);
+            }
+            _ => {}
+        }
+    }
+    let mut taken: HashSet<String> = HashSet::new();
+    let mut out = Vec::with_capacity(agents.len());
+    for (i, (agent, label)) in agents.iter().zip(labels).enumerate() {
+        if owner.get(label.as_str()) == Some(&i) {
+            taken.insert(label.clone());
+            out.push(label.clone());
+            continue;
+        }
+        let mut n = 1;
+        let candidate = loop {
+            let candidate = if n == 1 { format!("{label} ({agent})") } else { format!("{label} ({agent}) {n}") };
+            if !reserved.contains(candidate.as_str()) && !taken.contains(&candidate) {
+                break candidate;
+            }
+            n += 1;
+        };
+        taken.insert(candidate.clone());
+        out.push(candidate);
+    }
+    out
 }
 
 /// Record what builds polled this frame, each project's agent events together, in order.
@@ -57,7 +88,7 @@ pub fn record_runs(raw: &mut RawStreams, events: &[(PathBuf, RunEvent)]) {
         if let Some(root) = root
             && !batch.is_empty()
         {
-            raw.record(&build_agent(root), batch);
+            raw.record_as(&build_agent(root), RawStreamOrigin::Build, batch);
         }
         batch.clear();
     };
@@ -70,7 +101,7 @@ pub fn record_runs(raw: &mut RawStreams, events: &[(PathBuf, RunEvent)]) {
             RunEvent::Agent(a) => batch.push(a.clone()),
             RunEvent::Note { shown, .. } => {
                 flush(raw, batch_root, &mut batch);
-                raw.record_sent(&build_agent(root), shown);
+                raw.record_sent_as(&build_agent(root), RawStreamOrigin::Build, shown);
             }
             _ => {}
         }
@@ -101,10 +132,11 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
         return;
     }
     let agents: Vec<String> = app.raw.agents().map(str::to_string).collect();
+    let origins: Vec<RawStreamOrigin> = agents.iter().map(|a| app.raw.origin(a)).collect();
     let current = app.state.raw_agent.clone().filter(|a| agents.contains(a)).or_else(|| agents.last().cloned()).unwrap_or_default();
     ui.horizontal_wrapped(|ui| {
         if agents.len() > 1 {
-            let translated: Vec<String> = agents.iter().map(|a| agent_label(a)).collect();
+            let translated: Vec<String> = agents.iter().zip(&origins).map(|(a, origin)| agent_label(a, *origin)).collect();
             let labels = unique_labels(&agents, &translated);
             let options: Vec<(&str, &str)> = agents.iter().map(String::as_str).zip(labels.iter().map(String::as_str)).collect();
             let sel = agents.iter().position(|a| *a == current).unwrap_or(0);
@@ -227,6 +259,12 @@ mod tests {
         assert_eq!(unique_labels(&agents, &labels), vec!["Ehitus: snake (Build: snake)".to_string(), "Ehitus: snake".to_string()]);
         let single = vec!["Build: snake".to_string()];
         assert_eq!(unique_labels(&single, &["Ehitus: snake".to_string()]), vec!["Ehitus: snake".to_string()]);
+        let three = vec!["Build: snake".to_string(), "Ehitus: snake".to_string(), "Build: snake (Build: snake)".to_string()];
+        let three_labels = vec!["Ehitus: snake".to_string(), "Ehitus: snake".to_string(), "Ehitus: snake (Build: snake)".to_string()];
+        assert_eq!(
+            unique_labels(&three, &three_labels),
+            vec!["Ehitus: snake (Build: snake) 2".to_string(), "Ehitus: snake".to_string(), "Ehitus: snake (Build: snake)".to_string()]
+        );
     }
 
     #[test]
