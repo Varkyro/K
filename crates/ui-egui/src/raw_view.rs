@@ -249,7 +249,11 @@ mod tests {
                 (b.clone(), delta("app.")),
             ],
         );
-        let texts = |root: &Path| raw.get(&build_agent(root)).map(|l| l.entries().map(|e| (e.kind, e.text.clone())).collect::<Vec<_>>()).unwrap_or_default();
+        let texts = |root: &Path| {
+            raw.get_as(&build_agent(root), RawStreamOrigin::Build)
+                .map(|l| l.entries().map(|e| (e.kind, e.text.clone())).collect::<Vec<_>>())
+                .unwrap_or_default()
+        };
         assert_eq!(texts(&a), vec![(RawKind::Sent, "make it faster".into()), (RawKind::Received, "Snake game.".into())]);
         assert_eq!(texts(&b), vec![(RawKind::Received, "Notes app.".into())]);
     }
@@ -266,6 +270,13 @@ mod tests {
         assert_eq!(
             unique_labels(&three_labels, &three_origins),
             vec!["Ehitus: snake (project build)".to_string(), "Ehitus: snake (console AI)".to_string(), "Ehitus: snake (Build: snake)".to_string()]
+        );
+        // A generated candidate that is already a base label takes the numbered fallback.
+        let fallback_labels = vec!["Ehitus: snake".to_string(), "Ehitus: snake".to_string(), "Ehitus: snake (project build)".to_string()];
+        let fallback_origins = vec![RawStreamOrigin::Build, RawStreamOrigin::Agent, RawStreamOrigin::Agent];
+        assert_eq!(
+            unique_labels(&fallback_labels, &fallback_origins),
+            vec!["Ehitus: snake (project build) 2".to_string(), "Ehitus: snake (console AI)".to_string(), "Ehitus: snake (project build)".to_string()]
         );
     }
 
