@@ -32,7 +32,7 @@ pub const AGENTS: usize = 8;
 const CALL_LOOKBACK: usize = 256;
 
 /// Where a raw stream comes from: the console's AI or a project's build.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum RawStreamOrigin {
     #[default]
     Agent,
@@ -364,7 +364,7 @@ impl RawStreams {
     fn log_mut(&mut self, agent: &str, origin: RawStreamOrigin) -> Option<&mut RawLog> {
         self.clock = self.clock.saturating_add(1);
         let now = self.clock;
-        if !self.logs.iter().any(|(_, l, _)| l.agent == agent) {
+        if !self.logs.iter().any(|(_, l, o)| l.agent == agent && *o == origin) {
             if self.logs.len() >= AGENTS
                 && let Some(oldest) = self.logs.iter().enumerate().min_by_key(|(_, (t, _, _))| *t).map(|(i, _)| i)
             {
@@ -372,7 +372,7 @@ impl RawStreams {
             }
             self.logs.push((now, RawLog::new(agent), origin));
         }
-        let slot = self.logs.iter_mut().find(|(_, l, _)| l.agent == agent)?;
+        let slot = self.logs.iter_mut().find(|(_, l, o)| l.agent == agent && *o == origin)?;
         slot.0 = now;
         Some(&mut slot.1)
     }
@@ -407,9 +407,15 @@ impl RawStreams {
         self.logs.iter().map(|(_, l, _)| l).find(|l| l.agent == agent)
     }
 
-    /// Where `agent`'s stream came from; the console's AI when it has no record.
-    pub fn origin(&self, agent: &str) -> RawStreamOrigin {
-        self.logs.iter().find(|(_, l, _)| l.agent == agent).map_or(RawStreamOrigin::Agent, |(_, _, origin)| *origin)
+    /// The record for one producer, keeping console AIs and project builds with the same name
+    /// apart.
+    pub fn get_as(&self, agent: &str, origin: RawStreamOrigin) -> Option<&RawLog> {
+        self.logs.iter().find(|(_, l, o)| l.agent == agent && *o == origin).map(|(_, l, _)| l)
+    }
+
+    /// Every stream with its origin, in the order the streams first appeared.
+    pub fn streams(&self) -> impl Iterator<Item = (&str, RawStreamOrigin)> {
+        self.logs.iter().map(|(_, l, origin)| (l.agent.as_str(), *origin))
     }
 
     /// The agents with a record, in the order they first appeared.
@@ -563,13 +569,18 @@ mod tests {
     }
 
     #[test]
-    fn streams_remember_whether_they_are_builds() {
+    fn streams_with_the_same_name_but_different_origin_stay_apart() {
         let mut s = RawStreams::default();
         s.record_sent_as("Build: snake", RawStreamOrigin::Build, "build it");
+        s.record_sent_as("Build: snake", RawStreamOrigin::Agent, "console message");
         s.record_sent("Claude", "hello");
-        assert_eq!(s.origin("Build: snake"), RawStreamOrigin::Build);
-        assert_eq!(s.origin("Claude"), RawStreamOrigin::Agent);
-        assert_eq!(s.origin("missing"), RawStreamOrigin::Agent);
+        assert_eq!(
+            s.streams().collect::<Vec<_>>(),
+            vec![("Build: snake", RawStreamOrigin::Build), ("Build: snake", RawStreamOrigin::Agent), ("Claude", RawStreamOrigin::Agent)]
+        );
+        assert_eq!(s.get_as("Build: snake", RawStreamOrigin::Build).map(texts).unwrap_or_default(), vec![(RawKind::Sent, "build it".into())]);
+        assert_eq!(s.get_as("Build: snake", RawStreamOrigin::Agent).map(texts).unwrap_or_default(), vec![(RawKind::Sent, "console message".into())]);
+        assert_eq!(s.agents().count(), 3);
     }
 
     #[test]

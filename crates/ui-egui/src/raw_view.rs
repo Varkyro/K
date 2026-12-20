@@ -41,6 +41,15 @@ fn agent_label(agent: &str, origin: RawStreamOrigin) -> String {
     agent.strip_prefix("Build: ").map_or_else(|| agent.to_string(), |name| trf("Build: {name}", &[("name", name)]))
 }
 
+/// A stable picker key for one stream, keeping a console AI and a project build with the same
+/// name apart.
+fn stream_key(agent: &str, origin: RawStreamOrigin) -> String {
+    match origin {
+        RawStreamOrigin::Agent => format!("agent:{agent}"),
+        RawStreamOrigin::Build => format!("build:{agent}"),
+    }
+}
+
 /// Display labels for the raw-stream picker. Base labels that are shared are given a suffix with
 /// the stream's key, trying further numbered suffixes until the candidate collides with no base
 /// label or assigned label.
@@ -131,17 +140,18 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
         );
         return;
     }
-    let agents: Vec<String> = app.raw.agents().map(str::to_string).collect();
-    let origins: Vec<RawStreamOrigin> = agents.iter().map(|a| app.raw.origin(a)).collect();
-    let current = app.state.raw_agent.clone().filter(|a| agents.contains(a)).or_else(|| agents.last().cloned()).unwrap_or_default();
+    let streams: Vec<(String, RawStreamOrigin)> = app.raw.streams().map(|(a, origin)| (a.to_string(), origin)).collect();
+    let current = app.state.raw_agent.clone().filter(|key| streams.contains(key)).or_else(|| streams.last().cloned()).unwrap_or_default();
     ui.horizontal_wrapped(|ui| {
-        if agents.len() > 1 {
-            let translated: Vec<String> = agents.iter().zip(&origins).map(|(a, origin)| agent_label(a, *origin)).collect();
-            let labels = unique_labels(&agents, &translated);
-            let options: Vec<(&str, &str)> = agents.iter().map(String::as_str).zip(labels.iter().map(String::as_str)).collect();
-            let sel = agents.iter().position(|a| *a == current).unwrap_or(0);
+        if streams.len() > 1 {
+            let names: Vec<String> = streams.iter().map(|(a, _)| a.clone()).collect();
+            let translated: Vec<String> = streams.iter().map(|(a, origin)| agent_label(a, *origin)).collect();
+            let labels = unique_labels(&names, &translated);
+            let keys: Vec<String> = streams.iter().map(|(a, origin)| stream_key(a, *origin)).collect();
+            let options: Vec<(&str, &str)> = keys.iter().map(String::as_str).zip(labels.iter().map(String::as_str)).collect();
+            let sel = streams.iter().position(|key| *key == current).unwrap_or(0);
             if let Some(i) = widgets::segmented_keyed(ui, &options, sel, theme::ControlSize::Small) {
-                app.state.raw_agent = agents.get(i).cloned();
+                app.state.raw_agent = streams.get(i).cloned();
             }
             ui.add_space(theme::space::SM);
         }
@@ -156,7 +166,7 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
             }
         }
     });
-    let Some(log) = app.raw.get(&current) else { return };
+    let Some(log) = app.raw.get_as(&current.0, current.1) else { return };
     let hidden = &app.state.raw_hidden;
     let shown: Vec<&RawEntry> = log.entries().filter(|e| !hidden.contains(&e.kind.filter())).collect();
     let skip = shown.len().saturating_sub(SHOWN_ENTRIES);
@@ -254,6 +264,7 @@ mod tests {
 
     #[test]
     fn duplicate_translated_stream_labels_keep_their_keys_apart() {
+        assert_ne!(stream_key("Build: snake", RawStreamOrigin::Build), stream_key("Build: snake", RawStreamOrigin::Agent));
         let agents = vec!["Build: snake".to_string(), "Ehitus: snake".to_string()];
         let labels = vec!["Ehitus: snake".to_string(), "Ehitus: snake".to_string()];
         assert_eq!(unique_labels(&agents, &labels), vec!["Ehitus: snake (Build: snake)".to_string(), "Ehitus: snake".to_string()]);

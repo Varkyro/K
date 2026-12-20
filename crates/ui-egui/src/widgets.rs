@@ -717,19 +717,26 @@ pub fn segmented(ui: &mut Ui, options: &[&str], selected: usize, size: ControlSi
 /// by `scale` (the macOS title bar's, which keeps its size when the app zooms).
 pub fn segmented_scaled(ui: &mut Ui, options: &[&str], selected: usize, height: f32, text: f32, scale: f32) -> Option<usize> {
     let keyed: Vec<(&str, &str)> = options.iter().map(|o| (*o, *o)).collect();
-    segmented_scaled_keyed(ui, &keyed, selected, height, text, scale)
+    segmented_scaled_keyed(ui, &keyed, selected, height, text, scale, true)
 }
 
-/// [`segmented`] whose options have a stable key beside their display label, for callers whose
-/// labels can change with the language or repeat while the keys stay unique.
+/// [`segmented`] whose options have a stable key beside their final display label. Labels are
+/// shown as given (not translated again), for callers that already translated and disambiguated
+/// them while keeping the stable keys unique.
 pub fn segmented_keyed(ui: &mut Ui, options: &[(&str, &str)], selected: usize, size: ControlSize) -> Option<usize> {
-    segmented_scaled_keyed(ui, options, selected, size.height(), size.text(), 1.0)
+    segmented_scaled_keyed(ui, options, selected, size.height(), size.text(), 1.0, false)
 }
 
-fn segmented_scaled_keyed(ui: &mut Ui, options: &[(&str, &str)], selected: usize, height: f32, text: f32, scale: f32) -> Option<usize> {
+fn segmented_scaled_keyed(ui: &mut Ui, options: &[(&str, &str)], selected: usize, height: f32, text: f32, scale: f32, translate: bool) -> Option<usize> {
     let t = Tokens::get(ui.ctx());
     let (height, pad) = (height * scale, SEGMENT_INSET * scale);
-    let galleys: Vec<_> = options.iter().map(|(_, label)| label_galley(ui, &tr(label), text * scale, t.text)).collect();
+    let galleys: Vec<_> = options
+        .iter()
+        .map(|(_, label)| {
+            let shown = if translate { tr(label) } else { (*label).to_string() };
+            label_galley(ui, &shown, text * scale, t.text)
+        })
+        .collect();
     let widths: Vec<f32> = galleys.iter().map(|g| g.size().x + segment_pad(text) * scale).collect();
     let total: f32 = widths.iter().sum::<f32>() + 2.0 * pad;
     let (rect, _) = ui.allocate_exact_size(Vec2::new(total, height), Sense::hover());
@@ -743,7 +750,10 @@ fn segmented_scaled_keyed(ui: &mut Ui, options: &[(&str, &str)], selected: usize
         let (key, name) = options.get(i).copied().unwrap_or_default();
         let resp = ui.interact(seg, ui.scope_id().with(("seg", key)), Sense::click());
         let on = i == selected;
-        resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, on, tr(name)));
+        resp.widget_info(|| {
+            let spoken = if translate { tr(name) } else { name.to_string() };
+            egui::WidgetInfo::selected(egui::Role::Button, true, on, spoken)
+        });
         segments.push((seg, resp));
         x += w;
     }

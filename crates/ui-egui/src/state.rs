@@ -530,9 +530,9 @@ pub struct UiState {
     /// The Raw tab's kinds of entry the person turned off.
     #[serde(default)]
     pub raw_hidden: std::collections::BTreeSet<craft_anything_ai::raw::RawFilter>,
-    /// The agent whose raw stream is showing; `None`: the newest.
+    /// The stream whose raw record is showing; `None`: the newest.
     #[serde(skip)]
-    pub raw_agent: Option<String>,
+    pub raw_agent: Option<(String, craft_anything_ai::raw::RawStreamOrigin)>,
 }
 
 /// The Game files screen: a game's folder, its archives, the one open and its rows.
