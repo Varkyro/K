@@ -429,6 +429,10 @@ pub(super) fn describe(out: &ToolOutput) -> String {
 
 /// Say that the site could not be opened again, naming it without any credential in its address.
 pub(super) fn log_reopen_failure(url: &str, e: &ToolError) {
+    // A stop the person asked for is not a failure.
+    if e.code == ErrorCode::Cancelled {
+        return;
+    }
     // Only the error's code: its text can repeat a local path or a credential.
     log::warn!("Opening {} again failed: {:?}", crate::detect::shown_address(url), e.code);
 }
