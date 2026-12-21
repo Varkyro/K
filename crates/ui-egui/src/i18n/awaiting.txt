@@ -18,6 +18,8 @@ Auto: building tools only below a 64k window, every tool from there.
 Auto: every tool, as this AI is a paid service.
 Change a builder's tools
 That folder's name has characters Craft Anything can't read. Pick another folder.
+That file's name has characters Craft Anything can't read. Pick another name.
+That file or folder's name has characters Craft Anything can't read.
 Does the site show more once you're signed in?
 Sign in to this site
 A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied.

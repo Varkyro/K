@@ -1584,6 +1584,11 @@ impl CraftApp {
     /// workspace's `investigation.cany` before opening the target (#2341).
     pub(crate) fn open_path_with(&mut self, path: PathBuf, detach_workspace: bool) {
         let path = if path.is_absolute() { path } else { std::env::current_dir().map(|d| d.join(&path)).unwrap_or(path) };
+        // The tool takes the path as text; a name that isn't text would open a different path.
+        let Some(path_text) = path.to_str().map(str::to_string) else {
+            self.toast(tr("That file or folder's name has characters Craft Anything can't read."), true);
+            return;
+        };
         let engine = self.engine.clone();
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| path.display().to_string());
         self.toast(i18n::trf("Opening {name}…", &[("name", &name)]), false);
@@ -1591,7 +1596,7 @@ impl CraftApp {
             if detach_workspace {
                 engine.session().detach_workspace_investigation();
             }
-            let params = json!({"path": path.to_string_lossy()});
+            let params = json!({"path": path_text});
             let result = engine.call("core_target_open", params, CallOptions::new(Caller::Ui).with_cancel(j.cancel.clone())).map(|o| match o {
                 ToolOutput::Value(v) => v,
                 ToolOutput::Evidence(e) => serde_json::to_value(*e).unwrap_or(Value::Null),
@@ -2083,8 +2088,12 @@ impl CraftApp {
             );
             let Some(h) = picked else { return Ok(Done::Wrote { what: "report".into(), path: None }) };
             let path = h.path().to_path_buf();
+            // The tool takes the path as text; a name that isn't text would be written as a different path.
+            let Some(path_text) = path.to_str().map(str::to_string) else {
+                return Err(tr("That file's name has characters Craft Anything can't read. Pick another name."));
+            };
             // Written by the core_report_save tool, as any other client would.
-            let params = json!({"path": path.display().to_string(), "text": md});
+            let params = json!({"path": path_text, "text": md});
             engine.call("core_report_save", params, CallOptions::new(Caller::Ui)).map_err(|e| e.message)?;
             Ok(Done::Wrote { what: "report".into(), path: Some(path) })
         });
@@ -3622,6 +3631,35 @@ mod backend_snapshot_tests {
             let journal = journal_of_a();
             assert!(!journal.contains(tool), "save_to({kind}) must not leak {tool} into A's journal: {journal}");
         }
+    }
+
+    /// #3039: a dropped or picked path whose name isn't text is refused, not opened under a lossy name.
+    #[cfg(any(unix, windows))]
+    #[test]
+    fn a_non_text_open_path_is_refused_before_a_job_starts() {
+        #[cfg(unix)]
+        let name = {
+            use std::os::unix::ffi::OsStringExt;
+            let mut bytes = b"target-".to_vec();
+            bytes.push(0xFF);
+            std::ffi::OsString::from_vec(bytes)
+        };
+        #[cfg(windows)]
+        let name = {
+            use std::os::windows::ffi::OsStringExt;
+            let mut wide: Vec<u16> = "target-".encode_utf16().collect();
+            wide.push(0xD800);
+            std::ffi::OsString::from_wide(&wide)
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join(name);
+        assert!(path.to_str().is_none(), "the name isn't text");
+        let mut app = demo::app(demo::engine(Mode::Experienced, true));
+        let before_jobs = app.jobs.list.len();
+        let before_toasts = app.state.toasts.len();
+        app.open_path_with(path, true);
+        assert_eq!(app.jobs.list.len(), before_jobs, "nothing was opened");
+        assert_eq!(app.state.toasts.len(), before_toasts + 1, "the refusal is said");
     }
 
     /// #2341 review: opening a project's own target in the workbench (`open_path_with(..., false)`)

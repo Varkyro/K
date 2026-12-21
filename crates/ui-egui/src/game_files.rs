@@ -333,7 +333,11 @@ pub fn save_to(app: &mut CraftApp, mut output: PathBuf) {
     if output.extension().is_none() {
         output.set_extension("png");
     }
-    let output = output.display().to_string();
+    // The tools take paths as text; a name that isn't text would be sent as a different path.
+    let Some(output) = output.to_str().map(str::to_string) else {
+        app.toast(tr("That file's name has characters Craft Anything can't read. Pick another name."), true);
+        return;
+    };
     match p.kind.as_str() {
         "unreal_pak" => {
             let params = json!({"path": p.archive, "file": p.item["path"], "output": output, "permission": true});
@@ -565,6 +569,35 @@ mod tests {
         assert!(!app.state.game.looking, "a folder the tools can't name doesn't start a look");
         assert!(app.state.game.jobs.is_empty(), "nothing was sent");
         assert_eq!(app.state.game.folder, Some(a), "the screen stays with the folder it showed");
+        assert_eq!(app.state.toasts.len(), 1, "the refusal is said");
+    }
+
+    #[cfg(any(unix, windows))]
+    #[test]
+    fn a_non_text_save_path_is_refused_before_an_export_starts() {
+        #[cfg(unix)]
+        let name = {
+            use std::os::unix::ffi::OsStringExt;
+            let mut bytes = b"pic-".to_vec();
+            bytes.push(0xFF);
+            std::ffi::OsString::from_vec(bytes)
+        };
+        #[cfg(windows)]
+        let name = {
+            use std::os::windows::ffi::OsStringExt;
+            let mut wide: Vec<u16> = "pic-".encode_utf16().collect();
+            wide.push(0xD800);
+            std::ffi::OsString::from_wide(&wide)
+        };
+        let (_d, a, _b) = two_folders();
+        let output = a.join(name);
+        assert!(output.to_str().is_none(), "the file's name isn't text");
+        let mut app = app();
+        app.state.game.pending =
+            Some(PendingPicture { archive: "a.pak".into(), kind: "unreal_pak".into(), item: json!({"path": "T.uasset"}), name: "T.png".into() });
+        let before_jobs = app.jobs.list.len();
+        save_to(&mut app, output);
+        assert_eq!(app.jobs.list.len(), before_jobs, "nothing was sent");
         assert_eq!(app.state.toasts.len(), 1, "the refusal is said");
     }
 
