@@ -495,7 +495,7 @@ struct ApprovalRequest<'a> {
 fn approve_with_from(approval: ApprovalRequest<'_>, cancelled: &dyn Fn() -> bool, waiting: &mut dyn FnMut()) -> Result<Result<(), String>, ToolError> {
     let ApprovalRequest { inbox, auto_mode, clean_room, tool, input, from } = approval;
     let mut ws = inbox.as_ref().and_then(workspace_of);
-    if clean_room && let Some(why) = off_limits(ws.as_ref(), tool, input) {
+    if clean_room && let Some(why) = off_limits_from(ws.as_ref(), tool, input, from) {
         return Ok(Err(why));
     }
     match outcome_from(ws.as_ref(), auto_mode, tool, input, from) {
@@ -588,6 +588,12 @@ const OFF_LIMITS: &str = "Clean room: the original (its files, its folder, its p
 /// that would read, list, change or run anything in a local target's folder (the project's own
 /// folder excepted), or fetch a website target's pages.
 pub fn off_limits(ws: Option<&Workspace>, tool: &str, input: &Value) -> Option<String> {
+    off_limits_from(ws, tool, input, None)
+}
+
+/// [`off_limits`] for a command that runs in `from` (the project folder when `None`), so the
+/// paths it names are resolved where the shell will open them.
+fn off_limits_from(ws: Option<&Workspace>, tool: &str, input: &Value, from: Option<&Path>) -> Option<String> {
     let ws = ws?;
     let s = |k: &str| input.get(k).and_then(Value::as_str).unwrap_or_default().to_string();
     let refused = match &ws.manifest.target {
@@ -600,7 +606,10 @@ pub fn off_limits(ws: Option<&Workspace>, tool: &str, input: &Value) -> Option<S
                 "Read" | "Write" | "Edit" | "MultiEdit" => touches(&s("file_path")),
                 "NotebookRead" | "NotebookEdit" => touches(&s("notebook_path")),
                 "Glob" | "Grep" | "LS" => touches(&s("path")) || mentions(&s("pattern"), root) || mentions(&s("glob"), root),
-                t if runs_command(t) => mentions(&s("command"), root),
+                t if runs_command(t) => {
+                    let command = s("command");
+                    mentions(&command, root) || command_reaches(&command, from.unwrap_or(&ws.root), root, &ws.root)
+                }
                 _ => false,
             }
         }
@@ -629,6 +638,205 @@ fn mentions(text: &str, dir: &Path) -> bool {
     }
     let bash = d.split_once(":/").map(|(drive, rest)| format!("/{drive}/{rest}"));
     text.contains(d) || bash.is_some_and(|b| text.contains(&b))
+}
+
+/// The most folders a command's `cd`s may leave the shell in that [`command_reaches`] keeps track
+/// of; a command with more is refused, since where its paths land is no longer followed.
+const MAX_COMMAND_FOLDERS: usize = 32;
+
+/// Characters that end a word for the shell when they aren't quoted: list and pipe operators,
+/// subshells and redirections (`cd ../orig&&cat x`, `<../orig/x`).
+const COMMAND_BREAKS: [char; 7] = [';', '&', '|', '(', ')', '<', '>'];
+
+/// Clean room: whether a command names a path that, opened from where the shell would open it,
+/// lands in `root` (the original's folder) outside the project at `project`. The command's words
+/// are read as the shell reads them ([`shell_words_spoken`]). Every folder a `cd` may move the
+/// shell to is kept, and the folder before it too, since a `cd` before `;` or `||` may fail. Each
+/// word, and its parts between operators, after `=` and after a short option (`-I../x`), is
+/// resolved against every one of those folders and followed through links; a wildcard is
+/// matched against the original's folder name by name. This reads the text alone: a path the
+/// command builds when it runs (`$VAR`, `$(…)`, a script's own `cd`), or a folder above the
+/// original that a program walks into (`find ..`), isn't seen.
+fn command_reaches(command: &str, from: &Path, root: &Path, project: &Path) -> bool {
+    let home = dirs::home_dir();
+    let lands = |p: &Path| may_reach(root, p) && !really_inside(project, p);
+    let words = shell_words_spoken(command);
+    // The words a shell would see, with unquoted operators between them as breaks (`None`).
+    let mut tokens: Vec<Option<String>> = Vec::new();
+    for word in &words {
+        if word.quoted {
+            tokens.push(Some(word.text.clone()));
+            continue;
+        }
+        let mut first = true;
+        for part in word.text.split(COMMAND_BREAKS) {
+            if !first {
+                tokens.push(None);
+            }
+            first = false;
+            if !part.is_empty() {
+                tokens.push(Some(part.to_string()));
+            }
+        }
+    }
+    let mut folders = vec![from.to_path_buf()];
+    let mut i = 0;
+    while let Some(token) = tokens.get(i) {
+        i += 1;
+        let Some(name) = token else { continue };
+        // cmd also reads a folder written straight after `cd` (`cd..\orig`, `cd\`).
+        let glued =
+            name.get(..2).is_some_and(|c| c.eq_ignore_ascii_case("cd")).then(|| name.get(2..)).flatten().filter(|rest| rest.starts_with(['.', '\\', '/']));
+        if !changes_folder(name) && glued.is_none() {
+            continue;
+        }
+        // Options such as `cd -P` or cmd's `cd /d` come before the folder.
+        while glued.is_none() && tokens.get(i).and_then(Option::as_deref).is_some_and(|t| (t.starts_with('-') && t != "-") || t.eq_ignore_ascii_case("/d")) {
+            i += 1;
+        }
+        let target = match glued.or_else(|| tokens.get(i).and_then(Option::as_deref)) {
+            Some("-") => continue,
+            Some(dir) => expand_home(dir, home.as_deref()),
+            // `cd` alone goes home.
+            None => home.clone(),
+        };
+        let Some(target) = target else { continue };
+        let moved: Vec<PathBuf> = folders.iter().filter_map(|f| resolve_as_opened(f, &target.to_string_lossy())).collect();
+        for m in moved {
+            if !folders.contains(&m) {
+                folders.push(m);
+            }
+        }
+        if folders.len() > MAX_COMMAND_FOLDERS {
+            return true;
+        }
+    }
+    if folders.iter().any(|f| lands(f)) {
+        return true;
+    }
+    let roots: Vec<PathBuf> = std::iter::once(root.to_path_buf()).chain(crate::workspace::real_path(root)).collect();
+    let mut names: Vec<String> = Vec::new();
+    for word in &words {
+        names.extend(path_spellings(&word.text));
+        if word.text.contains(COMMAND_BREAKS) {
+            for part in word.text.split(COMMAND_BREAKS) {
+                names.extend(path_spellings(part));
+            }
+        }
+    }
+    names.into_iter().filter_map(|name| expand_home(&name, home.as_deref())).any(|name| {
+        let name = name.to_string_lossy();
+        folders
+            .iter()
+            .filter_map(|f| resolve_as_opened(f, &name))
+            .any(|p| if name.contains(['*', '?', '[']) { roots.iter().any(|r| glob_reaches(&p, r, project)) } else { lands(&p) })
+    })
+}
+
+/// A command word that moves the shell to another folder (bash, cmd and PowerShell spellings).
+fn changes_folder(word: &str) -> bool {
+    ["cd", "pushd", "chdir", "set-location", "sl"].iter().any(|c| word.eq_ignore_ascii_case(c))
+}
+
+/// The ways one word may name a path: itself, the value after `=` (`--file=x`, `VAR=x`), the
+/// value of a short option (`-Ix`), and on a POSIX shell the word with its escaping backslashes
+/// removed (`.\./x` is `../x`).
+fn path_spellings(word: &str) -> Vec<String> {
+    let mut out = vec![word.to_string()];
+    if let Some((_, value)) = word.split_once('=') {
+        out.push(value.to_string());
+    }
+    if word.starts_with('-') && !word.starts_with("--") {
+        out.push(word.chars().skip(2).collect());
+    }
+    if cfg!(unix) {
+        let unescaped: Vec<String> = out.iter().filter(|w| w.contains('\\')).map(|w| w.replace('\\', "")).collect();
+        out.extend(unescaped);
+    }
+    out.retain(|w| !w.is_empty());
+    out
+}
+
+/// A path with a leading home folder (`~`, `$HOME`, `${HOME}`, `%USERPROFILE%`) written out;
+/// `None` when it starts there and the home folder isn't known.
+fn expand_home(word: &str, home: Option<&Path>) -> Option<PathBuf> {
+    for prefix in ["~", "${HOME}", "$HOME", "%USERPROFILE%"] {
+        // cmd's variables ignore case; a POSIX shell's don't.
+        let starts = if prefix.starts_with('%') { word.get(..prefix.len()).is_some_and(|w| w.eq_ignore_ascii_case(prefix)) } else { word.starts_with(prefix) };
+        let rest = if starts { word.get(prefix.len()..).unwrap_or_default() } else { continue };
+        if rest.is_empty() || rest.starts_with(['/', '\\']) {
+            return Some(home?.join(rest.trim_start_matches(['/', '\\'])));
+        }
+    }
+    Some(PathBuf::from(word))
+}
+
+/// Whether a wildcard path (already resolved) may match `root` or something in it: each of its
+/// parts matches the folder's part at the same depth, or a `**` matches the rest. Its literal
+/// start inside the project doesn't count, as the project may sit inside the original's folder.
+fn glob_reaches(pattern: &Path, root: &Path, project: &Path) -> bool {
+    let parts: Vec<String> = pattern.components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect();
+    let literal: PathBuf = pattern.components().take_while(|c| !c.as_os_str().to_string_lossy().contains(['*', '?', '['])).collect();
+    if really_inside(project, &literal) {
+        return false;
+    }
+    let fold = |s: &str| if cfg!(windows) { s.to_lowercase() } else { s.to_string() };
+    for (depth, dir) in root.components().enumerate() {
+        let Some(part) = parts.get(depth) else { return false };
+        if part == "**" {
+            return true;
+        }
+        if !wildcard_matches(&fold(part), &fold(&dir.as_os_str().to_string_lossy())) {
+            return false;
+        }
+    }
+    true
+}
+
+/// Shell wildcard matching of one path part: `*` any run, `?` and a `[…]` class one character
+/// (the class is taken as any character, which can only match more).
+fn wildcard_matches(pattern: &str, name: &str) -> bool {
+    let mut pat: Vec<Option<char>> = Vec::new();
+    let mut chars = pattern.chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '*' => pat.push(None),
+            '?' => pat.push(Some('\0')),
+            '[' => {
+                for n in chars.by_ref() {
+                    if n == ']' {
+                        break;
+                    }
+                }
+                pat.push(Some('\0'));
+            }
+            c => pat.push(Some(c)),
+        }
+    }
+    let name: Vec<char> = name.chars().collect();
+    let (mut p, mut n) = (0usize, 0usize);
+    let mut star: Option<(usize, usize)> = None;
+    while n < name.len() {
+        match (pat.get(p), name.get(n)) {
+            (Some(Some(c)), Some(ch)) if *c == '\0' || c == ch => {
+                p += 1;
+                n += 1;
+            }
+            (Some(None), _) => {
+                star = Some((p, n));
+                p += 1;
+            }
+            _ => match star {
+                Some((sp, sn)) => {
+                    p = sp + 1;
+                    n = sn + 1;
+                    star = Some((sp, sn + 1));
+                }
+                None => return false,
+            },
+        }
+    }
+    pat.get(p..).is_some_and(|rest| rest.iter().all(Option::is_none))
 }
 
 /// The host of an http(s) address, lower case, without a leading `www.`.
@@ -1842,6 +2050,85 @@ mod tests {
         assert!(off_limits(Some(&site), "Bash", &json!({"command": "curl -s https://example.com/robots.txt"})).is_some());
         assert!(off_limits(Some(&site), "Bash", &json!({"command": "npm run build"})).is_none());
         assert_eq!((host_of("https://user@Shop.Test:8443/a"), host_of("not a url")), (Some("shop.test".into()), None));
+    }
+
+    #[test]
+    fn clean_room_resolves_the_paths_a_command_opens() {
+        // #3029: `cd ../../orig && cat x` names the original without its full path.
+        let dir = tempfile::tempdir().unwrap();
+        let game = dir.path().join("Some Game");
+        std::fs::create_dir_all(&game).unwrap();
+        std::fs::write(game.join("data.ini"), "x").unwrap();
+        let copy = dir.path().join("Some Game-copy");
+        std::fs::create_dir_all(&copy).unwrap();
+        let w = Workspace::create(&dir.path().join("projects"), "g", "Recreate this game", TargetRef::Local { path: game.clone() }).unwrap();
+        let app = w.app_dir();
+        std::fs::create_dir_all(&app).unwrap();
+        let up = vec![".."; app.strip_prefix(dir.path()).unwrap().components().count()].join("/");
+        let refused = |command: &str| off_limits_from(Some(&w), "Bash", &json!({"command": command}), Some(&app));
+        for command in [
+            format!("cd '{up}/Some Game' && cat data.ini"),
+            format!("cd \"{up}/Some Game\"&&cat data.ini"),
+            format!("cd /nowhere-at-all || cd {up}/Some\\ Game; ls"),
+            format!("cat \"{up}/Some Game/data.ini\""),
+            format!("cat {up}/Some\\ Game/data.ini | head"),
+            format!("head <\"{up}/Some Game/data.ini\""),
+            format!("cp --from=\"{up}/Some Game/data.ini\" ."),
+            format!("cd {up} && cat 'Some Game/data.ini'"),
+            format!("cat {up}/Some*/data.ini"),
+            format!("cd {up} && grep -r speed ./So?e*"),
+            format!("cd{up}/Some\\ Game && dir"),
+        ] {
+            assert_eq!(refused(&command).as_deref(), Some(OFF_LIMITS), "{command}");
+        }
+        assert!(OFF_LIMITS.contains("Clean room") && OFF_LIMITS.contains("Deep mode"), "the refusal says how to go on");
+        // The project's own folder is still open, and a folder named like the original beside it
+        // isn't the original.
+        for command in [
+            "cargo build && cat src/main.rs".to_string(),
+            "cd .. && ls inbox capture".to_string(),
+            format!("cat '{up}/Some Game-copy/data.ini'"),
+            format!("cd '{up}/Some Game-copy' && cat data.ini"),
+            format!("cat {up}/Some?Game-*/x"),
+        ] {
+            assert_eq!(refused(&command), None, "{command}");
+        }
+        // Without a folder, a command runs in the project folder.
+        let from_root = vec![".."; w.root.strip_prefix(dir.path()).unwrap().components().count()].join("/");
+        assert!(off_limits(Some(&w), "Bash", &json!({"command": format!("cd '{from_root}/Some Game' && ls")})).is_some());
+        // Deep mode doesn't run the Clean room check at all.
+        let input = json!({"command": format!("cd '{up}/Some Game' && cat data.ini")});
+        let approval =
+            |clean_room| ApprovalRequest { inbox: Some(Inbox::new(w.inbox_dir())), auto_mode: true, clean_room, tool: "Bash", input: &input, from: Some(&app) };
+        assert_eq!(approve_with_from(approval(true), &|| true, &mut || {}).unwrap(), Err(OFF_LIMITS.to_string()));
+        // A card may be shown for it; the stop answers it at once.
+        let deep = approve_with_from(approval(false), &|| true, &mut || {});
+        assert!(!matches!(&deep, Ok(Err(why)) if why == OFF_LIMITS), "{deep:?}");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn clean_room_follows_a_link_a_command_reads_through() {
+        let dir = tempfile::tempdir().unwrap();
+        let game = dir.path().join("orig");
+        std::fs::create_dir_all(&game).unwrap();
+        std::fs::write(game.join("file"), "x").unwrap();
+        let w = Workspace::create(&dir.path().join("projects"), "g", "Recreate this game", TargetRef::Local { path: game.clone() }).unwrap();
+        let app = w.app_dir();
+        std::fs::create_dir_all(&app).unwrap();
+        std::os::unix::fs::symlink(&game, app.join("link")).unwrap();
+        let refused = |command: &str| off_limits_from(Some(&w), "Bash", &json!({"command": command}), Some(&app)).is_some();
+        assert!(refused("cat link/file"));
+        assert!(refused("cd link && cat file"));
+        assert!(refused("cat l\\ink/file"), "a POSIX shell drops the backslash");
+        assert!(!refused("cat src/main.rs"));
+        #[cfg(target_os = "linux")]
+        {
+            // Paths are compared as written: on a case-sensitive system ORIG isn't orig.
+            let up = vec![".."; app.strip_prefix(dir.path()).unwrap().components().count()].join("/");
+            assert!(!refused(&format!("cat {up}/ORIG/file")));
+            assert!(refused(&format!("cat {up}/orig/file")));
+        }
     }
 
     #[test]

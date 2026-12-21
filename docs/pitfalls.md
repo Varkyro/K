@@ -1296,6 +1296,10 @@ The same check split the command at every space, quotes included, so `"…/MyGam
 began with the project's path and went through; it had been noted as "only refuses too much"
 without trying a folder named like the project. Read arguments as the shell does, and test a
 path rule with the folder beside the target, not only the target.
+Clean room's command check then looked only for the original's full path in the text, so
+`cd ../../<original> && cat x` and a link in app/ to the original went through in Auto mode
+(#3029). A check that keeps a folder out has to resolve what the command opens: its `cd`s and
+operands from where it runs, followed through links, not only the folder's spelling.
 
 **A path read as outside before its `cd`.** Auto mode's delete check treated every `..` as
 outside, so `cd app && rm -r ../reports/<run>` (the project's own folder) was refused even though
