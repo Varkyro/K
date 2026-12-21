@@ -16,3 +16,7 @@ corpus/
 *.pfx
 *.key
 .claude/settings.local.json
+
+
+# Forge Workbench private local context (appended)
+.forge-workbench/
