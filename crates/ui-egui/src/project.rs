@@ -19,6 +19,16 @@ use craft_anything_engine::workspace::{CheckResult, Status, TargetRef, Workspace
 use egui::{Color32, RichText, Ui, Vec2};
 use std::path::{Path, PathBuf};
 
+/// A run that reported its end, until it is seen to have stopped.
+pub(crate) struct Ending {
+    root: PathBuf,
+    ok: bool,
+    paused: bool,
+    /// Which run this was, to tell whether another has taken its place.
+    run: Option<std::time::Instant>,
+    set_aside: bool,
+}
+
 #[derive(Default)]
 pub(crate) struct ConversationJobs {
     reading: Option<ConversationRead>,
@@ -642,10 +652,9 @@ impl CraftApp {
                 }
             }
         }
-        if events.is_empty() {
+        if events.is_empty() && self.ending.is_empty() {
             return;
         }
-        let mut finished = Vec::new();
         for (index, (root, e)) in events.iter().enumerate() {
             if open.as_ref() == Some(root) {
                 if index >= already_displayed && refreshed.as_ref() != Some(root) {
@@ -659,10 +668,20 @@ impl CraftApp {
                     self.view_dirty = true;
                 }
             }
+            // The run saved this stage's status as it said it. The project is read again from disk
+            // only when the run ends, so until then it would show the status the run before left,
+            // a Ready while the builder works (#3096).
+            if let RunEvent::Step { step, .. } = e {
+                let status = status_at(*step);
+                for w in self.workspace.iter_mut().chain(self.projects.iter_mut()).filter(|w| &w.root == root) {
+                    w.manifest.status = status;
+                }
+            }
             // The run saves its usage at each agent turn and when it ends; read it again then.
             if matches!(e, RunEvent::Ask(_)) {
                 self.asking.insert(root.clone());
                 self.attention = true;
+                self.notices.push(trf("{name}: the builder has a question for you.", &[("name", &folder_name(root))]));
             }
             // A usage save beside the run doesn't belong to a feed item; a real run event means
             // the project has a run of its own, so a previous local start refusal is no longer
@@ -672,10 +691,16 @@ impl CraftApp {
             }
             let clock = self.usage.entry(root.clone()).or_default();
             match e {
-                RunEvent::Finished { .. } => {
+                RunEvent::Finished { ok, paused, .. } => {
+                    self.ending.push(Ending {
+                        root: root.clone(),
+                        ok: *ok,
+                        paused: *paused,
+                        run: self.runs.get(root).map(RebuildRun::started),
+                        set_aside: index < already_displayed,
+                    });
                     self.asking.remove(root);
                     clock.saved_again(root, false);
-                    finished.push(root.clone());
                 }
                 RunEvent::Agent(AgentEvent::TurnDone { input_tokens, output_tokens, tokens_unknown, cost_usd, cost_is_estimate, .. }) => {
                     clock.saved_again(root, true);
@@ -716,11 +741,29 @@ impl CraftApp {
         if events.iter().any(|(root, _)| open.as_ref() == Some(root)) {
             self.refresh_side_panel();
         }
+        // A run reports its end a moment before it is seen to have stopped, and until then the
+        // next one can't start: what follows the end waits for that.
+        let mut finished = Vec::new();
+        for end in std::mem::take(&mut self.ending) {
+            // An end set aside is of a run that had stopped: one working there now took its place.
+            let working = self.runs.is_running(&end.root);
+            let replaced = self.runs.get(&end.root).map(RebuildRun::started) != end.run || (end.set_aside && working);
+            if working && !replaced {
+                self.ending.push(end);
+            } else {
+                finished.push((end, replaced));
+            }
+        }
         if finished.is_empty() {
             return;
         }
         self.refresh_projects();
-        for root in finished {
+        for (Ending { root, .. }, replaced) in &finished {
+            // The drafts and notes there now are the newer run's.
+            if *replaced {
+                continue;
+            }
+            let root = root.clone();
             // Every note of a finished run was read or goes next: none can be taken back now.
             self.drafts.retain(|_, d| d.root != root);
             // Notes the builder didn't get to (it finished, or "Send now" stopped it) go next.
@@ -751,6 +794,19 @@ impl CraftApp {
                 if let Err(e) = self.launch(ws, opts) {
                     self.toast(e.message, true);
                 }
+            }
+        }
+        // Said only once nothing more is coming: a note left for the builder starts another run.
+        for (Ending { root, ok, paused, run, .. }, replaced) in finished {
+            // Not one the person paused: they're here.
+            let again = self.runs.get(&root).map(RebuildRun::started) != run;
+            if !paused && !replaced && !again && self.runs.position(&root).is_none() {
+                let name = folder_name(&root);
+                self.notices.push(if ok {
+                    trf("{name}: the work is done.", &[("name", &name)])
+                } else {
+                    trf("{name}: the build stopped and needs you.", &[("name", &name)])
+                });
             }
         }
     }
@@ -1030,6 +1086,12 @@ pub enum Thumb {
     Missing,
 }
 
+/// How a step of the plan is shown. A step a run left open is "Stopped here" between runs (#504);
+/// while a run works it is still to do, not where that run stopped (#3096).
+fn plan_status_shown(status: PlanStatus, working: bool) -> PlanStatus {
+    if working && status == PlanStatus::Stopped { PlanStatus::Todo } else { status }
+}
+
 /// The open project's checklist, if the builder made one and the person hasn't folded it (#504).
 fn plan(feed: &[FeedItem]) -> Option<&[PlanStep]> {
     craft_anything_engine::feed::visible_plan(feed)
@@ -1102,9 +1164,10 @@ fn checklist(ui: &mut Ui, steps: &[PlanStep], t: &Tokens, began: Option<std::tim
         let list =
             egui::ScrollArea::vertical().id_salt("plan-steps").max_height(height).min_scrolled_height(height).auto_shrink([false, true]).show(ui, |ui| {
                 for s in steps {
+                    let status = plan_status_shown(s.status, began.is_some());
                     ui.horizontal(|ui| {
                         let (r, _) = ui.allocate_exact_size(Vec2::splat(18.0), egui::Sense::hover());
-                        match s.status {
+                        match status {
                             PlanStatus::Done => {
                                 ui.painter().circle_filled(r.center(), 7.0, t.success);
                                 icons::paint(ui, r.shrink(4.0), "check", theme::icon::XS, t.canvas);
@@ -1123,14 +1186,14 @@ fn checklist(ui: &mut Ui, steps: &[PlanStep], t: &Tokens, began: Option<std::tim
                             }
                         }
                         let text = RichText::new(&s.text).size(theme::BODY);
-                        let text = match s.status {
+                        let text = match status {
                             PlanStatus::Done => text.color(t.text_faint).strikethrough(),
                             PlanStatus::Doing => text.color(t.text).strong(),
                             PlanStatus::Todo => text.color(t.text_dim),
                             PlanStatus::Stopped => text.color(t.text_dim),
                         };
                         let resp = ui.add(egui::Label::new(text).wrap());
-                        if s.status == PlanStatus::Stopped {
+                        if status == PlanStatus::Stopped {
                             // Sighted users get the warning marker above; screen readers
                             // get the status through the accessible label and the text.
                             let name = format!("{}: {}", s.text, tr("Stopped here"));
@@ -1497,14 +1560,35 @@ fn asset_line(app: &mut CraftApp, ui: &mut Ui, ws: &Workspace) {
 /// Which step is current, from the feed and the project's status, and whether it's being worked
 /// on now (a paused or interrupted build shows where it stopped, not nothing).
 fn current_step(app: &CraftApp, ws: &Workspace) -> Option<(Step, bool)> {
-    if ws.manifest.status == Status::Ready {
+    let running = app.running();
+    // A run that is going isn't done, whatever the one before it saved (#3096).
+    if ws.manifest.status == Status::Ready && !running {
         return Some((Step::Done, false));
     }
     let last = app.state.feed.iter().rev().find_map(|i| if let FeedItem::Step { step, .. } = i { Some(*step) } else { None })?;
-    Some((last, app.running()))
+    // Before its first step, the last one in the feed is where the run before it ended.
+    if running && last == Step::Done {
+        return None;
+    }
+    Some((last, running))
+}
+
+/// The status a run saves as it says it is at `step` (`Worker::step`; Ready before Done).
+fn status_at(step: Step) -> Status {
+    match step {
+        Step::Study => Status::Inspecting,
+        Step::Build => Status::Building,
+        Step::Check => Status::Checking,
+        Step::Done => Status::Ready,
+    }
 }
 
 // ---- screen -----------------------------------------------------------------------------------
+
+/// A project's folder name, to say which one a notification is about.
+fn folder_name(root: &std::path::Path) -> String {
+    root.file_name().map_or_else(|| "Craft Anything".into(), |n| n.to_string_lossy().into_owned())
+}
 
 /// The side panel's width, and the room the screen needs to keep it beside the feed.
 const SIDE_W: f32 = 300.0;
@@ -2761,11 +2845,26 @@ fn send_or_ask(app: &mut CraftApp) {
     }
 }
 
+/// The open project's builder, when it's an agent that can't be held to reading.
+fn builder_refuses(app: &CraftApp) -> Option<&craft_anything_ai::BackendConfig> {
+    rebuild::question::cannot_answer(&app.backends, app.workspace.as_ref()?.manifest.builder.as_deref(), app.builder.as_deref())
+}
+
+/// The AI picked for chat, when it answers questions about the open project because the builder
+/// can't (#3102). One whose key isn't saved can't.
+pub(crate) fn chat_ai_answers(app: &CraftApp) -> Option<String> {
+    builder_refuses(app)?;
+    let chat = app.state.backend.as_deref()?;
+    app.backends.iter().find(|b| b.enabled && b.name == chat && !app.missing_key.contains(&b.name) && rebuild::question::answers(b)).map(|b| b.name.clone())
+}
+
 /// Why a question about the open project won't be answered: its builder is an agent that can't be
-/// held to reading. Said before it's sent, not after (#1695).
+/// held to reading, and nor can the AI picked for chat. Said before it's sent, not after (#1695).
 fn cannot_answer(app: &CraftApp) -> Option<String> {
-    let ws = app.workspace.as_ref()?;
-    let b = rebuild::question::cannot_answer(&app.backends, ws.manifest.builder.as_deref(), app.builder.as_deref())?;
+    let b = builder_refuses(app)?;
+    if chat_ai_answers(app).is_some() {
+        return None;
+    }
     Some(trf(
         "{name} can't be kept to only reading, so it isn't asked questions. Ask with Claude Code, or with an AI that has an API key.",
         &[("name", &b.name)],
@@ -3148,6 +3247,66 @@ mod tests {
         app
     }
 
+    /// Let workers finish and the runs report, without waiting on a deadline.
+    fn settle(app: &mut CraftApp) {
+        for _ in 0..50 {
+            app.take_finished_jobs();
+            app.poll_run();
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+    }
+
+    /// #3096: a follow-up to a project whose last build was Ready shows the run that is going: its
+    /// status, its stage and its plan, not the Ready, all-done stages and "Stopped here" the last
+    /// run left.
+    #[test]
+    fn a_follow_up_to_a_ready_project_shows_the_run_that_is_going() {
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Alpha", "A notes app", TargetRef::None).unwrap();
+        let root = ws.root.clone();
+        let runs = rebuild::StandIns::new();
+        let mut app = app_with_runs(&runs);
+        app.open_workspace(ws.clone());
+        settle_conversation(&mut app);
+        // The last build: a plan it left open, then Ready, as a real run saves and says it.
+        app.resume(Some("Make notes".into()), Some("Make notes".into()), Vec::new());
+        let todos = serde_json::json!({"todos": [
+            {"content": "Write the list", "activeForm": "Writing the list", "status": "in_progress"},
+            {"content": "Add search", "activeForm": "Adding search", "status": "pending"},
+        ]});
+        let todo_write = RunEvent::Agent(AgentEvent::ToolStarted { call_id: "p".into(), tool: "TodoWrite".into(), input: todos });
+        assert!(runs.send(&root, todo_write));
+        Workspace::open(&root).unwrap().set_status(Status::Ready, "Ready.").unwrap();
+        assert!(runs.send(&root, RunEvent::Step { step: Step::Done, text: "Ready.".into() }));
+        assert!(runs.send(&root, RunEvent::Finished { ok: true, message: "Ready.".into(), paused: false }));
+        settle(&mut app);
+        let shown = app.workspace.clone().unwrap();
+        assert_eq!(shown.manifest.status, Status::Ready);
+        assert_eq!(current_step(&app, &shown), Some((Step::Done, false)), "a finished build is Ready");
+
+        // A follow-up: its builder works while the saved status is still the last run's Ready.
+        app.resume(Some("Make it blue".into()), Some("Make it blue".into()), Vec::new());
+        assert!(app.running());
+        let shown = app.workspace.clone().unwrap();
+        assert_ne!(current_step(&app, &shown).map(|(s, _)| s), Some(Step::Done), "before its first step, the run isn't Ready");
+        Workspace::open(&root).unwrap().set_status(Status::Building, "Getting the builder ready…").unwrap();
+        assert!(runs.send(&root, RunEvent::Step { step: Step::Build, text: "Getting the builder ready…".into() }));
+        settle(&mut app);
+        assert!(app.running(), "the builder is still working");
+        let shown = app.workspace.clone().unwrap();
+        let t = Tokens::get(&egui::Context::default());
+        assert_eq!(make::status_shown(&app, &shown, &t).0, "Building", "the status follows the run, not the last one's Ready");
+        assert_eq!(current_step(&app, &shown), Some((Step::Build, true)), "Build is the stage now, and Ready isn't done");
+        let listed = app.projects.iter().find(|w| w.root == root).cloned().unwrap();
+        assert_eq!(make::status_shown(&app, &listed, &t).0, "Building", "the project list says so too");
+        let steps = plan(&app.state.feed).unwrap();
+        assert!(steps.iter().any(|s| s.status == PlanStatus::Stopped), "the last run's plan is still the one in the feed");
+        assert!(steps.iter().all(|s| plan_status_shown(s.status, true) != PlanStatus::Stopped), "while a run works, no step of the plan says it stopped there");
+        assert_eq!(plan_status_shown(PlanStatus::Stopped, false), PlanStatus::Stopped, "between runs it still does (#504)");
+        runs.send(&root, RunEvent::Finished { ok: true, message: "Stopped".into(), paused: true });
+        app.runs.stop_all();
+    }
+
     /// The side panel keeps to its width: a command time limit taken from Settings is long, and
     /// beside its label it pushed the panel under the feed.
     #[test]
@@ -3365,6 +3524,109 @@ mod tests {
             }
             app.runs.stop_all();
         }
+    }
+
+    #[test]
+    fn work_that_goes_on_with_a_note_is_not_announced_as_done() {
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Alpha", "Make Alpha", TargetRef::None).unwrap();
+        let runs = rebuild::StandIns::new();
+        let mut app = app_with_runs(&runs);
+        app.open_workspace(ws.clone());
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        settle_conversation(&mut app);
+        app.runs.get(&ws.root).unwrap().add_note("Add search".into(), "Add search".into(), Vec::new());
+        runs.finish(&ws.root);
+        app.poll_run();
+        assert!(app.runs.is_running(&ws.root), "the note starts the next run");
+        assert!(app.notices.is_empty(), "{:?}", app.notices);
+        runs.finish(&ws.root);
+        app.poll_run();
+        assert_eq!(app.notices.len(), 1, "{:?}", app.notices);
+        app.runs.stop_all();
+    }
+
+    #[test]
+    fn a_run_seen_finishing_before_it_stops_is_still_announced() {
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Alpha", "Make Alpha", TargetRef::None).unwrap();
+        let runs = rebuild::StandIns::new();
+        let mut app = app_with_runs(&runs);
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        runs.finishing(&ws.root);
+        app.poll_run();
+        assert!(app.notices.is_empty(), "{:?}", app.notices);
+        runs.stopped(&ws.root);
+        app.poll_run();
+        assert_eq!(app.notices.len(), 1, "{:?}", app.notices);
+        app.runs.stop_all();
+    }
+
+    #[test]
+    fn an_end_of_a_replaced_run_leaves_the_new_runs_notes() {
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Alpha", "Make Alpha", TargetRef::None).unwrap();
+        let runs = rebuild::StandIns::new();
+        let mut app = app_with_runs(&runs);
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        runs.finishing(&ws.root);
+        app.poll_run();
+        runs.stopped(&ws.root);
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        app.runs.get(&ws.root).unwrap().add_note("Add search".into(), "Add search".into(), Vec::new());
+        app.poll_run();
+        assert_eq!(app.runs.get(&ws.root).unwrap().take_notes().len(), 1);
+        app.runs.stop_all();
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn an_update_waits_for_what_follows_a_runs_end() {
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Alpha", "Make Alpha", TargetRef::None).unwrap();
+        let runs = rebuild::StandIns::new();
+        let mut app = app_with_runs(&runs);
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        runs.finishing(&ws.root);
+        app.poll_run();
+        runs.stopped(&ws.root);
+        assert!(!app.safe_to_install(), "a note left for the builder hasn't gone yet");
+    }
+
+    #[test]
+    fn a_note_waits_for_a_run_seen_finishing_to_stop() {
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Alpha", "Make Alpha", TargetRef::None).unwrap();
+        let runs = rebuild::StandIns::new();
+        let mut app = app_with_runs(&runs);
+        app.open_workspace(ws.clone());
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        settle_conversation(&mut app);
+        app.runs.get(&ws.root).unwrap().add_note("Add search".into(), "Add search".into(), Vec::new());
+        runs.finishing(&ws.root);
+        app.poll_run();
+        assert!(app.notices.is_empty(), "{:?}", app.notices);
+        runs.stopped(&ws.root);
+        app.poll_run();
+        assert!(app.runs.is_running(&ws.root), "the note starts the next run");
+        assert!(app.notices.is_empty(), "{:?}", app.notices);
+        app.runs.stop_all();
+    }
+
+    /// Reopening the conversation sets a finished run's last events aside for the next poll.
+    #[test]
+    fn a_run_replaced_before_its_end_is_taken_in_is_not_announced() {
+        let d = tempfile::tempdir().unwrap();
+        let ws = Workspace::create(d.path(), "Alpha", "Make Alpha", TargetRef::None).unwrap();
+        let runs = rebuild::StandIns::new();
+        let mut app = app_with_runs(&runs);
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        runs.finish(&ws.root);
+        app.read_conversation(&ws);
+        app.runs.start(&app.hub, ws.clone(), RunOptions::default()).unwrap();
+        app.poll_run();
+        assert!(app.notices.is_empty(), "{:?}", app.notices);
+        app.runs.stop_all();
     }
 
     #[test]

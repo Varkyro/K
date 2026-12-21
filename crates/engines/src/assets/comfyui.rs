@@ -7,6 +7,7 @@
 
 use super::{AssetProvider, AssetRequest, Generated, Shape, fal};
 use craft_anything_evidence::{ErrorCode, ToolError};
+use craft_anything_platform::retry;
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::borrow::Cow;
@@ -30,6 +31,8 @@ const MAX_IMAGE: u64 = 100 << 20;
 /// How long a picture may take, from the post to the last byte.
 const DEADLINE: Duration = Duration::from_secs(10 * 60);
 const POLL: Duration = Duration::from_secs(1);
+/// Calls one GET makes while a signal keeps interrupting them, all within its time limit.
+const TRIES: u32 = 3;
 
 /// A ComfyUI server, as an [`AssetProvider`].
 pub struct ComfyUi {
@@ -91,6 +94,7 @@ fn no_checkpoint() -> ToolError {
 impl ComfyUi {
     fn queue(&self, base: &str, graph: &Value) -> Result<String, ToolError> {
         let body = json!({"prompt": graph, "client_id": "craft-anything"});
+        // Made once: a post cut short by a signal may already have queued the job.
         let (status, text) =
             send(agent(Duration::from_secs(60)).post(&format!("{base}/prompt")).header("Content-Type", "application/json").send(body.to_string()), base)?;
         let v: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
@@ -107,7 +111,7 @@ impl ComfyUi {
     fn wait_for(&self, base: &str, id: &str, started: Instant) -> Result<Image, ToolError> {
         let url = format!("{base}/history/{}", encode(id));
         loop {
-            let (status, text) = send(agent(Duration::from_secs(30)).get(&url).call(), base)?;
+            let (status, text) = send(get(&url, Duration::from_secs(30)), base)?;
             if !(200..300).contains(&status) {
                 return Err(http_error(base, status, &text));
             }
@@ -134,7 +138,7 @@ impl ComfyUi {
 
     fn view(&self, base: &str, image: &Image) -> Result<Vec<u8>, ToolError> {
         let url = format!("{base}/view?filename={}&subfolder={}&type={}", encode(&image.filename), encode(&image.subfolder), encode(&image.kind));
-        let resp = agent(Duration::from_secs(120)).get(&url).call().map_err(|e| unreachable_server(base, &e.to_string()))?;
+        let resp = get(&url, Duration::from_secs(120)).map_err(|e| call_error(base, e))?;
         let status = resp.status().as_u16();
         if !(200..300).contains(&status) {
             return Err(http_error(base, status, ""));
@@ -209,7 +213,7 @@ fn device_name(raw: &str) -> String {
 }
 
 fn get_json(base: &str, path: &str) -> Result<Value, ToolError> {
-    let (status, text) = send(agent(Duration::from_secs(20)).get(&format!("{base}{path}")).call(), base)?;
+    let (status, text) = send(get(&format!("{base}{path}"), Duration::from_secs(20)), base)?;
     if !(200..300).contains(&status) {
         return Err(http_error(base, status, &text));
     }
@@ -462,15 +466,70 @@ fn agent(timeout: Duration) -> ureq::Agent {
         .new_agent()
 }
 
+/// A GET of `url` within `timeout`. A GET changes nothing on the server, so a call cut short by a
+/// signal on this computer is made again (#2934), up to [`TRIES`] calls within `timeout` in all.
+fn get(url: &str, timeout: Duration) -> Result<ureq::http::Response<ureq::Body>, ureq::Error> {
+    let agent = agent(timeout);
+    calling_again(timeout, |left| agent.get(url).config().timeout_global(Some(left)).build().call())
+}
+
+/// The retry [`get`] uses, with the call separate so a test can interrupt it.
+fn calling_again<T>(timeout: Duration, call: impl FnMut(Duration) -> Result<T, ureq::Error>) -> Result<T, ureq::Error> {
+    // A limit too far ahead to add to now is no limit worth keeping: call once.
+    match Instant::now().checked_add(timeout) {
+        Some(deadline) => retry::when_interrupted(TRIES, deadline, call, interrupted),
+        None => retry::when_interrupted(1, Instant::now(), call, interrupted),
+    }
+}
+
+/// Whether a call failed only because a signal interrupted it (EINTR), looking through the
+/// errors it wraps: that says nothing about the server.
+fn interrupted(e: &ureq::Error) -> bool {
+    let mut at: Option<&(dyn std::error::Error + 'static)> = Some(e);
+    // Bounded: a chain of errors is short, and a cycle must not loop.
+    for _ in 0..16 {
+        let Some(err) = at else { return false };
+        // ureq's `source` skips the io error it holds, so it is taken out by hand.
+        let io = match err.downcast_ref::<ureq::Error>() {
+            Some(ureq::Error::Io(io)) => Some(io),
+            _ => err.downcast_ref::<std::io::Error>(),
+        };
+        if let Some(io) = io {
+            if retry::interrupted(io) {
+                return true;
+            }
+            // An io error that wraps another error hides it from `source`.
+            if let Some(inner) = io.get_ref() {
+                at = Some(inner);
+                continue;
+            }
+        }
+        at = err.source();
+    }
+    false
+}
+
+/// Why a call failed: interrupted by a signal here, or the server couldn't be reached.
+fn call_error(base: &str, e: ureq::Error) -> ToolError {
+    if interrupted(&e) {
+        let mut err = ToolError::new(ErrorCode::ProgramFailed, format!("The call to ComfyUI at {base} was interrupted before it answered: {e}"))
+            .with_remediation("A signal on this computer cut the call short, not the server: try again (a picture it was asked for may already be queued).");
+        err.retryable = true;
+        return err;
+    }
+    unreachable_server(base, &e.to_string())
+}
+
 /// A finished request's status and capped text, or the plain reason it couldn't be made.
 fn send(result: Result<ureq::http::Response<ureq::Body>, ureq::Error>, base: &str) -> Result<(u16, String), ToolError> {
-    let resp = result.map_err(|e| unreachable_server(base, &e.to_string()))?;
+    let resp = result.map_err(|e| call_error(base, e))?;
     let status = resp.status().as_u16();
     let bytes = read_capped(resp.into_body().into_reader(), MAX_JSON)?;
     Ok((status, String::from_utf8_lossy(&bytes).into_owned()))
 }
 
-/// Everything up to `cap` bytes; more is an error, never an unbounded read.
+/// Everything up to `cap` bytes; more is an error, never an unbounded read. `read_to_end` itself
+/// reads again after an interrupted read.
 fn read_capped(reader: impl Read, cap: u64) -> Result<Vec<u8>, ToolError> {
     let mut bytes = Vec::new();
     reader.take(cap + 1).read_to_end(&mut bytes).map_err(|e| ToolError::new(ErrorCode::EngineMissing, format!("The answer broke off: {e}")))?;
@@ -794,6 +853,62 @@ mod tests {
         let err = picture(&ComfyUi::new("http://127.0.0.1:9", "m", None), "x", Shape::Square).unwrap_err();
         assert_eq!(err.code, ErrorCode::EngineMissing);
         assert!(err.remediation.unwrap_or_default().contains("8188"));
+    }
+
+    fn eintr() -> ureq::Error {
+        ureq::Error::Io(std::io::Error::from(std::io::ErrorKind::Interrupted))
+    }
+
+    /// A GET cut short by a signal is made again and its answer used; any other failure is
+    /// reported at once (#2934).
+    #[test]
+    fn an_interrupted_get_is_made_again_and_other_failures_are_not() {
+        let mut made = 0;
+        let got = calling_again(Duration::from_secs(60), |_| {
+            made += 1;
+            if made < TRIES { Err(eintr()) } else { Ok("answer") }
+        });
+        assert_eq!((got.unwrap(), made), ("answer", TRIES));
+
+        let mut made = 0;
+        let got: Result<(), _> = calling_again(Duration::from_secs(60), |_| {
+            made += 1;
+            Err(ureq::Error::Io(std::io::Error::from(std::io::ErrorKind::ConnectionRefused)))
+        });
+        let err = call_error("http://127.0.0.1:9", got.unwrap_err());
+        assert_eq!((made, err.code), (1, ErrorCode::EngineMissing));
+        assert!(err.message.starts_with("Couldn't reach ComfyUI at http://127.0.0.1:9"), "{err:?}");
+
+        // A signal that never stops is still bounded, and says what happened, not "unreachable".
+        let mut made = 0;
+        let got: Result<(), _> = calling_again(Duration::from_secs(60), |_| {
+            made += 1;
+            Err(eintr())
+        });
+        let err = call_error("http://127.0.0.1:9", got.unwrap_err());
+        assert_eq!((made, err.code, err.retryable), (TRIES, ErrorCode::ProgramFailed, true));
+        assert!(err.message.contains("interrupted") && !err.message.starts_with("Couldn't reach"), "{err:?}");
+    }
+
+    /// The kind is found inside the errors ureq or an io error wraps.
+    #[test]
+    fn an_interruption_is_found_through_the_errors_that_wrap_it() {
+        assert!(interrupted(&eintr()));
+        assert!(interrupted(&ureq::Error::Io(std::io::Error::other(eintr()))));
+        assert!(interrupted(&ureq::Error::Io(std::io::Error::other(std::io::Error::other(std::io::Error::from(std::io::ErrorKind::Interrupted))))));
+        assert!(!interrupted(&ureq::Error::Io(std::io::Error::from(std::io::ErrorKind::ConnectionReset))));
+        assert!(!interrupted(&ureq::Error::Io(std::io::Error::other("Interrupted system call"))));
+        assert!(!interrupted(&ureq::Error::ConnectionFailed));
+        assert!(!interrupted(&ureq::Error::Timeout(ureq::Timeout::Global)));
+    }
+
+    /// The job's post is made once (a repeat could queue the job twice), so an interrupted one is
+    /// reported as interrupted, not blamed on the server.
+    #[test]
+    fn an_interrupted_post_is_reported_as_interrupted() {
+        let err = send(Err(eintr()), "http://127.0.0.1:9").unwrap_err();
+        assert_eq!((err.code, err.retryable), (ErrorCode::ProgramFailed, true), "{err:?}");
+        assert!(err.remediation.unwrap_or_default().contains("already be queued"));
     }
 
     #[test]

@@ -1601,6 +1601,30 @@ fn a_question_the_builder_cannot_answer_is_refused_before_it_is_sent() {
     assert!(h.state().state.toasts.iter().any(|(t, err)| *err && t.starts_with("Codex can't be kept to only reading")), "{:?}", h.state().state.toasts);
     assert_eq!(h.state().state.project_input, "/btw where are the latest files", "it stays in the box");
     assert!(h.state().asked.get(&root).is_none_or(Vec::is_empty), "nothing was asked");
+
+    // #3102: with an AI for chat that can answer (a local server, no key), that one is asked.
+    let local = BackendConfig {
+        name: "Local".into(),
+        kind: BackendKind::OpenaiCompatible,
+        model: "test".into(),
+        base_url: Some("http://127.0.0.1:9/v1".into()),
+        ssh_host: None,
+        enabled: true,
+    };
+    h.state_mut().backends.push(local);
+    h.state_mut().state.backend = Some("Local".into());
+    // Not while its key is missing: the question stays in the box.
+    h.state_mut().missing_key.insert("Local".into());
+    h.run_steps(1);
+    h.get_by_label("Send (Enter)").click();
+    h.run_steps(2);
+    assert_eq!(h.state().state.project_input, "/btw where are the latest files", "it stays in the box");
+    h.state_mut().missing_key.clear();
+    h.run_steps(1);
+    h.get_by_label("Send (Enter)").click();
+    h.run_steps(2);
+    assert_eq!(h.state().state.project_input, "", "it was sent");
+    assert_eq!(h.state().asked.get(&root).map(Vec::len), Some(1));
 }
 
 #[test]

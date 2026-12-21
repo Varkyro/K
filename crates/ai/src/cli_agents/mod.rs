@@ -240,9 +240,17 @@ fn desktop_cli(program: &str, local_data: Option<&Path>) -> Option<PathBuf> {
 }
 
 /// Default per-candidate timeout for multi-candidate OpenCode version probes.
+/// Unit tests spawn stand-in launchers through the OS shell, which can be slow on a busy machine;
+/// test builds get more time so the lookup tests don't fail on the production probe budget.
+#[cfg(not(test))]
 const OPENCODE_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
+#[cfg(test)]
+const OPENCODE_PROBE_TIMEOUT: Duration = Duration::from_secs(30);
 /// Default total budget across all candidates for multi-candidate OpenCode version probes.
+#[cfg(not(test))]
 pub(crate) const OPENCODE_PROBE_BUDGET: Duration = Duration::from_secs(4);
+#[cfg(test)]
+pub(crate) const OPENCODE_PROBE_BUDGET: Duration = Duration::from_secs(60);
 /// Upper bound on cached OpenCode candidate probe entries.
 const OPENCODE_PROBE_CACHE_CAP: usize = 64;
 

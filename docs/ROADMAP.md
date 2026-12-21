@@ -2537,8 +2537,13 @@ Gaps found while using the app for real projects.
       run against real process groups, but not on a Mac with Brave
       — claimed: justinjohn0306, branch bugfix/r2.9-browser-ends-with-app (stopping private browsers)
 - [ ] Investigate the Brave Helper crash on launch (#810); needs macOS reproduction
-- [ ] Check whether a private browser outlives an abrupt exit on Windows (its Job Object may not
-      be killed when closed); add a watcher there if it does
+- [x] Check whether a private browser outlives an abrupt exit on Windows (its Job Object may not
+      be killed when closed); add a watcher there if it does. It did: a killed `web-site-open` run
+      left all 12 of Chromium's processes and the profile. The watcher now runs on Windows too: it
+      stops the child's process tree and every process running on the profile (which also finds a
+      browser the first process handed off to), then deletes the profile. Windows unit tests and
+      the same killed run, live
+      — claimed: DanielDiazTortolero, branch bugfix/r2.9-windows-browser-ends-with-app
 - [ ] Claude Code's Ultracode switch (a setting, not an effort level; the effort environment
       variable we use can't turn it on)
 - [x] A model the list doesn't offer (`opusplan`, `[1m]` variants, one another harness serves) can

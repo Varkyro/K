@@ -290,12 +290,12 @@ fn chat_and_rebuild_say_what_is_missing() {
     assert_eq!(rebuild.code, 1, "{}", rebuild.err);
     assert!(rebuild.err.contains("Building needs a coding agent"), "{}", rebuild.err);
     // The project of that attempt is in the folder of the context.
-    assert!(rebuild.out.contains(&_dir.path().join("config/projects").display().to_string()), "{}", rebuild.out);
+    assert!(rebuild.out.contains(&_dir.path().join("config").join("projects").display().to_string()), "{}", rebuild.out);
     add_server(&cx);
     let chat = invoke_in(&cx, &["chat", "hello"]);
     assert_eq!(chat.code, 1, "{}", chat.err);
     assert!(chat.err.contains("Couldn't reach srv"), "{}", chat.err);
-    assert!(chat.err.contains(&_dir.path().join("config/logs").display().to_string()), "{}", chat.err);
+    assert!(chat.err.contains(&_dir.path().join("config").join("logs").display().to_string()), "{}", chat.err);
     let rebuild = invoke_in(&cx, &["rebuild", "-", "make a thing", "--backend", "nope"]);
     assert_eq!(rebuild.code, 1);
     assert!(rebuild.err.contains("No AI backend named"), "{}", rebuild.err);
@@ -315,7 +315,9 @@ fn setup_doctor_and_uninstall_work_on_the_given_home() {
     let done = invoke_in(&cx, &["setup", "--yes", "--client", "claude_code"]);
     assert_eq!(done.code, 0, "{}", done.err);
     assert_eq!(json(&done)["status"], "configured");
-    assert!(std::fs::read_to_string(&claude).unwrap_or_default().contains(&program));
+    // JSON doubles the backslashes of a Windows path, so look for the program as JSON writes it.
+    let program_json = serde_json::Value::String(program.clone()).to_string();
+    assert!(std::fs::read_to_string(&claude).unwrap_or_default().contains(&program_json));
     assert_eq!(json(&invoke_in(&cx, &["setup", "--yes", "--client", "claude_code"]))["status"], "unchanged");
     let text = invoke_in(&cx, &["--format", "text", "setup", "--client", "claude_code"]);
     assert!(text.out.contains("status: unchanged"), "{}", text.out);

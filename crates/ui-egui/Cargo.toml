@@ -21,8 +21,9 @@ craft-ui = { workspace = true }
 egui = { workspace = true, features = ["default_fonts", "monochrome_emoji_fonts"] }
 # SVG icons (Lucide) rasterised at the exact on-screen size with resvg (pure Rust).
 egui_extras = { workspace = true, features = ["svg"] }
-# `links`: without it `ctx.open_url` is a silent no-op (the workspace turns eframe's defaults off).
-eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "links"] }
+# `links`: without it `ctx.open_url` is a silent no-op, and `clipboard`: without it copy and paste
+# stay inside the app (the workspace turns eframe's defaults off).
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "links", "clipboard"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }

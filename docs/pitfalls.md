@@ -1083,6 +1083,12 @@ files on every frame a build event arrived; on a slow or network drive the windo
 Drawing reads only memory: anything from disk is read on a worker when something changes, and
 the screen shows the last result.
 
+**A saved status shown as the live one.** The Project screen reads the project from disk when a
+run starts and again when it ends. A follow-up to a Ready project kept that Ready in memory for
+the whole run, so the chip said Ready, all four stages said Done and the last run's plan said
+"Stopped here" while the builder worked (#3096). What a screen shows about a run that is going
+follows the run's own events; a saved status speaks only for a run that has ended.
+
 **A non-blocking read that falls back to defaults.** The app read the person's settings with
 `try_session().unwrap_or_default()` at startup, so a busy engine meant Clean room and no AI, and
 the next settings change saved those defaults over theirs. Seen once in a live run. A fallback

@@ -186,7 +186,7 @@ impl Worker {
                     self.run_checks_within(current, kind.as_ref(), SELF_CHECK_ROUND, Some(SELF_CHECK_LIMIT))
                 })
             });
-            let (text, line) = match checked {
+            let (text, mut line) = match checked {
                 Ok(checks) => {
                     let line = format!("The builder checked its work: {}.", summary(&checks, good_enough));
                     let kind_checks = kind.checks(ws);
@@ -205,7 +205,17 @@ impl Worker {
             };
             // The mark stays: the asker reads it after its wait, then removes it, so an answer
             // that lands as the wait ends can't make a taken check look untaken.
-            asks.answer(&r.id, &Answer { text: Some(text), ..Default::default() })?;
+            match asks.answer(&r.id, &Answer { text: Some(text), ..Default::default() }) {
+                // The builder stopped waiting (its wait ran out, or its call was cancelled). The
+                // build goes on, and is checked after the turn (#3108).
+                Err(e) if e.code == ErrorCode::NotFound => {
+                    log::info!("the builder stopped waiting for its check: {}", e.message);
+                    // It may have changed the build while the check ran: its results don't stand.
+                    self.kept_checks.lock().unwrap_or_else(PoisonError::into_inner).forget();
+                    line = "The builder carried on without waiting for its check, so the build is checked again after this.".to_string();
+                }
+                answered => answered?,
+            }
             self.step(ws, Step::Build, Status::Building, &line)?;
         }
         Ok(())

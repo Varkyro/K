@@ -36,6 +36,13 @@ fn all_worked(round: &[CheckResult]) -> bool {
     !round.is_empty() && round.iter().all(|c| c.passed)
 }
 
+impl KeptChecks {
+    /// Check again next time, whatever changed. The files' digests stay: they follow the files.
+    pub(super) fn forget(&mut self) {
+        self.kept = None;
+    }
+}
+
 impl Worker {
     /// `run`'s results, or the kept round's (numbered `round`) when what the checks look at
     /// hasn't changed since it ran. A digest that can't be taken just means checking again.

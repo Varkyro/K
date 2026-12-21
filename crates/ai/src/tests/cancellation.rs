@@ -77,6 +77,8 @@ fn cancellation(anthropic: bool, when: CancelAt, accounted: bool) -> (usize, Too
             }
             Err(e) => panic!("accept: {e}"),
         };
+        // On Windows it inherits the listener's non-blocking mode, and the request may not be here yet.
+        stream.set_nonblocking(false).unwrap();
         let (line, _) = read_request(&mut stream).unwrap();
         assert!(line.starts_with("POST "), "{line}");
         requests += 1;

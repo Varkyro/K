@@ -94,7 +94,7 @@ pub fn specs() -> Vec<ToolSpec> {
         ToolSpec {
             id: QUESTION_TOOL,
             title: "Ask about a build",
-            summary: "Ask a question about a project's build (\"where are the latest files?\", \"why this engine?\") without starting a build or a round, and without changing anything. Claude Code answers from a copy of the builder's own session, which isn't kept, reading files only (none in Clean room); an AI with an API key answers with the tools that change nothing. Other coding agents are refused. Safe while a build runs: it doesn't interrupt it. Returns the answer, how it was answered and its cost, and keeps it in the project (`rebuild_questions_list`); `usage_not_kept` says why when the cost couldn't be added to the project's usage.",
+            summary: "Ask a question about a project's build (\"where are the latest files?\", \"why this engine?\") without starting a build or a round, and without changing anything. Claude Code answers from a copy of the builder's own session, which isn't kept, reading files only (none in Clean room); an AI with an API key answers with the tools that change nothing. Other coding agents are refused: name an AI that can answer in `backend`. Safe while a build runs: it doesn't interrupt it. Returns the answer, how it was answered and its cost, and keeps it in the project (`rebuild_questions_list`); `usage_not_kept` says why when the cost couldn't be added to the project's usage.",
             beginner: "Asks about what was made, without changing it.",
             toolset: Toolset::Projects,
             effects: Effects::LAUNCHES_PROCESS.union(Effects::ACCESSES_NETWORK),
@@ -295,6 +295,9 @@ pub struct QuestionParams {
     pub project: PathBuf,
     /// The question, in plain words.
     pub question: String,
+    /// The AI that answers, by its name in Settings → AI. Omitted is the project's builder.
+    #[serde(default)]
+    pub backend: Option<String>,
 }
 
 fn rebuild_question_ask(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolError> {
@@ -309,8 +312,15 @@ fn rebuild_question_ask(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
     // The session is this call's while it runs: the question gets its settings from here.
     let mut settings = ctx.session.settings.clone();
     settings.deep_mode = !ctx.session.clean_room();
-    let answered =
-        super::question::ask(&AiHub::new(engine), &settings, Some(crate::failure_log::dir_in(&ctx.session.config_dir())), &ws, &p.question, &ctx.cancel)?;
+    let answered = super::question::ask(
+        &AiHub::new(engine),
+        &settings,
+        Some(crate::failure_log::dir_in(&ctx.session.config_dir())),
+        &ws,
+        &p.question,
+        p.backend.as_deref(),
+        &ctx.cancel,
+    )?;
     let question = p.question.trim();
     // The replacement notice is for this caller; the saved question keeps the AI that answered.
     // An answer that couldn't be kept is still the answer.

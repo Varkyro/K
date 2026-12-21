@@ -432,8 +432,11 @@ mod tests {
             std::fs::create_dir_all(p.parent().unwrap()).unwrap();
             std::fs::write(p, b"x").unwrap();
         }
+        // Start from an empty environment: when the child inherits `ProgramW6432`, Windows sets its
+        // `ProgramFiles` from that, so it finds the machine's real browsers (#2995).
         let out = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["tests::windows_edgecore_msedge_is_located_at_newest_version", "--exact", "--nocapture", "--test-threads=1"])
+            .env_clear()
             .env("PATH", &path_empty)
             .env("USERPROFILE", &home)
             .env("ProgramFiles", &pf)
