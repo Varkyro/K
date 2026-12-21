@@ -523,15 +523,30 @@ fn server_subject(ep: &Endpoint) -> Subject {
     Subject { kind: "jeb-server".into(), sha256: None, name: Some(ep.url.clone()) }
 }
 
-fn finish(b: EvidenceBuilder, payload: Value, mut result: Value, summary: String, confidence: Confidence) -> Result<ToolOutput, ToolError> {
+fn finish(b: EvidenceBuilder, payload: Value, result: Value, summary: String, confidence: Confidence) -> Result<ToolOutput, ToolError> {
+    finish_with_gaps(b, payload, result, summary, confidence, Vec::new())
+}
+
+/// Like `finish`, with limitations for parts of the answer that couldn't be read; any makes coverage partial.
+fn finish_with_gaps(
+    b: EvidenceBuilder,
+    payload: Value,
+    mut result: Value,
+    summary: String,
+    confidence: Confidence,
+    gaps: Vec<Limitation>,
+) -> Result<ToolOutput, ToolError> {
     let (payload, truncated) = capped(payload);
     result["payload"] = payload;
     result["payload_truncated"] = json!(truncated);
-    let mut b = b.result(result).summary(summary).confidence(confidence).coverage(if truncated {
+    let mut b = b.result(result).summary(summary).confidence(confidence).coverage(if truncated || !gaps.is_empty() {
         crate::tools::static_input::partial(1)
     } else {
         Coverage::complete(1)
     });
+    for gap in gaps {
+        b = b.limitation(gap);
+    }
     if truncated {
         b = b.limitation(Limitation::new("payload_truncated", format!("JEB's answer was cut to {MAX_PAYLOAD} bytes")));
     }
@@ -544,29 +559,41 @@ fn engines_jeb_check(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
     let ep = endpoint_from_settings(ctx)?;
     let mut c = Client::new(ep.clone(), p.timeout_secs, ctx.cancel.clone())?;
     let server = c.initialize()?;
-    let tools = c.request("tools/list", json!({})).unwrap_or_else(|e| {
-        log::warn!("the JEB server's tool list couldn't be read: {}", e.message);
-        Value::Null
-    });
-    let names: Vec<String> = tools
-        .get("tools")
-        .and_then(Value::as_array)
-        .into_iter()
-        .flatten()
-        .filter_map(|t| t.get("name").and_then(Value::as_str).map(String::from))
-        .take(500)
-        .collect();
+    // A tool list that couldn't be read says nothing about which tools the server has: keep that
+    // apart from a list that lacks some, rather than reading it as an empty list.
+    let listed = match c.request("tools/list", json!({})) {
+        Ok(tools) => match tools.get("tools").and_then(Value::as_array) {
+            Some(list) => Ok(list.iter().filter_map(|t| t.get("name").and_then(Value::as_str).map(String::from)).take(500).collect::<Vec<String>>()),
+            None => Err("its answer to tools/list had no tools array".to_string()),
+        },
+        Err(e) if e.code == ErrorCode::Cancelled => return Err(e),
+        Err(e) => Err(e.message),
+    };
+    if let Err(why) = &listed {
+        log::warn!("the JEB server's tool list couldn't be read: {why}");
+    }
     let required = ["get_client_information", "open_project", "list_units", "decompile_code_item"];
-    let missing: Vec<&str> = required.iter().copied().filter(|r| !names.iter().any(|n| n == r)).collect();
+    let missing: Option<Vec<&str>> = listed.as_ref().ok().map(|names| required.iter().copied().filter(|r| !names.iter().any(|n| n == r)).collect());
     let info = c.call_tool("get_client_information", json!({}))?;
     let name = server.pointer("/serverInfo/name").and_then(Value::as_str).unwrap_or("JEB MCP server");
+    let tools_part = match (&listed, &missing) {
+        (Ok(names), Some(missing)) => {
+            format!("{} upstream tools{}", names.len(), if missing.is_empty() { String::new() } else { format!(", missing {}", missing.join(", ")) })
+        }
+        _ => "its tool list couldn't be read, so which tools it offers is unknown".to_string(),
+    };
     let summary = format!(
-        "Connected to {name}{} at {}; {} upstream tools{}.",
+        "Connected to {name}{} at {}; {tools_part}.",
         server.pointer("/serverInfo/version").and_then(Value::as_str).map(|v| format!(" {v}")).unwrap_or_default(),
         ep.url,
-        names.len(),
-        if missing.is_empty() { String::new() } else { format!(", missing {}", missing.join(", ")) }
     );
+    let mut gaps = Vec::new();
+    if let Err(why) = &listed {
+        gaps.push(Limitation::new(
+            "tools_list_unread",
+            format!("The server's tool list couldn't be read ({why}), so this doesn't say which tools it has or lacks."),
+        ));
+    }
     let b = evidence("engines_jeb_check", server_subject(&ep), &server, &ep, json!({}));
     let result = json!({
         "url": ep.url,
@@ -574,11 +601,13 @@ fn engines_jeb_check(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
         "protocol_version": server.get("protocolVersion"),
         "server_info": server.get("serverInfo"),
         "capabilities": server.get("capabilities"),
-        "upstream_tools": names,
+        "tools_listed": listed.is_ok(),
+        "tools_list_error": listed.as_ref().err(),
+        "upstream_tools": listed.as_ref().ok(),
         "missing_tools": missing,
         "session": c.session.is_some(),
     });
-    finish(b, info, result, summary, Confidence::Observed)
+    finish_with_gaps(b, info, result, summary, Confidence::Observed, gaps)
 }
 
 fn file_sha256(path: &std::path::Path, cancel: &CancelToken) -> Result<String, ToolError> {
@@ -691,8 +720,23 @@ mod tests {
         e.call(id, p, CallOptions::new(Caller::Mcp)).map(|o| o.to_json())
     }
 
+    /// How the fake server answers `tools/list`.
+    #[derive(Clone, Copy)]
+    enum Listing {
+        /// Every tool the check requires.
+        Full,
+        /// Only `get_client_information`.
+        Lacking,
+        /// A JSON-RPC error.
+        Refused,
+    }
+
     /// A fake JEB MCP server. Returns its URL and the session ids it saw on tool calls.
     fn fake_server(sse: bool) -> (String, Arc<Mutex<Vec<String>>>) {
+        fake_server_listing(sse, Listing::Full)
+    }
+
+    fn fake_server_listing(sse: bool, listing: Listing) -> (String, Arc<Mutex<Vec<String>>>) {
         let l = TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("http://127.0.0.1:{}/mcp", l.local_addr().unwrap().port());
         let seen = Arc::new(Mutex::new(Vec::new()));
@@ -733,9 +777,19 @@ mod tests {
                         s.write_all(b"HTTP/1.1 202 Accepted\r\nContent-Length: 0\r\n\r\n").unwrap();
                         continue;
                     }
-                    "tools/list" => {
-                        json!({"tools": [{"name": "get_client_information"}, {"name": "open_project"}, {"name": "list_units"}, {"name": "decompile_code_item"}]})
-                    }
+                    "tools/list" => match listing {
+                        Listing::Full => {
+                            json!({"tools": [{"name": "get_client_information"}, {"name": "open_project"}, {"name": "list_units"}, {"name": "decompile_code_item"}]})
+                        }
+                        Listing::Lacking => json!({"tools": [{"name": "get_client_information"}]}),
+                        Listing::Refused => {
+                            let msg =
+                                serde_json::to_string(&json!({"jsonrpc": "2.0", "id": id, "error": {"code": -32603, "message": "listing failed"}})).unwrap();
+                            let resp = format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{msg}", msg.len());
+                            let _ = s.write_all(resp.as_bytes());
+                            continue;
+                        }
+                    },
                     "tools/call" => {
                         seen2.lock().unwrap().push(sid.clone().unwrap_or_default());
                         let name = req["params"]["name"].as_str().unwrap_or("");
@@ -787,6 +841,8 @@ mod tests {
         assert_eq!(v["environment"]["engine_version"], "1.3.0");
         assert_eq!(v["result"]["payload"]["jeb_version"], "5.48");
         assert!(v["result"]["missing_tools"].as_array().unwrap().is_empty());
+        assert_eq!(v["result"]["tools_listed"], true);
+        assert_eq!(v["coverage"]["status"], "complete");
         let d = call(&e, "android_jeb_decompile", json!({"item_address": "LMain;", "item_kind": "type"})).unwrap();
         assert_eq!(d["result"]["payload"], "public class Main {}");
         let err = call(&e, "android_jeb_decompile", json!({"item_address": "Lbad;", "item_kind": "method"})).unwrap_err();
@@ -797,6 +853,40 @@ mod tests {
         assert_eq!(o["result"]["payload"]["opened"], true);
         assert_eq!(o["subject"]["sha256"].as_str().unwrap().len(), 64);
         assert!(seen.lock().unwrap().iter().all(|s| s == "sess-1"));
+    }
+
+    #[test]
+    fn unread_tool_list_is_not_missing_tools() {
+        let (url, _) = fake_server_listing(false, Listing::Refused);
+        let e = engine(Some(url));
+        let v = call(&e, "engines_jeb_check", json!({})).unwrap();
+        let summary = v["summary"].as_str().unwrap();
+        assert!(summary.contains("tool list couldn't be read"), "{summary}");
+        assert!(!summary.contains("missing"), "{summary}");
+        assert!(!summary.contains("upstream tools"), "{summary}");
+        assert_eq!(v["result"]["connected"], true);
+        assert_eq!(v["result"]["tools_listed"], false);
+        assert!(v["result"]["tools_list_error"].as_str().unwrap().contains("listing failed"));
+        assert!(v["result"]["missing_tools"].is_null());
+        assert!(v["result"]["upstream_tools"].is_null());
+        assert_eq!(v["result"]["payload"]["jeb_version"], "5.48");
+        assert_eq!(v["coverage"]["status"], "partial");
+        let limits = v["limitations"].as_array().unwrap();
+        assert!(limits.iter().any(|l| l["code"] == "tools_list_unread"), "{limits:?}");
+    }
+
+    #[test]
+    fn a_listed_server_without_required_tools_reports_them_missing() {
+        let (url, _) = fake_server_listing(false, Listing::Lacking);
+        let e = engine(Some(url));
+        let v = call(&e, "engines_jeb_check", json!({})).unwrap();
+        let summary = v["summary"].as_str().unwrap();
+        assert!(summary.contains("1 upstream tools, missing open_project, list_units, decompile_code_item"), "{summary}");
+        assert_eq!(v["result"]["tools_listed"], true);
+        assert!(v["result"]["tools_list_error"].is_null());
+        assert_eq!(v["result"]["missing_tools"], json!(["open_project", "list_units", "decompile_code_item"]));
+        assert_eq!(v["coverage"]["status"], "complete");
+        assert!(!v["limitations"].as_array().unwrap().iter().any(|l| l["code"] == "tools_list_unread"));
     }
 
     #[test]
