@@ -1,0 +1,1543 @@
+# uk: original Ukrainian UI translations. Licensed MIT OR Apache-2.0.	
+# UTF-8: English source<TAB>translation. Keep placeholders and escapes intact.	
+Default (its own settings)	За замовчуванням (власні налаштування)
+OpenCode default	OpenCode за замовчуванням
+Model default	Модель за замовчуванням
+Thinking depth	Глибина мислення
+OpenCode model	Модель OpenCode
+Remote program	Дистанційна програма
+Reload models	Перезавантаження моделей
+Apply	Застосувати
+No chat models are visible in {agent}. Check its setup, then reload.	У {agent} не видно моделей чату. Перевірте його налаштування, а потім перезавантажте.
+The saved model is no longer visible. Choose another model or the {agent} default.	Збережена модель більше не відображається. Виберіть іншу модель або модель за замовчуванням для {agent}.
+OpenCode has no visible chat models. Connect a provider in OpenCode, then reload.	В OpenCode немає видимих моделей чату. Підключіть провайдера в OpenCode, а потім перезавантажте.
+The saved model is no longer visible. Choose another model or the OpenCode default.	Збережена модель більше не відображається. Виберіть іншу модель або модель OpenCode за замовчуванням.
+The saved thinking depth is unavailable for this model. Choose its default or an offered depth.	Збережена глибина мислення недоступна для цієї моделі. Виберіть глибину за замовчуванням або запропоновану.
+List an agent's models	Перелічіть моделі агента
+Choose an agent's model and thinking	Виберіть модель та мислення агента
+ GB	ГБ
+ and {n} more	та ще {n}
+ {ascii}	{ascii}
+ · ${c:.2}	 · ${c:.2}
+ · ssh {h}	 · ssh {h}
+(1 picture attached)	(1 зображення додається)
+({n} pictures attached)	(Додано {n} зображень)
+, ${c:.4}	, ${c:.4}
+.NET application graph	Граф .NET-застосунку
+.NET apps	.NET-додатки
+.NET assembly overview	Огляд збірки .NET
+.NET native calls	Виклики .NET з власних технологій
+.NET types and methods	Типи та методи .NET
+/btw {}	/до речі {}
+0x… or number	0x… або число
+A .NET program (C#, F# or VB)	Програма .NET (C#, F# або VB)
+A DOS program	Програма для DOS
+A Java program	Програма на Java
+A Linux (or Unix) program	Програма для Linux (або Unix)
+A Mac or iPhone program	Програма для Mac або iPhone
+A SQLite database (how an app stores its data)	База даних SQLite (як додаток зберігає свої дані)
+A WebAssembly module (code that runs in a browser)	Модуль WebAssembly (код, який працює у браузері)
+A Windows program	Програма для Windows
+A ZIP archive	ZIP-архів
+A bundle of ready-made code that many programs share.	Набір готового коду, який використовують багато програм.
+A coding agent such as Claude Code builds it, and an AI answers your questions in plain words. Change this any time in Settings → AI.	Агент кодування, такий як Claude Code, створює його, а штучний інтелект відповідає на ваші запитання простими словами. Змініть це будь-коли в Налаштуваннях → ШІ.
+A command's output shows here when it finishes.	Вивід команди відображається тут після її завершення.
+A copy to try something else from here.	Копія, щоб спробувати щось інше звідси.
+A file of machine code that a computer can run directly, like an .exe or an app.	Файл машинного коду, який комп'ютер може запускати безпосередньо, наприклад, .exe або програма.
+A file that a computer can run as a program.	Файл, який комп'ютер може запускати як програму.
+A file that links packed web code back to the original, readable source files.	Файл, який пов'язує упакований веб-код з оригінальними, читабельними вихідними файлами.
+A file we don't recognise yet	Файл, який ми ще не розпізнаємо
+A first look at a file you're unsure about, without running it.	Перший погляд на файл, щодо якого ви не впевнені, без його запуску.
+A folder	Папка
+A folder has no bytes of its own	Папка не має власних байтів
+A free reverse-engineering tool from the NSA. Deep mode uses it for extra detail; Clean room mode never does.	Безкоштовний інструмент зворотного проектування від АНБ. Глибокий режим використовує його для отримання додаткової деталізації; режим чистої кімнати ніколи цього не робить.
+A frozen copy (recommended)	Заморожена копія (рекомендовано)
+A frozen copy takes {size}. That's a lot of space: a light copy takes {light}.	Заморожена копія займає {size}. Це багато місця: полегшена копія займає {light}.
+A frozen copy takes {size}; a light copy takes {light}.	Заморожена копія займає {size}; світла копія займає {light}.
+A game	Гра
+A game's files	Файли гри
+A light copy	Легка копія
+A locked room for running a program so it can't touch the rest of your computer.	Замкнена кімната для запуску програми, щоб вона не могла торкатися решти вашого комп'ютера.
+A map of which functions call which other functions.	Карта того, які функції викликають які інші функції.
+A name the program's author gave to a function or variable that survived in the file.	Ім'я, яке автор програми дав функції або змінній, що збереглася у файлі.
+A named piece of a program that does one job, like "add two numbers" or "save the file".	Іменована частина програми, яка виконує одну операцію, наприклад, «додавання двох чисел» або «збереження файлу».
+A number that says where something is in a program's memory, like a house number.	Число, яке вказує на місцезнаходження певного об'єкта в пам'яті програми, наприклад, номер будинку.
+A piece of text stored inside a program, like a message, a web address or a file name.	Фрагмент тексту, що зберігається всередині програми, наприклад, повідомлення, веб-адреса або ім'я файлу.
+A program, an app bundle, an APK, a JavaScript bundle, a folder… or drop it on the window.	Програма, пакет програм, APK, пакет JavaScript, папка… або перетягніть його у вікно.
+A recording of network traffic	Запис мережевого трафіку
+A region of a program as it sits in memory while running.	Область програми, що знаходиться в пам'яті під час її виконання.
+A region of a program file with one purpose: code, text, pictures, settings.	Область програмного файлу з одним призначенням: код, текст, зображення, налаштування.
+A rule of thumb. Usually right, sometimes wrong, so we label the result as a best guess.	Емпіричне правило. Зазвичай правильний, іноді неправильний, тому ми позначаємо результат як найкращу здогадку.
+A saved, checkable record of something we found, with how sure we are and where we found it.	Збережений, перевірений запис про щось, що ми знайшли, із зазначенням нашої впевненості та місця знаходження.
+A script or web page	Скрипт або веб-сторінка
+A set of commands a program offers to other programs.	Набір команд, які програма пропонує іншим програмам.
+A simple snake game	Проста гра зі змійками
+A small download (under 200 MB). Free, no account needed.	Невелике завантаження (менше 200 МБ). Безкоштовно, обліковий запис не потрібен.
+A small file that lists what an app is called, what it needs and what it's allowed to do.	Невеликий файл, у якому перелічено назву програми, її потреби та дозволені їй дії.
+A smart contract (EVM bytecode)	Розумний контракт (байт-код EVM)
+A way of writing bytes as two-character codes (00 to FF). The rawest view of a file.	Спосіб запису байтів у вигляді двосимвольних кодів (від 00 до FF). Найсиріший вигляд файлу.
+A way to build desktop apps out of web pages. The app is basically a website with its own browser.	Спосіб створення настільних програм із веб-сторінок. Програма — це, по суті, веб-сайт із власним браузером.
+A website	Веб-сайт
+A website for my bakery	Веб-сайт для моєї пекарні
+AI	Штучний інтелект
+AI cost	Вартість ШІ
+AI cost (estimate)	Вартість штучного інтелекту (оцінка)
+AI cost (part estimate)	Вартість ШІ (часткова оцінка)
+AI model file	Файл моделі штучного інтелекту
+AI name	Ім'я ШІ
+AI use this session	Штучний інтелект використовує цей сеанс
+API boundary	Межа API
+API key	Ключ API
+API key (stored in your system keychain)	Ключ API (зберігається у вашій системній зв'язці ключів)
+API key, if it needs one	Ключ API, якщо він потрібен
+About 10 GB. Free for personal use with a Unity account.	Близько 10 ГБ. Безкоштовно для особистого використання з обліковим записом Unity.
+About 60 GB, an Epic Games account, and Visual Studio's C++ tools.	Близько 60 ГБ, обліковий запис Epic Games та інструменти C++ для Visual Studio.
+Add	Додати
+Add Visual Studio's C++ tools	Додайте інструменти C++ Visual Studio
+Add a brain	Додати мозок
+Add a fal.ai key	Додати ключ fal.ai
+Add a folder…	Додати папку…
+Add a plugin	Додати плагін
+Add an AI brain and I'll read this evidence for you, answer follow-up questions and point at the proof.	Додайте мозок штучного інтелекту, і я зачитаю вам ці докази, відповім на додаткові запитання та вкажу на докази.
+Add an AI by its address	Додати ШІ за його адресою
+Add another	Додати ще один
+Add it again, to choose another account's folder for it.	Додайте його знову, щоб вибрати для нього папку іншого облікового запису.
+Add more info. The builder reads it at its next step.	Додайте більше інформації. Конструктор зчитує її на наступному кроці.
+Add pictures	Додати зображення
+Add pictures of the original	Додайте зображення оригіналу
+Add pictures of the original (optional: screenshots help it look right)	Додайте зображення оригіналу (необов'язково: скріншоти допомагають виглядати правильно)
+Add to a running build	Додати до запущеної збірки
+Added	Додано
+Added {n} picture(s). The builder uses them from your next change.	Додано {n} зображень. Конструктор використовуватиме їх під час вашої наступної зміни.
+Address to file offset	Адреса для зміщення файлу
+Adds its decompiler to Deep mode. Craft Anything can download and set it up for you.	Додає свій декомпілятор у глибокий режим. Craft Anything може завантажити та налаштувати його для вас.
+Advanced	Розширений
+After installing one, look for it again.	Після встановлення пошукайте його знову.
+Agent	Агент
+Allow generated assets	Дозволити згенеровані ресурси
+Allow once	Дозволити один раз
+Allowed for this project	Дозволено для цього проєкту
+Allowed for this project.	Дозволено для цього проєкту.
+Allowed in	Дозволено в
+Allowed once	Дозволено один раз
+Allowed once.	Дозволено один раз.
+Also list projects from	Також перелічіть проекти з
+Always for this project	Завжди для цього проєкту
+An Android app	Додаток для Android
+An Android app package: the file you install on a phone.	Пакет програми для Android: файл, який ви встановлюєте на телефон.
+An Apple settings file (plist)	Файл налаштувань Apple (plist)
+An app	Додаток
+An app or a file	Додаток або файл
+Analyse a JavaScript app	Аналіз JavaScript-додатку
+Analyse a page's JavaScript	Аналіз JavaScript сторінки
+Android app code (DEX)	Код додатка для Android (DEX)
+Android app components	Компоненти програми для Android
+Android app package	Пакет додатків для Android
+Android apps	Програми для Android
+Android class	Клас Android
+Android method bytecode	Байт-код методу Android
+Android resources	Ресурси для Android
+Annotate function	Функція анотації
+Another build is working, so this one waits its turn.	Ще одна збірка працює, тож ця чекає своєї черги.
+Answer a project's question	Відповісти на запитання проєкту
+Answer any of them in a message below.	Дайте відповідь на будь-яке з них у повідомленні нижче.
+Answered by {name}	Відповів(ла) {name}
+Answers come from {brain}. To build, set up a coding agent in Settings → AI.	Відповіді надходять від {brain}. Щоб зібрати, налаштуйте агента кодування в Налаштуваннях → ШІ.
+App	Додаток
+App details on device	Деталі програми на пристрої
+Apple apps	Програми Apple
+Apply model options	Застосувати параметри моделі
+Approve an agent action	Схвалити дію агента
+Apps and games: keep refining until they look this alike to your pictures. Off, the likeness is only reported.	Програми та ігри: продовжуйте вдосконалювати, доки вони не будуть схожі на ваші зображення. Вимкнено, схожість лише повідомляється.
+Architectures	Архітектури
+Archive	Архів
+Archives	Архів
+Ask a question	Задати питання
+Ask about a build	Запитайте про конструкцію
+Ask about the build	Запитайте про конструкцію
+Ask about the build, e.g. "where are the latest files?" Nothing changes and no build starts.	Запитайте про збірку, наприклад, «де найновіші файли?». Нічого не змінюється, і збірка не починається.
+Ask about this game	Запитайте про цю гру
+Ask anything, e.g. "What does this program do?"	Запитайте що завгодно, наприклад: «Що робить ця програма?»
+Ask before running anything	Запитайте, перш ніж щось запускати
+Ask each time	Запитуйте щоразу
+Ask first	Спочатку запитайте
+Ask for a change	Попросіть про зміну
+Ask for a change, e.g. "bigger buttons" or "add a dark mode"	Попросіть про зміни, наприклад, «більші кнопки» або «додати темний режим»
+Ask for a change, e.g. "make it faster" or "add a high-score table"	Попросіть про зміни, наприклад, «зробіть це швидше» або «додайте таблицю рекордів»
+Ask for a change, e.g. "make the header blue" or "add a contact form"	Попросіть про зміни, наприклад, «зробити заголовок синім» або «додати контактну форму»
+Ask in your own words. Every answer shows how sure we are, and the proof.	Запитайте своїми словами. Кожна відповідь показує, наскільки ми впевнені, і є докази.
+Ask me	Запитайте мене
+Ask the agent about this	Запитайте про це агента
+Ask the agent about this target. It cites evidence for every claim.	Запитайте агента про цю ціль. Він наводить докази для кожного твердження.
+Ask the agent…	Запитайте агента…
+Ask the person	Запитайте людину
+Ask: "How does the % key work?"	Запитайте: «Як працює клавіша %?»
+Ask: "Is it safe to run?"	Запитайте: «Чи безпечно бігати?»
+Ask: "What does it send over the internet?"	Запитайте: «Що воно надсилає через Інтернет?»
+Asking for its models…	Запитують про його моделі…
+Asset catalog	Каталог активів
+At most this many rounds of fixes after the first build.	Щонайбільше стільки раундів виправлень після першої збірки.
+Attach pictures	Додати зображення
+Attach pictures (or drop or paste them here)	Додайте зображення (або перетягніть чи вставте їх сюди)
+Auto mode	Автоматичний режим
+Automatic	Автоматичний
+Automatic ({name})	Автоматичний ({name})
+Back	Назад
+Best guess	Найкраще припущення
+Best guess: a reasonable reading, but not proven.	Найкраще припущення: розумне тлумачення, але не доведене.
+Binary layout	Бінарний макет
+Blocked	Заблоковано
+Bookmark	Закладка
+Budget for a new project	Бюджет для нового проєкту
+Bug report	Звіт про помилку
+Build	Збірка
+Build a rebuild ledger	Створіть книгу перебудови
+Build a stand-in backend	Створіть резервний бекенд
+Build with	Створити з
+Build with this	Побудуйте з цим
+Build with {name}	Зберіть з {name}
+Build with {name} instead	Зберіть з {name} замість цього
+Build without it	Будувати без цього
+Builder's questions:	Запитання забудовника:
+Building	Збирається
+Building needs a coding agent such as Claude Code, or an AI with an API key.	Для створення потрібен агент кодування, такий як Claude Code, або штучний інтелект з ключем API.
+Builds	Збірки
+Builds and answers may use it again.	Збірки та відповіді можуть використовувати його знову.
+Builds at once	Збудовується одразу
+Builds keep going without stopping to ask you before an action. The builder still never deletes outside its project, changes system settings or publishes anything, and stays within each project's asset budget.	Збірки тривають без зупинки, щоб запитати вас перед дією. Конструктор все ще ніколи не видаляє елементи за межами свого проєкту, не змінює системні налаштування та не публікує нічого, а також залишається в межах бюджету ресурсів кожного проєкту.
+Builds use this one. Click to choose automatically again.	Збірки використовують цей. Натисніть, щоб вибрати автоматично ще раз.
+Built by	Побудовано
+Built with	Побудовано з
+Built with {stack}, as you asked, so no game engine is needed.	Зібрано за допомогою {stack}, як ви й просили, тому ігровий рушій не потрібен.
+Call graph	Графік викликів
+Call path	Шлях виклику
+Call the build done	Вважайте будівництво завершеним
+Called done. A new message carries on from here.	Виконано. Нове повідомлення продовжується звідси.
+Cancel	Скасувати
+Cancel: don't use this folder	Скасувати: не використовувати цю папку
+Capture a website for rebuilding	Захоплення веб-сайту для переробки
+Capture inventories	Зафіксуйте інвентаризацію
+Capture menus, dialogs and tabs	Захоплення меню, діалогів та вкладок
+Change	Зміна
+Change a setting	Зміна налаштування
+Change an AI's model	Зміна моделі ШІ
+Change how hard an AI thinks	Змініть інтенсивність мислення ШІ
+Change it	Змінити це
+Change…	Змінити…
+Check	Перевірити
+Check .NET native calls	Перевірте нативні виклики .NET
+Check a rebuild claim	Перевірте заявку на перебудову
+Check a scripted web session	Перевірте сценарій веб-сеансу
+Check an answer	Перевірте відповідь
+Check decompiled C#	Перевірте декомпільований C#
+Check my build	Перевірте мою збірку
+Check the JEB connection	Перевірте підключення JEB
+Check the asset keys	Перевірте ключі активів
+Check the setup	Перевірте налаштування
+Check {n}	Перевірте {n}
+Check {n}: about {s}% like the original	Перевірте {n}: приблизно {s}% схоже на оригінал
+Checked against Godot's official checksums before it's used.	Перевірено на відповідність офіційним контрольним сумам Godot перед використанням.
+Checking	Перевірка
+Choose a file	Виберіть файл
+Choose a folder…	Виберіть папку…
+Choose a function, string or section to see it here.	Виберіть функцію, рядок або розділ, щоб побачити це тут.
+Choose an AI's job	Оберіть роботу для ШІ
+Choose the folder Ghidra is installed in.	Виберіть папку, в яку встановлено Ghidra.
+Choose what the builder's questions get	Виберіть, що отримають запитання забудовника
+Choose what to recreate, say what you want, then press Start.	Виберіть, що відтворити, скажіть, що хочете, а потім натисніть «Пуск».
+Choose…	Оберіть…
+Classes	Заняття
+Claude Code folder (CLAUDE_CONFIG_DIR)	Папка Claude Code (CLAUDE_CONFIG_DIR)
+Clean room	Чиста кімната
+Clean room / Deep	Чиста кімната / Глибока
+Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Craft Anything has.	Чиста кімната ніколи не зчитує оригінальний код, файли чи вихідний код сторінки. Глибокий режим зчитує їх за допомогою кожного інструменту, який є в Craft Anything.
+Clean room never reads the original's code, files or page source: it works from what you can see. Deep reads them with every tool, and with Ghidra when it's installed. Every finding records which was used.	Чиста кімната ніколи не зчитує оригінальний код, файли чи вихідний код сторінки: він працює з тим, що ви бачите. Глибокий режим зчитує їх за допомогою кожного інструменту, а також за допомогою Ghidra, коли вона встановлена. Кожна знахідка записує, що було використано.
+Clean room on	Чиста кімната ввімкнена
+Clean room or Deep	Чиста кімната або глибока
+Clean room: nothing inside the original is read. We work from what you can see: pictures, the page as a visitor sees it, and watching it run.	Чиста кімната: нічого з оригіналу не зчитується. Ми працюємо з тим, що ви бачите: зображення, сторінка, як її бачить відвідувач, і спостереження за її роботою.
+Clear finished	Очистити готовий
+Close	Закрити
+Close a Frida session	Закрити сесію у п'ятницю
+Close a GDB session	Закриття сеансу GDB
+Close a Rizin debug session	Закриття сеансу налагодження Rizin
+Close a pinned build	Закрити закріплену збірку
+Close it	Закрийте це
+Close it first.	Спочатку закрийте його.
+Close the website	Закрити веб-сайт
+Code reconstructed from a program that looks like the C language. Close to what the program does, but not its original source.	Код, реконструйований з програми, схожої на мову програмування C. Близький до того, що робить програма, але не її оригінальний код.
+Code signature	Підпис коду
+Coding agent app	Додаток агента кодування
+Command palette (Ctrl/⌘ K)	Палітра команд (Ctrl/⌘ K)
+Commands:	Команди:
+Compare WebAssembly interfaces	Порівняння інтерфейсів WebAssembly
+Compare module exports	Порівняння експорту модулів
+Compare two .NET builds	Порівняння двох збірок .NET
+Compare two app versions	Порівняйте дві версії програми
+Compare two artifacts	Порівняйте два артефакти
+Compare two evidence bundles	Порівняйте два пакети доказів
+Compare two functions	Порівняйте дві функції
+Compare two page captures	Порівняйте два знімки сторінок
+Compare two runs	Порівняйте два пробіги
+Compare two screenshots	Порівняйте два знімки екрана
+Comparing and rebuilding	Порівняння та відновлення
+Compiled Python file	Скомпільований файл Python
+Connect	Підключитися
+Connect agent apps	Підключення агентських програм
+Connect to a browser	Підключення до браузера
+Connect {name}	Підключити {name}
+Connected devices	Підключені пристрої
+Connected phone	Підключений телефон
+Context window	Контекстне вікно
+Continue	Продовжити
+Contradicted	Суперечно
+Control-flow graph: a map of every path a function can take, like a flowchart.	Графік потоку керування: карта кожного шляху, яким може рухатися функція, подібна до блок-схеми.
+Copies share the files it saves beside itself.	Копії поширюють файли, які зберігає, поруч із собою.
+Copy a file off the phone	Копіювання файлу з телефону
+Copy a file to the phone	Копіювання файлу на телефон
+Copy an app off the phone	Скопіюйте програму з телефону
+Copy the command	Скопіюйте команду
+Copy the evidence id	Скопіюйте ідентифікатор доказу
+Couldn't add the pictures:	Не вдалося додати зображення:
+Couldn't answer:	Не зміг відповісти:
+Couldn't attach the pictures:	Не вдалося прикріпити фотографії:
+Couldn't look through that folder.	Не вдалося переглянути цю папку.
+Couldn't open it.	Не зміг його відкрити.
+Couldn't open the folder.	Не вдалося відкрити папку.
+Couldn't open {}: {}	Не вдалося відкрити {}: {}
+Couldn't save your settings.	Не вдалося зберегти ваші налаштування.
+Couldn't start a worker thread: {e}	Не вдалося розпочати робочий потік: {e}
+Couldn't start it.	Не вдалося запустити.
+Coverage unknown	Покриття невідоме
+Craft Anything	Craft Anything
+Craft Anything can't build with {engine}, so Unity is the closest match.	З {engine} неможливо зібрати щось, тому Unity — найближчий аналог.
+Craft Anything or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	Craft Anything або комп'ютер вимкнувся під час роботи. Все, що було зроблено до цього моменту, зберігається; «Продовжити» продовжує з місця зупинки.
+Craft Anything reads its code and files with every tool it has. For your private use.	Craft Anything зчитує свій код та файли за допомогою кожного інструменту, який має. Для вашого особистого використання.
+Craft Anything reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Craft Anything зчитує оригінальний код, файли та вихідний код сторінки за допомогою кожного інструменту, який у нього є, а також за допомогою Ghidra після встановлення.
+Craft Anything report.md	Craft Anything report.md
+Craft Anything's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	Записи, чеки та все, що було створено в додатку Craft Anything, видаляються. Ваші власні файли в папці залишаються незмінними.
+Crash dump	Аварійний дамп
+Create the project	Створити проєкт
+Critical	Критичний
+Cross-reference: a place in the program that uses or calls the thing you're looking at.	Перехресне посилання: місце в програмі, яке використовує або викликає те, що ви переглядаєте.
+Cross-references	Перехресні посилання
+Cross-references: the places in the program that use or call the thing you're looking at.	Перехресні посилання: місця в програмі, які використовують або викликають те, що ви переглядаєте.
+Current document	Поточний документ
+Cursor address	Адреса курсора
+Cursor function	Функція курсора
+Custom	Користувацька
+Cutter command	Команда різака
+DOS load image	Завантаження образу DOS
+Databases	Бази даних
+Decide yourself	Вирішуйте самі
+Decode a radio recording	Розшифруйте радіозапис
+Decompile	Декомпілювати
+Decompile Java with Vineflower	Декомпіляція Java за допомогою Vineflower
+Decompile many	Декомпілювати багато
+Decompile with JEB	Декомпілювати за допомогою JEB
+Deep	Глибокий
+Deep mode now decompiles with Ghidra. The first look at a large program can take several minutes.	Глибокий режим тепер декомпілюється за допомогою Ghidra. Перший перегляд великої програми може тривати кілька хвилин.
+Deep mode on	Глибокий режим увімкнено
+Deep: we read its code, files and page source with every tool we have, and with Ghidra when it's installed. Click to switch.	Глибоко: ми читаємо його код, файли та вихідний код сторінки за допомогою кожного інструменту, який у нас є, а також за допомогою Ghidra, коли її встановлено. Натисніть, щоб переключитися.
+Default	За замовчуванням
+Delete a project	Видалити проєкт
+Delete it	Видалити це
+Delete the project	Видалити проєкт
+Delete {name}?	Видалити {name}?
+Deleted.	Видалено.
+Deleted. Your own files are still in the folder.	Видалено. Ваші власні файли все ще знаходяться в папці.
+Delete…	Видалити…
+Deliberately scrambled to make it hard to read, without changing what it does.	Навмисно перемішано, щоб ускладнити читання, не змінюючи його суті.
+Demangle Swift symbols	Розшифровка символів Swift
+Details	Деталі
+Details about the selected item appear here.	Тут відображаються деталі вибраного елемента.
+Detect	Виявлення
+Device details	Відомості про пристрій
+Device features	Функції пристрою
+Device folder	Папка пристрою
+Device log	Журнал пристрою
+Disassemble sBPF code	Дизасемблювати код sBPF
+Disassembly	Розбирання
+Disconnect agent apps	Відключення програм агента
+Dismiss	Відхилити
+Dispatch metadata	Метадані відправлення
+Display info	Інформація про дисплей
+Do you have permission?	У вас є дозвіл?
+Does it talk to the internet?	Воно спілкується з інтернетом?
+Does it track me?	Воно мене відстежує?
+Don't allow	Не дозволяти
+Don't ask again (you can change this in Settings)	Більше не запитувати (ви можете змінити це в налаштуваннях)
+Done	Готово
+Download	Завантажити
+Download Godot {v}	Завантажити Godot {v}
+Download Unity Hub	Завантажити Центр Unity
+Download and use Ghidra	Завантажте та використовуйте Ghidra
+Download it from unity.com and install it.	Завантажте його з unity.com та встановіть.
+Download it from unrealengine.com and install it.	Завантажте його з unrealengine.com та встановіть.
+Download the Epic Games Launcher	Завантажте лаунчер Epic Games
+Downloads keep going in the background.	Завантаження продовжуються у фоновому режимі.
+Drive an app's screen	Керування екраном програми
+Drop a calculator app (or any small program) on the window.	Перетягніть програму-калькулятор (або будь-яку невелику програму) у вікно.
+Drop a file or app anywhere in this window.	Перетягніть файл або програму будь-де у цьому вікні.
+Drop the file on the window. We only read it; nothing runs.	Киньте файл у вікно. Ми його лише читаємо; нічого не працює.
+Drop to attach	Опустіть, щоб прикріпити
+Drop to open it	Опустіть, щоб відкрити
+Duplicate	Дублікат
+Duplicate a project	Дублювання проєкту
+Duplicate the project	Дублювати проєкт
+Each answer says how sure we are: Seen it, Worked it out or Best guess.	Кожна відповідь показує, наскільки ми впевнені: Бачили, Зрозуміли або Найкраще припущення.
+Edit a project file	Редагування файлу проєкту
+Edit them in place	Відредагуйте їх на місці
+Effort:	Зусилля:
+Electron and JavaScript	Electron та JavaScript
+Electron fuses	Електронні запобіжники
+Engines	Двигуни
+Engines and settings	Двигуни та налаштування
+Enter a full web address, like example.com or https://example.com/page.	Введіть повну веб-адресу, наприклад, example.com або https://example.com/page.
+Enter to send · Shift+Enter for a new line	Enter для надсилання · Shift+Enter для нового рядка
+Epic's own installer. It only opens if Epic's signature checks out.	Власний інсталятор Epic. Він відкривається лише за умови перевірки сигнатури Epic.
+Essentials	Основні речі
+Every build of this project.	Кожна збірка цього проєкту.
+Every finding is saved here with how sure we are.	Кожна знахідка зберігається тут, наскільки ми в цьому впевнені.
+Every tool as well: a workbench with functions, bytes, references and evidence.	Кожен інструмент також: робоча поверхня з функціями, байтами, посиланнями та доказами.
+Everything found so far, as a Markdown file.	Все, що знайдено на даний момент, у вигляді файлу Markdown.
+Everything so far is kept. Continue picks up where it stopped.	Все, що було зроблено до цього моменту, зберігається. Функція «Продовжити» продовжується з того місця, де зупинилося.
+Evidence	Докази
+Evidence ledger	Реєстр доказів
+Evidence so far	Докази поки що
+Explain a function	Поясніть функцію
+Explain like I'm new	Поясни, ніби я новачок
+Export a report	Експорт звіту
+Export a report (Markdown)	Експорт звіту (Markdown)
+Export captured scripts	Експорт захоплених скриптів
+Export evidence	Експорт доказів
+Export report	Експорт звіту
+Export the observed API as OpenAPI	Експортуйте спостережуваний API як OpenAPI
+Extended	Розширений
+Extract an archive	Розпакувати архів
+Extract firmware	Вилучення прошивки
+Extract with this	Витяг за допомогою цього
+Extracts	Екстракти
+File formats	Формати файлів
+Files packed inside a file	Файли, упаковані всередині файлу
+Filter	Фільтр
+Filter by name	Фільтрувати за назвою
+Filter the files	Фільтрувати файли
+Filter…	Фільтр…
+Find Android classes	Знайти курси Android
+Find Java classes	Знайти класи Java
+Find a call path	Знайти шлях виклику
+Find a game's files	Знайти файли гри
+Find an app	Знайти додаток
+Find in-page MCP tools	Знайдіть інструменти MCP на сторінці
+Find it automatically	Знайти автоматично
+Find out how any software works, then craft your own.	Дізнайтеся, як працює будь-яке програмне забезпечення, а потім створіть своє власне.
+Find the original source line	Знайдіть оригінальний рядок джерела
+Firmware regions	Регіони прошивки
+Fold the sidebar	Зігніть бічну панель
+Folders of projects, and projects started in a folder you picked. Removing one only takes it off the list.	Папки проектів та проекти, розпочаті у вибраній вами папці. Видалення однієї з них лише видаляє її зі списку.
+Follow the installer that opened. Come back here when it's done.	Скористайтеся інструкціями інсталятора, що відкрився. Поверніться сюди, коли він завершить роботу.
+Follow the steps on rustup.rs, then come back here.	Виконайте кроки на сайті rustup.rs, а потім поверніться сюди.
+For everything you make, like the switch in the title bar.	Для всього, що ви робите, як-от перемикач у рядку заголовка.
+For example: a website for my bakery	Наприклад: веб-сайт для моєї пекарні
+For example: recreate this website	Наприклад: відтворити цей веб-сайт
+For example: the same app, but simpler	Наприклад: той самий додаток, але простіший
+For example: the same game, with a high-score table	Наприклад: та сама гра з таблицею рекордів
+Force-stop an app	Примусове зупинення програми
+Forget the key	Забудь ключ.
+Found on this computer	Знайдено на цьому комп’ютері
+Found {} AI option(s) on this computer	На цьому комп’ютері знайдено {} варіантів штучного інтелекту
+Frida devices	Пристрої Фріди
+Frida instrumentation	Інструментація Фріди
+Frida processes	Фріда процеси
+Frida session status	Статус сесії у п'ятницю
+From	Від
+Frozen copy	Заморожена копія
+Function address	Адреса функції
+Function assembly	Збірка функцій
+Function dossier	Досьє функцій
+Function info	Інформація про функцію
+Function instructions	Інструкції функції
+Function references	Посилання на функції
+Functions	Функції
+GDB command	Команда GDB
+GDB session status	Стан сеансу GDB
+Game assets	Ігрові ресурси
+Game engines	Ігрові двигуни
+Game files	Файли гри
+General	Загальне
+Generate a 3D model	Створити 3D-модель
+Generate a picture	Згенерувати зображення
+Generate custom pictures and models	Створення власних зображень та моделей
+Generated art (games)	Генеровані арти (ігри)
+Generated assets	Згенеровані активи
+Generated pictures and 3D models are made with fal.ai.	Згенеровані зображення та 3D-моделі створені за допомогою fal.ai.
+Get Ghidra	Отримати Гідру
+Get Ghidra for Deep mode	Отримайте Ghidra для глибокого режиму
+Get Unity Hub	Отримати Центр Unity
+Get a key at {name}	Отримайте ключ у {name}
+Get the Epic Games Launcher	Завантажте лаунчер Epic Games
+Get {name}	Отримати {name}
+Getting Ghidra	Отримання Гідри
+Getting Godot	Отримання Годо
+Getting Unity Hub	Отримання Unity Hub
+Getting the Epic Games Launcher	Отримання лаунчера Epic Games
+Ghidra	Гідра
+Ghidra folder	Папка Гідра
+Ghidra is ready	Гідра готова.
+Ghidra is ready. Deep mode uses it from now on.	Гідра готова. Відтепер її використовуватиме глибокий режим.
+Ghidra isn't installed, so the built-in decompiler stands in. Get it in Settings → Engines.	Ghidra не встановлено, тому його замінює вбудований декомпілятор. Його можна отримати в Налаштуваннях → Двигуни.
+Ghidra isn't on this computer yet, so the built-in decompiler stands in.	Ghidra ще не встановлено на цьому комп'ютері, тому її замінює вбудований декомпілятор.
+Ghidra will use half of this computer's memory (up to {gb} GB).	Ghidra використовуватиме половину пам'яті цього комп'ютера (до {gb} ГБ).
+Ghidra will use up to {gb} GB of memory.	Ghidra використовуватиме до {gb} ГБ пам'яті.
+Ghidra, a free reverse-engineering tool from the NSA, gives Deep mode richer decompiled code and types.	Ghidra, безкоштовний інструмент зворотного проектування від NSA, надає глибокому режиму багатший декомпільований код і типи.
+Go home	На головну
+Go program details	Деталі програми Go
+Go to address	Перейти до адреси
+Go to offset (0x…)	Перейти до зміщення (0x…)
+Go to the project	Перейти до проєкту
+Good enough	Досить добре
+Got it	Зрозуміло
+Graph	Графік
+Half of this computer's memory, up to {gb} GB.	Половина пам'яті цього комп'ютера, до {gb} ГБ.
+Here's a first look:	Ось перший погляд:
+Here's what I found on that page:	Ось що я знайшов на тій сторінці:
+Hex	Шістнадцятковий
+Hide pinned builds	Приховати закріплені збірки
+Hide the answer	Приховати відповідь
+Hide the console	Приховати консоль
+High	Високий
+Home	Дім
+How alike a rebuild must look to the original before refining stops.	Наскільки схожою має бути перебудова на оригінал, перш ніж зупинити вдосконалення.
+How closely may Craft Anything look at it?	Наскільки уважно Craft Anything може на це подивитися?
+How complete is the rebuild	Наскільки завершена реконструкція
+How do I open an app?	Як відкрити програму?
+How do the window and the page talk to each other?	Як вікно та сторінка взаємодіють одне з одним?
+How does the % key work?	Як працює клавіша %?
+How is this app built?	Як побудовано цей додаток?
+How is this app put together?	Як цей додаток зібраний?
+How many projects may build at the same time. More wait their turn.	Скільки проектів може бути побудовано одночасно. Ще більше чекає своєї черги.
+How should the builder use them?	Як забудовник повинен їх використовувати?
+I have Ghidra	У мене є Гідра.
+I have permission	У мене є дозвіл
+I want to make things work together	Я хочу, щоб усе працювало разом
+I'm checking whether it's safe	Я перевіряю, чи це безпечно
+I'm keeping old software alive	Я підтримую старе програмне забезпечення
+I'm learning how things work	Я вивчаю, як все працює
+I'm new to this	Я новачок у цьому
+ILSpy decompile	Декомпіляція ILSpy
+Ideas:	Ідеї:
+Identify a Flutter build	Визначення збірки Flutter
+Import a source folder	Імпорт вихідної папки
+Import evidence	Імпортні докази
+Imports / Exports	Імпорт / Експорт
+In Deep mode this one takes a game's own files out after the study. Click to stop.	У глибокому режимі цей режим видаляє власні файли гри після дослідження. Натисніть, щоб зупинити.
+In Unity Hub: sign in (or make a free account) and accept the free Personal licence. Then open Installs, press Install Editor and choose the recommended version. About 10 GB.	У Unity Hub: увійдіть (або створіть безкоштовний обліковий запис) та прийміть безкоштовну персональну ліцензію. Потім відкрийте «Інсталяції», натисніть «Редактор інсталяцій» та виберіть рекомендовану версію. Близько 10 ГБ.
+In the launcher: sign in, open Unreal Engine, then Library, and press + next to Engine Versions to install one. About 60 GB.	У панелі запуску: увійдіть, відкрийте Unreal Engine, потім «Бібліотека» та натисніть + поруч із «Версії двигуна», щоб встановити одну з них. Близько 60 ГБ.
+In use	Використовується
+Inside	Всередині
+Inspect a Dart AOT snapshot	Перевірка знімка Dart AOT
+Inspect a network recording	Перевірка мережевого запису
+Inspect a web page	Перевірка веб-сторінки
+Inspect an Electron page	Перевірка сторінки Electron
+Inspect data	Перевірка даних
+Inspect instruction	Перевірте інструкцію
+Inspector	Інспектор
+Install Rust	Встановлення Rust
+Install Unity Hub	Встановлення Unity Hub
+Install Visual Studio Community (free) and tick "Game development with C++".	Встановіть Visual Studio Community (безкоштовно) та поставте галочку навпроти "Розробка ігор на C++".
+Install Xcode	Встановлення Xcode
+Install an app	Встановлення програми
+Install an engine	Встановити двигун
+Install the launcher	Встановіть лаунчер
+Installed	Встановлено
+Installed apps	Встановлені програми
+Inter-process communication: how two parts of an app (or two apps) send messages to each other.	Міжпроцесна комунікація: як дві частини програми (або дві програми) надсилають повідомлення одна одній.
+Interface Builder documents	Документи конструктора інтерфейсів
+Interrupted	Перервано
+Inventory an archive or app bundle	Інвентаризація архіву або пакета програм
+Investigating	Розслідування
+Investigation so far	Розслідування досі
+Is Apktool available?	Чи доступний Apktool?
+Is adb available?	Чи доступний adb?
+Is an asset key set up?	Чи налаштовано ключ активу?
+Is anything in here a program?	Чи є тут щось як програма?
+Is anything sensitive saved in plain text?	Чи зберігається щось конфіденційне у вигляді звичайного тексту?
+Is it safe to look inside programs?	Чи безпечно заглядати всередину програм?
+Is it safe to run?	Чи безпечно бігати?
+Is there any readable text inside?	Чи є всередині якийсь читабельний текст?
+Is this file safe to open?	Чи безпечно відкривати цей файл?
+It closed straight away.	Воно одразу закрилося.
+It closed straight away. It said:	Воно одразу закрилося. Там було написано:
+It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	Його ще немає на цьому комп’ютері. Craft Anything може завантажити Ghidra {version} та потрібне середовище виконання Java (близько {mb} МБ), перевірити обидва варіанти на відповідність контрольним сумам видавців та встановити їх у власній папці. Нічого більше на вашому комп’ютері не змінюється.
+It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	Його ще немає на цьому комп’ютері. Встановіть Ghidra {version} зі сторінки випуску, а потім виберіть папку.
+It's already open.	Воно вже відкрите.
+It's already open. Right-click it to open another copy.	Він уже відкритий. Клацніть правою кнопкою миші, щоб відкрити іншу копію.
+It's done	Зроблено
+It's mine, or I'm allowed to look	Це моє, або мені дозволено дивитися
+Its copy is deleted, with anything it saved there. The project itself stays as it is.	Його копія видаляється разом з усім, що там було збережено. Сам проєкт залишається без змін.
+Its folder is deleted with everything in it: what was built, the checks and the conversation.	Його папка видаляється разом з усім, що в ній міститься: що було побудовано, перевірки та розмова.
+Its own code	Власний код
+Its own sign-in, settings and conversations: another folder is another account. Empty: its usual folder.	Власний вхід, налаштування та розмови: інша папка — це ще один обліковий запис. Порожня: звичайна папка.
+Java archive overview	Огляд архіву Java
+Java class	Клас Java
+Java method bytecode and pseudo-Java	Байт-код методу Java та псевдо-Java
+Java program code (one class)	Код програми Java (один клас)
+Java programs	Програми на Java
+Java runtime	середовище виконання Java
+Jobs	Завдання
+Jobs ({n_jobs})	Завдання ({n_jobs})
+Jobs ({n})	Завдання ({n})
+Just a question: nothing was changed. Answered by	Просто питання: нічого не змінилося. Відповідь від
+Just ask	Просто запитайте
+Just look inside	Просто зазирніть всередину
+Work on my project	Працюйте над моїм проєктом
+Work on a project you already have	Працюйте над проєктом, який у вас вже є
+Pick its folder, say what you want, then press Start.	Виберіть папку, скажіть, що хочете, а потім натисніть «Пуск».
+Where is your project?	Де ваш проєкт?
+Choose your project's folder…	Виберіть папку вашого проєкту…
+For example: add a dark mode	Наприклад: додати темний режим
+Pick your project's folder first.	Спочатку виберіть папку вашого проєкту.
+Pick your project's folder	Виберіть папку вашого проєкту
+That folder is empty. Pick the folder your project's files are in.	Ця папка порожня. Виберіть папку, в якій знаходяться файли вашого проєкту.
+Keep going without asking	Продовжуйте, не питаючи
+Keep it	Залиште це
+Keep it in the sidebar to open any time, whatever later builds change.	Залиште його на бічній панелі, щоб він відкривався будь-коли, незалежно від змін у наступних збірках.
+Keep the build as it is and stop offering to carry on.	Залиште конструкцію такою, як вона є, і припиніть пропонувати продовження.
+Keep this version in the sidebar to open any time.	Зберігайте цю версію на бічній панелі, щоб відкривати її будь-коли.
+Keeps this version exactly as it is now. Later builds can't change or break it, and anything it saves stays with the copy.	Зберігає цю версію точно такою, якою вона є зараз. Пізніші збірки не можуть змінити чи пошкодити її, і все, що зберігається, залишається з копією.
+Key saved	Ключ збережено
+Keyed archive	Архів з ключем
+Kind	Вид
+Language	Мова
+Last: {what}	Останнє: {what}
+Launch an app	Запуск програми
+Leave a few GB for the rest of your computer.	Залиште кілька ГБ для решти вашого комп'ютера.
+Leave a path empty to use the managed install. We never need environment variables.	Залиште шлях порожнім, щоб використовувати керовану інсталяцію. Нам ніколи не потрібні змінні середовища.
+Leave empty to use the one Craft Anything sets up.	Залиште порожнім, щоб використовувати той, що налаштовує Craft Anything.
+Let a project generate assets	Дозвольте проекту генерувати активи
+Let's go	Ходімо
+Lets the builder make realistic 3D models and textures for games, {model} a model, with a {budget} budget per project.	Дозволяє розробнику створювати реалістичні 3D-моделі та текстури для ігор, {model} модель, з бюджетом {budget} на кожен проект.
+Library resolution	Визначення бібліотек
+Light copy: shares big files with the project	Легка копія: надає доступ до великих файлів у проекті
+Likeness	Схожість
+Line up code and behaviour	Вирівнювання коду та поведінки
+Line up source with the bundle	Вирівняйте джерело з пакетом
+List Electron pages	Список сторінок Electron
+List JEB units	Список одиниць JEB
+List JS runtime targets	Список цільових об'єктів середовища виконання JS
+List a Unity assets file	Список файлів ресурсів Unity
+List a Unity bundle	Список пакетів Unity
+List a game's archives	Список архівів гри
+List a node's event listeners	Список слухачів подій вузла
+List an AI's models	Перелічіть моделі штучного інтелекту
+List an Unreal IoStore container	Вивести контейнер Unreal IoStore
+List an Unreal pak	Додайте пакет Unreal
+List bookmarks	Список закладок
+List browser pages	Список сторінок браузера
+List documents	Список документів
+List engines	Список двигунів
+List functions	Функції списку
+List names	Список імен
+List open targets	Список відкритих цілей
+List pinned builds	Список закріплених збірок
+List plugins	Список плагінів
+List project files	Список файлів проекту
+List projects	Список проектів
+List questions about a build	Перелічіть питання щодо збірки
+List radio decoders	Список радіодекодерів
+List segments	Сегменти списку
+List shared Cutter sessions	Список спільних сеансів Cutter
+List strings	Список рядків
+Live: the project's latest build	Наживо: остання збірка проєкту
+Load a picture	Завантажити зображення
+Load a screenshot	Завантажте знімок екрана
+Load model options	Параметри моделі завантаження
+Loading…	Завантаження…
+Log	Журнал
+Look again	Подивіться ще раз
+Look at a game	Подивіться на гру
+Look at a website	Перегляньте веб-сайт
+Look at the game	Подивіться на гру
+Look for AI on this computer	Шукайте штучний інтелект на цьому комп'ютері
+Look for game engines	Шукайте ігрові двигуни
+Look for projects again	Шукайте проекти знову
+Looked at everything	Переглянув усе
+Looked at part of it	Подивився на його частину
+Looked at {a} of {b}	Переглянуто {a} з {b}
+Looking for AI on this computer…	Шукаю ШІ на цьому комп'ютері…
+Looking for game engines on this computer…	Шукаю ігрові двигуни на цьому комп'ютері…
+Looking for the game's files…	Шукаю файли гри…
+Looking inside needs Deep mode	Заглядаючи всередину, потрібен глибокий режим
+Looking inside software you own or are allowed to examine is normal and often protected (learning, compatibility, security). Saying why helps you keep to it; it stays on this computer.	Заглядання всередину програмного забезпечення, яким ви володієте або маєте дозвіл на його перегляд, є нормальним явищем і часто захищеним (навчання, сумісність, безпека). Пояснення причин допомагає вам дотримуватися цього; воно залишається на цьому комп'ютері.
+Looking on this computer…	Дивлячись на цей комп’ютер…
+Low	Низький
+Mach-O structure	Структура Маха-О
+Made a copy: {name}	Зроблено копію: {name}
+Made with fal.ai and paid from your account: {model} a 3D model, {picture} a picture. Off, the game is built without them.	Зроблено за допомогою fal.ai та оплачено з вашого рахунку: {model} — 3D-модель, {picture} — зображення. Вимкнено, гра зібрана без них.
+Made with {engine}	Зроблено за допомогою {engine}
+Made without looking inside the original.	Зроблено без заглядання всередину оригіналу.
+Make a game that plays like this	Зробіть гру, яка грається ось так
+Make a simpler version of this game	Зробіть простішу версію цієї гри
+Make my own version	Зробити мою власну версію
+Make my own version of this app	Зробити власну версію цього додатка
+Making my own thing talk to something else.	Змушую свою власну річ розмовляти з чимось іншим.
+Many source files packed into one big file so an app or web page loads faster.	Багато вихідних файлів упаковано в один великий файл, тому програма або веб-сторінка завантажується швидше.
+Map a HarmonyOS app	Зіставлення програми HarmonyOS
+Map a page's module graph	Відображення графа модулів сторінки
+Map an Android app	Зіставити додаток для Android
+Map an Apple app	Зіставити додаток Apple
+Markdown	Уцінка
+Match functions between two builds	Зіставлення функцій між двома збірками
+Match my pictures	Зістав мої зображення
+Match static code to what ran	Зіставте статичний код з тим, що виконувалося
+Maximise	Максимізувати
+May I run "{title}"?	Чи можу я запустити "{title}"?
+May I {action}?	Чи можу я {action}?
+Measure which code ran	Виміряйте, який код виконувався
+Medium	Середній
+Memory for Ghidra	Пам'ять про Гідру
+Minimise	Мінімізувати
+Mode	Режим
+Text bigger or smaller: Ctrl/⌘ + and Ctrl/⌘ −. Ctrl/⌘ 0 resets it.	Збільшення або зменшення тексту: Ctrl/⌘ + та Ctrl/⌘ −. Ctrl/⌘ 0 скидає його.
+Model	Модель
+Model options	Варіанти моделі
+Model: {model}	Модель: {model}
+Modules	Модулі
+More detail	Більше деталей
+More makes a big program's first look faster.	Більше пришвидшує перший перегляд великої програми.
+More memory makes Ghidra's first look at a big program faster; leave some for the rest of the computer. Used from the next time Ghidra starts.	Більше пам'яті пришвидшує перший перегляд великої програми Ghidra; залиште частину для решти комп'ютера. Використовуватиметься з наступного запуску Ghidra.
+Name (optional)	Ім'я (необов'язково)
+Name an address	Назвіть адресу
+Name at address	Ім'я за адресою
+Name many addresses	Назвіть багато адрес
+Names the program's author gave to functions or variables that survived in the file.	Назви, які автор програми дав функціям або змінним, що збереглися у файлі.
+Needs a fal.ai key. Until then the game is built without them.	Потрібен ключ fal.ai. До того часу гра зібрана без нього.
+Needs you	Потребує вас
+Network	Мережа
+New	Новий
+New project	Новий проєкт
+New projects go in	Нові проекти надходять
+Next address	Наступна адреса
+No AI (built-in engines only)	Без штучного інтелекту (лише вбудовані двигуни)
+No AI brain is set up, so answers come straight from the built-in engines. Add one any time for plain-words explanations.	Штучний інтелект не налаштовано, тому відповіді надходять безпосередньо від вбудованих механізмів. Додайте його будь-коли для зрозумілих пояснень.
+No AI for now	Поки що немає ШІ
+No AI is set up yet. The built-in engines still work; an AI adds plain-words answers.	Штучний інтелект ще не налаштовано. Вбудовані механізми все ще працюють; штучний інтелект додає відповіді простими словами.
+No Unreal or Unity archives were found. Pick the folder the game is installed in.	Не знайдено архівів Unreal або Unity. Виберіть папку, в яку встановлено гру.
+No coding agent was found on this computer yet.	На цьому комп'ютері ще не знайдено жодного агента кодування.
+No evidence yet	Поки що немає доказів
+No game files here	Тут немає файлів гри
+No jobs yet. Long tasks show their progress here, and you can cancel them.	Поки що немає завдань. Тут відображається прогрес виконання тривалих завдань, і ви можете їх скасувати.
+No matches	Немає збігів
+No open questions	Немає відкритих питань
+No plugins yet.	Поки що немає плагінів.
+No result yet	Поки що немає результату
+No targets	Без цілей
+No tool named {tool}	Немає інструменту з назвою {tool}
+None	Жоден
+None yet. Screenshots help it look right.	Поки що нічого. Знімки екрана допомагають виглядати правильно.
+Not allowed	Не дозволено
+Not allowed.	Не дозволено.
+Not available yet	Ще недоступно
+Not compared yet: {what}	Ще не порівнювали: {what}
+Not installed	Не встановлено
+Not now	Не зараз
+Nothing allowed yet.	Поки що нічого не дозволено.
+Nothing found	Нічого не знайдено
+Nothing inside it is read.	Нічого всередині не читається.
+Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.	Ніщо всередині не читається; Craft Anything працює з того, що ви бачите. Ваша версія отримує власне оформлення.
+Nothing inside the original is read: not its code, files or page source. Craft Anything works from what you can see: pictures, the page as a visitor sees it, and watching it run.	Ніщо всередині оригіналу не зчитується: ні його код, ні файли, ні вихідний код сторінки. Craft Anything працює на основі того, що ви можете бачити: зображення, сторінка, якою її бачить відвідувач, і спостереження за її виконанням.
+Nothing made yet. What you make shows up here.	Ще нічого не зроблено. Те, що ви зробите, відображається тут.
+Nothing matches the filter.	Ніщо не відповідає фільтру.
+Nothing matches.	Ніщо не збігається.
+Nothing new for {time}. Long steps can be quiet; if it stays like this, press Pause.	Нічого нового для {time}. Довгі кроки можуть бути тихими; якщо так і залишається, натисніть Пауза.
+Nothing open	Нічого відкритого
+Nothing open yet	Ще нічого відкритого
+Nothing selected	Нічого не вибрано
+Nothing to show	Нічого показати
+Nothing uses it until it's on again; it keeps its key.	Ніщо не використовує його, поки він знову не ввімкнеться; він зберігає свій ключ.
+Start fresh	Почніть з чистого аркуша
+Now	Зараз
+Now: {what} ({time})	Зараз: {what} ({time})
+Objective-C classes	Класи Objective-C
+Objective-C protocols	Протоколи Objective-C
+Observe a JS runtime	Спостерігайте за виконанням JS
+Of this, {cost} was charged to an API key.	З цієї суми {cost} було стягнуто з ключа API.
+Off	Вимкнено
+Ollama or LM Studio on another computer, or any service that speaks the OpenAI API.	Ollama або LM Studio на іншому комп'ютері, або будь-який сервіс, який розмовляє API OpenAI.
+On	Увімкнено
+One line, in plain words. It stays on this computer and is never sent anywhere.	Один рядок, простими словами. Він залишається на цьому комп’ютері та нікуди не надсилається.
+One-shot instrumentation	Одноразове обладнання
+Only for Ghidra. Empty = managed.	Тільки для Ghidra. Порожній = керований.
+Only its name changes; its folder stays where it is.	Змінюється лише його назва; його папка залишається там, де вона є.
+Only take pictures out of games you made, or whose owner allows it. A game's art is usually protected by copyright and by the game's licence.	Робіть фотографії лише з тих ігор, які ви створили або власник яких це дозволяє. Ілюстрації в грі зазвичай захищені авторським правом та ліцензією гри.
+Only the pin goes; the project and its app stay as they are.	Зникає лише PIN-код; проєкт та його додаток залишаються як є.
+Open	Відкрити
+Open "Show me the proof" to see the exact code we found, and how sure we are.	Відкрийте "Покажи мені доказ", щоб побачити точний код, який ми знайшли, і наскільки ми в цьому впевнені.
+Open Ghidra's release page	Відкрити сторінку релізу Ghidra
+Open Unity Hub	Відкритий центр Unity
+Open a calculator app and find the code behind one button.	Відкрийте програму-калькулятор і знайдіть код, що стоїть за однією кнопкою.
+Open a file in JEB	Відкрити файл у JEB
+Open a file or drop one here.	Відкрийте файл або перетягніть його сюди.
+Open a file…	Відкрити файл…
+Open a folder or app bundle	Відкрийте папку або пакет програм
+Open a folder or app bundle…	Відкрийте папку або пакет програм…
+Open a folder…	Відкрити папку…
+Open a pinned build	Відкрити закріплену збірку
+Open a project's folder	Відкрити папку проекту
+Open a website	Відкрийте веб-сайт
+Open an app or file	Відкрийте програму або файл
+Open an engine's app	Відкрийте застосунок двигуна
+Open another copy	Відкрити іншу копію
+Open another target	Відкрийте ще одну ціль
+Open files, folders or apps; you can have several open at once.	Відкрийте файли, папки або програми; ви можете мати відкрито кілька одночасно.
+Open folder	Відкрити папку
+Open in the workbench	Відкрити на робочому місці
+Open it	Відкрийте це
+Open log	Відкрити журнал
+Open one of the files inside it to see its bytes.	Відкрийте один із файлів усередині нього, щоб побачити його байти.
+Open questions	Відкриті питання
+Open something	Відкрийте щось
+Open something first: drop a file or app here, or choose "Just look inside" on New project. Then I can look inside it.	Спочатку відкрийте щось: перетягніть сюди файл чи програму або виберіть "Просто зазирнути всередину" в "Новий проект". Тоді я зможу зазирнути всередину.
+Open something to start	Відкрийте щось, щоб почати
+Open the Epic Games Launcher	Відкрийте лаунчер Epic Games
+Open the app	Відкрийте програму
+Open the app you're curious about.	Відкрийте програму, яка вас цікавить.
+Open the download page	Відкрийте сторінку завантаження
+Open the folder	Відкрийте папку
+Open the installer app	Відкрийте програму інсталятора
+Open the website	Відкрийте веб-сайт
+Open {name}	Відкрити {name}
+Opened {name}	Відкрито {name}
+Opened {name}. Taking a first look…	Відкрито {name}. Перший погляд…
+Opened {}	Відкрито {}
+Opening {name}…	Відкриття {name}…
+Open…	Відкрити…
+Or type your answer…	Або введіть свою відповідь…
+Original	Оригінал
+Other pages of a website studied and compared besides the one you gave.	Окрім наданої вами сторінки, було досліджено та порівняно інші сторінки веб-сайту.
+Overview	Огляд
+Packet capture overview	Огляд захоплення пакетів
+Packet fields	Поля пакета
+Page through evidence	Перегортайте сторінки з доказами
+Part of the app got stuck, so it was stopped and the rest carried on. Your work is kept.	Частина програми зависла, тому її було зупинено, а решта продовжено. Ваша робота збережена.
+Part of the app is stuck. Restarting clears it, and your work is kept.	Частина програми зависла. Перезапуск очищає її, а ваша робота зберігається.
+Part of this screen hit a bug and was skipped. Your work is safe.	Частина цього екрана зіткнулася з помилкою та була пропущена. Ваша робота в безпеці.
+Paste pictures	Вставити зображення
+Paste your API key (kept in your system keychain)	Вставте свій ключ API (зберігається у вашій системній зв'язці ключів)
+Paste your {name} key	Вставте свій ключ {name}
+Path	Шлях
+Pause	Пауза
+Pausing…	Призупинення…
+Pause the build first, then delete the project.	Спочатку призупиніть збірку, а потім видаліть проєкт.
+Pause the build first.	Спочатку призупиніть збірку.
+Paused	Призупинено
+Paused.	Призупинено.
+Pick a folder with projects in it	Виберіть папку з проектами в ній
+Pick a game's folder	Виберіть папку гри
+Pick another folder…	Виберіть іншу папку…
+Pick another game	Оберіть іншу гру
+Pick something on the left	Виберіть щось ліворуч
+Pick the app or game folder	Виберіть папку з програмою або грою
+Pick the app, game or file to rebuild	Виберіть програму, гру або файл для відновлення
+Pick the folder for this project	Виберіть папку для цього проєкту
+Pick the game's folder	Виберіть папку з грою
+Picture a program's window	Уявіть вікно програми
+Picture model	Модель зображення
+Pictures	Зображення
+Pictures can't be saved from IoStore containers yet; you can see what's inside.	Зображення з контейнерів IoStore поки що не можна зберігати; ви можете бачити, що всередині.
+Pictures of the original	Зображення оригіналу
+Pieces of text stored inside a program, like messages, web addresses or file names.	Фрагменти тексту, що зберігаються всередині програми, такі як повідомлення, веб-адреси або імена файлів.
+Pin a build	Закріпити збірку
+Pin a project's build	Закріпити збірку проекту
+Pin it	Закріпити
+Pin name	Назва PIN-кода
+Pin removed.	Штифт видалено.
+Pin this build	Закріпити цю збірку
+Pinned	Закріплено
+Pinned builds	Закріплені збірки
+Pinned: {name}. Open it from the sidebar any time.	Закріплено: {name}. Відкрийте його з бічної панелі будь-коли.
+Plain words, big buttons, and I'll explain everything.	Прості слова, великі кнопки, і я все поясню.
+Plain words, short sentences, and every technical word explained.	Прості слова, короткі речення, і кожне технічне слово пояснено.
+Plan	План
+Plan connecting agent apps	План підключення агентських програм
+Play a project's result	Відтворити результат проєкту
+Play the game	Грати в гру
+Plugin added. Read its tools to start using them.	Плагін додано. Ознайомтеся з його інструментами, щоб почати їх використовувати.
+Plugin arguments	Аргументи плагіна
+Plugin command or address	Команда або адреса плагіна
+Plugin id	Ідентифікатор плагіна
+Plugin removed.	Плагін видалено.
+Plugins	Плагіни
+Plugins add tools Craft Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	Плагіни додають інструменти, які Craft Anything пропонує як власні: MCP-сервери (команда або адреса; зчитуйте їхні інструменти після додавання) або компоненти WebAssembly (файл .wasm, який не може торкатися ваших файлів або мережі).
+Plugins added here always ask before each call.	Плагіни, додані сюди, завжди запитують перед кожним викликом.
+Plugins read. Their new tools are offered from the next start.	Плагіни читаються. Їхні нові інструменти пропонуються з наступного запуску.
+Preserving software that's no longer supported.	Збереження програмного забезпечення, яке більше не підтримується.
+Preview a project's website	Попередній перегляд веб-сайту проєкту
+Preview the website	Попередній перегляд веб-сайту
+Previous address	Попередня адреса
+Program: found automatically	Програма: знайдено автоматично
+Program: {path}	Програма: {path}
+Programs (native code)	Програми (власний код)
+Progress	Прогрес
+Project details	Деталі проекту
+Project name	Назва проекту
+Projects	Проєкти
+Projects and builds	Проєкти та збірки
+Property list	Список властивостей
+Pseudo-C	Псевдо-С
+Purpose	Мета
+Raise the asset budget	Збільште бюджет активів
+Raise the budget by {amount}	Збільшити бюджет на {amount}
+Raw machine code	Сирий машинний код
+Read AI settings	Зчитування налаштувань ШІ
+Read a Unity game's IL2CPP metadata	Зчитування метаданих IL2CPP гри Unity
+Read a game's files	Читати файли гри
+Read a project file	Читати файл проекту
+Read a setting	Зчитування налаштування
+Read a text file	Читати текстовий файл
+Read an app's screen	Читання екрана програми
+Read bytes	Зчитати байти
+Read comment	Прочитати коментар
+Read inline comment	Читати вбудований коментар
+Read its tools	Ознайомтеся з його інструментами
+Read pinned builds	Читати закріплені збірки
+Read projects	Читати проекти
+Read the journal	Читайте журнал
+Read the plugin's tools	Ознайомтеся з інструментами плагіна
+Read the project	Прочитайте проєкт
+Reading what's inside…	Читаючи, що всередині…
+Ready	Готовий
+Ready: {what} is on this computer.	Готово: {what} є на цьому комп'ютері.
+Reasoning	Міркування
+Rebuild status	Стан реконструкції
+Record a finding	Записати висновок
+Record a hypothesis	Запишіть гіпотезу
+Record an open question	Записати відкрите запитання
+Recover readable sources	Відновлення читабельних джерел
+Recreate it with darker colours	Відтворіть це з темнішими кольорами
+Recreate just its main feature	Відтворіть лише його головну особливість
+Recreate this website	Відтворити цей веб-сайт
+Recreated games are built with the original's own engine when it's here (Unity, Unreal or Godot), else Unity, and Rust as the last resort.	Відтворені ігри створюються на власному рушії оригіналу, коли він вже є (Unity, Unreal або Godot), інакше — на Unity та Rust, як крайній засіб.
+References to a name	Посилання на ім'я
+Refining rounds	Рафінування раундів
+Refresh plugins	Оновити плагіни
+Regions of a program file, each with one purpose: code, text, pictures, settings.	Розділи програмного файлу, кожен з яких має одне призначення: код, текст, зображення, налаштування.
+Reload	Перезавантажити
+Remember permission	Запам'ятати дозвіл
+Remove	Видалити
+Remove a pin	Видалити шпильку
+Remove a pinned build	Видалення закріпленої збірки
+Remove a plugin	Видалення плагіна
+Remove an AI	Видалити ШІ
+Remove an app	Видалення програми
+Remove an asset key	Видалення ключа активу
+Remove bookmark	Видалити закладку
+Remove it	Видалити це
+Remove it and its key	Вийміть його та ключ.
+Remove {name}	Видалити {name}
+Remove {name}?	Видалити {name}?
+Remove…	Видалити…
+Rename	Перейменувати
+Rename a pinned build	Перейменування закріпленої збірки
+Rename a project	Перейменування проєкту
+Rename the pin	Перейменувати пін
+Rename the project	Перейменувати проект
+Rename…	Перейменувати…
+Reset	Скинути
+Resolve a call	Вирішення виклику
+Resolved	Вирішено
+Resources	Ресурси
+Restart	Перезавантажити
+Restore	Відновити
+Result	Результат
+Resume a Frida session	Відновити сесію у п'ятницю
+Rizin command	Команда Різіна
+Rizin debug command	Команда налагодження Rizin
+Rizin debug session status	Стан сеансу налагодження Rizin
+Rough guide:	Приблизний посібник:
+Run	Запустити
+Run a Frida script	Запустіть сценарій Friday
+Run a build command	Виконайте команду збірки
+Run a scripted Electron session	Запустити сеанс Electron за сценарієм
+Run a scripted web session	Запустити веб-сеанс за сценарієм
+Run a tool from the command palette (Ctrl/⌘ K), or pick a finding in the Evidence panel.	Запустіть інструмент з палітри команд (Ctrl/⌘ K) або виберіть знахідку на панелі «Докази».
+Run and watch a program	Запустити та спостерігати за програмою
+Run to study	Запустити для вивчення
+Running	Виконується
+Running processes	Запущені процеси
+Running programs	Запуск програм
+Running {id}	Виконується {id}
+Runs its tools without asking	Запускає свої інструменти без зайвих питань
+Runs the first-run steps next time.	Виконує кроки першого запуску наступного разу.
+Rust program details	Деталі програми Rust
+SHA-256	SHA-256
+SQLite database contents	Вміст бази даних SQLite
+Safety	Безпека
+Save	Зберегти
+Save a picture	Зберегти зображення
+Save a report	Зберегти звіт
+Save an asset key	Зберегти ключ активу
+Save picture	Зберегти зображення
+Save settings	Зберегти налаштування
+Save the key	Збережіть ключ
+Save the picture	Зберегти зображення
+Save the report	Зберегти звіт
+Saved	Збережено
+Saved in	Збережено в
+Saves space: copies the program and code, and shares dependencies and media with the project. A shared file rewritten in place changes here too.	Економія місця: копіює програму та код, а також надає спільний доступ до залежностей і медіафайлів проєкту. Спільний файл, переписаний на місці, також змінюється тут.
+Say what you want	Скажіть, що хочете
+Say what you want first.	Спочатку скажіть, чого ви хочете.
+This applies once you choose something to recreate above.	Це застосовується, як тільки ви оберете щось для відтворення вище.
+Say what you want to make, or drop an app or file on the window to look inside it. Everything runs in Clean room mode unless you switch on Deep.	Скажіть, що ви хочете зробити, або перетягніть програму чи файл у вікно, щоб зазирнути всередину. Все працює в режимі «Чиста кімната», якщо ви не ввімкнете режим «Глибокий».
+Screenshot	Знімок екрана
+Screenshot a page	Зробіть скріншот сторінки
+Screenshots of how it should look. The builder opens each one and matches it.	Знімки екрана того, як це має виглядати. Конструктор відкриває кожен з них та зіставляє його.
+Search for bytes	Пошук байтів
+Search functions	Функції пошуку
+Search strings	Пошукові рядки
+Sections	Розділи
+Security research on software I'm allowed to examine.	Дослідження безпеки програмного забезпечення, яке мені дозволено вивчати.
+See how a page is built: its layout, styles, scripts and the requests it makes.	Подивіться, як побудована сторінка: її макет, стилі, скрипти та запити, які вона робить.
+See how a program works: what it does, what it talks to, what's inside.	Подивіться, як працює програма: що вона робить, з ким спілкується, що всередині.
+See what a game packs and save its pictures as PNG files. Only for games you made, or whose owner lets you.	Перегляньте, що містить гра, та збережіть її зображення у форматі PNG. Тільки для ігор, створених вами або власник яких вам це дозволив.
+See what a game packs, and save its pictures as PNG files.	Перегляньте, що містить гра, та збережіть її зображення у форматі PNG.
+See what a stand-in was asked	Дивіться, що запитали у дублера
+See which servers an app talks to, and what it says.	Дивіться, з якими серверами взаємодіє програма та що вона повідомляє.
+Seen it	Бачив це
+Seen it: read directly from the file, page or capture.	Бачив це: читання безпосередньо з файлу, сторінки або захоплення.
+Selected	Вибрано
+Selection	Вибір
+Send	Надіслати
+Send (Enter)	Надіслати (Ввести)
+Send now	Надіслати зараз
+Server address	Адреса сервера
+Session status	Стан сеансу
+Set a project's asset budget	Встановлення бюджету активів проекту
+Set an AI's folder	Встановити папку для ШІ
+Set an AI's program	Встановіть програму для ШІ
+Set model options	Встановити параметри моделі
+Set one up	Налаштуйте один
+Set up a brain…	Налаштуйте мозок…
+Set up a builder	Налаштувати забудовника
+Settings	Налаштування
+Show a build's activity	Показати активність збірки
+Show a project	Показати проєкт
+Show folder	Показати папку
+Show me everything	Покажи мені все
+Show me the proof	Покажи мені доказ
+Show model options	Показати параметри моделі
+Show pinned builds	Показати закріплені збірки
+Show settings	Показати налаштування
+Show the answer	Показати відповідь
+Show the console	Показати консоль
+Show the folder	Показати папку
+Show the ones that are met	Покажіть ті, які зустрілися
+Show the sidebar	Показати бічну панель
+Show the welcome again	Знову покажіть привітання
+Sign in and add the Unity Editor	Увійдіть та додайте редактор Unity
+Sign in and install Unreal Engine	Увійдіть та встановіть Unreal Engine
+Simple	Простий
+Simple: say what you want and it's handled for you. Advanced: every tool, the evidence and the logs.	Просто: скажіть, що хочете, і цим займуться. Розширено: кожен інструмент, докази та журнали.
+Since Craft Anything opened.	З моменту відкриття Craft Anything.
+Size	Розмір
+Skip setup	Пропустити налаштування
+Smart contract interface	Інтерфейс смарт-контракту
+Software I made, bought, or have permission to examine.	Програмне забезпечення, яке я створив, придбав або маю дозвіл на його вивчення.
+Solana program (sBPF)	Програма Солани (sBPF)
+Some plugins couldn't be read:	Деякі плагіни не вдалося прочитати:
+Something a program borrows from the operating system or a library, like "open a file".	Щось, що програма запозичує з операційної системи або бібліотеки, наприклад, «відкрити файл».
+Something a program or library offers for other programs to use.	Щось, що програма або бібліотека пропонує для використання іншими програмами.
+Source	Джерело
+Standard	Стандартний
+Start	Початок
+Start a Frida session	Розпочати сеанс у п'ятницю
+Start a GDB session	Розпочати сеанс GDB
+Start a Rizin debug session	Розпочати сеанс налагодження Rizin
+Start a rebuild	Розпочати перебудову
+Start a stand-in backend	Запустіть резервний бекенд
+Start an activity	Розпочати діяльність
+Start building	Почати будівництво
+Start from them	Почніть з них
+Start it	Почніть це
+Start with Simple mode; you can set up AI later in Settings.	Почніть із простого режиму; ви можете налаштувати штучний інтелект пізніше в налаштуваннях.
+Starting…	Початок…
+Starting… it opens in its own window.	Початок… відкривається у окремому вікні.
+Still working. Bigger jobs can take a few minutes.	Все ще працюю. Більш масштабні завдання можуть тривати кілька хвилин.
+Stop	Зупинити
+Stop a pinned build	Зупинити закріплену збірку
+Stop a rebuild	Зупинити перебудову
+Stop a stand-in backend	Зупинити резервний бекенд
+Stop generated assets	Зупинити створення активів
+Stop listing {folder}	Припинити показ {folder}
+Stopped here	Зупинився тут
+Stops the current step and sends your notes straight away.	Зупиняє поточний крок і одразу надсилає ваші нотатки.
+Strings	Рядки
+Studio	Студія
+Studio (dark)	Студія (темна)
+Studio Light	Студійне світло
+Study	Вивчення
+Study apps by running them	Вивчайте програми, запускаючи їх
+Studying	Вивчення
+Studying software to understand it.	Вивчення програмного забезпечення для його розуміння.
+Summarise what changed	Підсумуйте, що змінилося
+Swift types	Типи Swift
+Switch Beginner / Experienced	Перемикач Початківець / Досвідчений
+Switch Clean room / Deep	Перемикач Чиста кімната / Глибока
+Switch light / dark theme	Перемикання світлої/темної теми
+Switch target	Змінити ціль
+System	Система
+System services	Системні послуги
+Take a texture out of an Unreal game	Візьміть текстуру з гри Unreal
+Take an asset out of a Unity game	Вилучення ресурсу з гри Unity
+Take back a note	Забрати нотатку назад
+Take back: puts it in the box again	Забрати назад: знову кладе його в коробку
+Take files out of an Unreal pak	Вийняти файли з пакета Unreal
+Take out packed files	Видаліть упаковані файли
+Target	Ціль
+Targets	Цілі
+That folder already has {names}, where Craft Anything keeps its own files. Pick another folder, or move those out first.	У цій папці вже є {names}, де Craft Anything зберігає власні файли. Виберіть іншу папку або спочатку перемістіть їх.
+That folder is already a project, so it's open now.	Ця папка вже є проєктом, тому вона тепер відкрита.
+The Rust toolchain (rustup.rs).	Набір інструментів Rust (rustup.rs).
+The builder answers its own questions and says what it chose ("I decided: …"), so you can change it.	Конструктор відповідає на власні запитання та каже, що він обрав («Я вирішив: …»), щоб ви могли це змінити.
+The builder makes the game's 3D models and textures from descriptions of original designs, paid from your fal.ai account. Models are low-poly so the game runs fast. A textured model costs {model} and a picture {picture}. Each project has a {budget} budget, and you're asked before it goes over. The key is kept in your system keychain.	Конструктор створює 3D-моделі та текстури гри на основі описів оригінальних дизайнів, оплачених з вашого облікового запису fal.ai. Моделі низькополігональні, тому гра працює швидко. Текстурована модель коштує {model}, а зображення — {picture}. Кожен проект має бюджет {budget}, і вас запитують, перш ніж його буде перевищено. Ключ зберігається у вашій системній зв'язці ключів.
+The builder reads them (code, notes, pictures) and builds the app in a new app folder beside them. Your files stay as they are.	Конструктор зчитує їх (код, нотатки, зображення) та збирає застосунок у новій папці застосунків поруч із ними. Ваші файли залишаються такими, якими вони є.
+The builder will decide its questions and tell you what it chose.	Забудовник вирішить свої питання та розповість вам, що він обрав.
+The builder works on these files directly and keeps what works. Craft Anything adds a few records of its own beside them.	Конструктор працює безпосередньо з цими файлами та зберігає те, що працює. Craft Anything додає поруч із ними кілька власних записів.
+The builder's questions	Питання забудовника
+The builder's questions come to you as cards, and it waits for your answer.	Запитання будівельника приходять до вас як карти, і він чекає на вашу відповідь.
+The builder's questions will come to you.	Питання забудовника надійдуть до вас.
+The built-in engines still show you everything they find.	Вбудовані двигуни все одно показують вам усе, що вони знаходять.
+The clipboard can't be read:	Буфер обміну не може бути прочитаний:
+The code	Код
+The code format Android apps use.	Формат коду, який використовують програми Android.
+The coding agent's estimate at API prices, not your bill. A subscription isn't charged this.	Оцінка агента з кодування за цінами API, а не ваш рахунок. Підписка тут не стягується.
+The download keeps going in the background.	Завантаження продовжується у фоновому режимі.
+The first instruction a program runs when it starts.	Перша інструкція, яку програма виконує під час її запуску.
+The full toolset, evidence and logs.	Повний набір інструментів, докази та журнали.
+The installer is open. Follow its steps, then come back here.	Інсталятор відкрито. Виконайте його кроки, а потім поверніться сюди.
+The lowest-level human-readable form of machine code: one small instruction per line.	Найнижчий рівень машинного коду, зрозумілий людині: одна невелика інструкція на рядок.
+The names were removed from the program before it was shipped, so we have to work them out.	Назви були видалені з програми перед її відправкою, тому нам доведеться їх узгодити.
+The packed contents of an Electron app (a website inside a desktop app)	Упакований вміст програми Electron (веб-сайт усередині програми для ПК)
+The pasted picture wasn't attached: another screen was opened meanwhile.	Вставлене зображення не було прикріплено: тим часом відкрився інший екран.
+The picture on the clipboard is too large.	Зображення в буфері обміну занадто велике.
+The program's machine code written out as one tiny instruction per line.	Машинний код програми записаний як одна крихітна інструкція на рядок.
+The project's name and round	Назва проекту та раунд
+The raw result	Необроблений результат
+The smallest unit of data in a file: a number from 0 to 255.	Найменша одиниця даних у файлі: число від 0 до 255.
+The smallest units of data in a file: numbers from 0 to 255.	Найменші одиниці даних у файлі: числа від 0 до 255.
+The {name} view isn't available yet in this build.	Представлення {name} ще не доступне в цій збірці.
+The {} view isn't available yet in this build.	Представлення {} ще не доступне в цій збірці.
+Theme	Тема
+There's no /{name} command. You can use {commands}.	Немає команди /{name}. Ви можете використовувати {commands}.
+There's no AI brain set up yet, so here's what the built-in engines found:	Штучний інтелект ще не налаштований, тож ось що виявили вбудовані двигуни:
+There's no picture on the clipboard to paste.	У буфері обміну немає зображення для вставки.
+They're my app: edit them in place	Вони мій додаток: відредагуйте їх на місці
+Things a program borrows from the operating system or libraries, like "open a file" or "draw a window".	Речі, які програма запозичує з операційної системи або бібліотек, наприклад, «відкрити файл» або «намалювати вікно».
+Things a program or library offers for other programs to use.	Речі, які програма або бібліотека пропонує для використання іншими програмами.
+Things we couldn't establish yet are listed here, with what would settle them.	Тут перелічено речі, які ми ще не змогли встановити, а також те, що дозволить їх вирішити.
+This answer won't be there after a restart:	Цієї відповіді не буде після перезавантаження:
+This build stopped part-way	Це будівництво зупинилося на півдорозі
+This can't be undone.	Цього не можна скасувати.
+This folder already has files	У цій папці вже є файли
+This is a big one. You can leave this open and come back later.	Це важливе питання. Ви можете залишити його відкритим і повернутися пізніше.
+This is outside what the builder may do on its own. Nothing happens until you say so.	Це поза межами того, що може зробити забудовник самостійно. Нічого не станеться, поки ви не скажете.
+This keeps going in the background, and each download is checked against its publisher's checksum before it's used.	Це продовжує працювати у фоновому режимі, і кожне завантаження перевіряється на наявність контрольної суми видавця перед використанням.
+This project is waiting its turn. Send your message once it starts.	Цей проєкт чекає своєї черги. Надішліть своє повідомлення, щойно він розпочнеться.
+This runs code from the target or changes a device. Clicking Run is your OK.	Це запускає код з цільового пристрою або змінює пристрій. Натискання кнопки «Виконати» означає, що ви погоджуєтесь.
+This runs code from the target or changes a device. Nothing runs until you say so.	Це запускає код з цільового пристрою або змінює пристрій. Нічого не працює, поки ви не скажете.
+This tool takes no settings.	Цей інструмент не потребує налаштувань.
+This updates by itself when it's done.	Це оновлюється самостійно після завершення.
+This view arrives with the next engines. The Hex and Result views work today.	Цей вигляд з'являється з наступними двигунами. Шістнадцятковий та Результатний вигляд працюють сьогодні.
+Those aren't pictures we can use (PNG, JPEG, WebP or GIF, up to 20 MB).	Це не зображення, які ми можемо використовувати (PNG, JPEG, WebP або GIF, до 20 МБ).
+Time spent	Витрачений час
+Tip: press Ctrl/⌘ K to run any tool.	Порада: натисніть Ctrl/⌘ K, щоб запустити будь-який інструмент.
+Tokens	Токени
+Tools may now run code from what you open without asking. Turn this back on unless you're sure.	Інструменти тепер можуть запускати код з відкритого вами файлу без запиту. Увімкніть цю опцію знову, якщо ви не впевнені.
+Tools that run code from a target or change a phone always ask first, unless you allowed them for a project.	Інструменти, які запускають код з цільової точки або змінюють телефон, завжди запитують першими, якщо ви не дозволили їм це для проекту.
+Trace a UI action	Трасування дії інтерфейсу користувача
+Trace a feature	Трасування об'єкта
+Try again	Спробуйте ще раз
+Try asking	Спробуйте запитати
+Try it out, then ask below for any changes.	Спробуйте, а потім запитайте нижче про будь-які зміни.
+Turn a program's machine code back into something that reads like source code. It's a reconstruction, not the original.	Перетворіть машинний код програми назад у щось, що читається як вихідний код. Це реконструкція, а не оригінал.
+Turn off	Вимкнути
+Turn off an AI	Вимкніть штучний інтелект
+Turn on	Увімкнути
+Turn on Deep mode	Увімкнути глибокий режим
+Turn on an AI	Увімкніть штучний інтелект
+Turning a plugin on or off takes effect from the next start.	Увімкнення або вимкнення плагіна набуває чинності з наступного запуску.
+Type a command or tool…	Введіть команду або інструмент…
+Type the website's address:	Введіть адресу веб-сайту:
+Type your question after /btw.	Введіть своє запитання після /btw.
+Unity assets	Ресурси Unity
+Unity bundle	Пакет Unity
+Unity's own installer. It only opens if Unity's signature checks out.	Власний інсталятор Unity. Він відкривається лише за умови перевірки сигнатури Unity.
+Unknown	Невідомо
+Unknown: we couldn't establish this yet.	Невідомо: нам ще не вдалося цього встановити.
+Unknowns	Невідомі
+Unload a Frida script	Вивантажити скрипт Frida
+Unreal IoStore	Нереальний магазин IoStore
+Unreal builds games with Apple's Xcode, free in the App Store.	Unreal створює ігри за допомогою Xcode від Apple, які можна безкоштовно завантажити з App Store.
+Unreal is here, but it also needs Visual Studio's C++ tools.	Unreal вже тут, але йому також потрібні інструменти C++ від Visual Studio.
+Unreal pak	Нереальний пак
+Update a finding	Оновлення висновку
+Update a hypothesis	Оновлення гіпотези
+Update an open question	Оновити відкрите питання
+Update the checklist	Оновіть контрольний список
+Update the plan	Оновіть план
+Use	Використання
+Use an API key…	Використайте ключ API…
+Use as a goal	Використовувати як мету
+Use the projects folder	Використовуйте папку проектів
+Use this	Використайте це
+Use {name}	Використати {name}
+Value flow	Потік цінностей
+About	Про програму
+Version	Версія
+Waiting	Очікування
+Waiting for another build to finish: this one starts next.	Чекаємо на завершення ще однієї збірки: ця починається наступною.
+Waiting for other builds to finish: {n} in line.	Очікування завершення інших збірок: {n} у черзі.
+Waiting: the builder reads it at its next step. Up arrow to edit.	Очікування: конструктор зчитує його на наступному кроці. Стрілка вгору для редагування.
+Waiting: the builder reads these at its next step. Up arrow to edit the last.	Очікування: конструктор зчитує їх на наступному кроці. Стрілка вгору для редагування останнього.
+Want answers in plain words?	Хочете відповідей простими словами?
+Watch a Mac app's calls	Перегляд дзвінків у програмі Mac
+Watch a page over time	Перегляд сторінки з плином часу
+We didn't find an AI on this computer yet	Ми ще не знайшли штучний інтелект на цьому комп'ютері
+We list the web addresses and messages we can see inside it. Watching it live needs your OK first.	Ми перераховуємо веб-адреси та повідомлення, які ми можемо бачити всередині нього. Для перегляду в прямому ефірі потрібна ваша згода.
+We only read it; nothing runs. Every answer shows how sure we are.	Ми лише читаємо; нічого не працює. Кожна відповідь показує, наскільки ми впевнені.
+WebAssembly module	Модуль WebAssembly
+WebAssembly: fast compiled code that runs inside web browsers.	WebAssembly: швидко компільований код, який працює у веббраузерах.
+Website address	Адреса веб-сайту
+Website pages	Сторінки веб-сайту
+Websites	Веб-сайти
+Welcome	Ласкаво просимо
+What a new game may spend on generated pictures and 3D models before you're asked. Each project keeps its own.	Скільки нова гра може витратити на згенеровані зображення та 3D-моделі, перш ніж вас про це попросять. Кожен проєкт зберігає свої власні.
+What a program exports	Що експортує програма
+What a program imports	Що імпортує програма
+What are its main parts?	Які його основні частини?
+What brings you here?	Що тебе сюди привело?
+What can Craft Anything do?	Що може зробити Craft Anything?
+What data was sent?	Які дані були надіслані?
+What do you want to look inside?	Що ви хочете зазирнути всередину?
+What do you want to make?	Що ви хочете зробити?
+What do you want to recreate?	Що ви хочете відтворити?
+What does it need from the page?	Що потрібно від сторінки?
+What does it send over the internet?	Що воно надсилає через інтернет?
+What does this app do?	Що робить цей додаток?
+What does this app store?	Що зберігає цей додаток?
+What does this contract do?	Що передбачає цей контракт?
+What does this module do?	Що робить цей модуль?
+What does this program do?	Що робить ця програма?
+What does {what} do?	Що робить {what}?
+What happened in this build	Що сталося в цій збірці
+What is it	Що це таке
+What is this?	Що це?
+What it calls	Що це називає
+What kind of file is this?	Що це за файл?
+What permissions does it ask for?	Які дозволи воно запитує?
+What pictures and textures are made with.	З яких зображень та текстур зроблені.
+What settings are in here?	Які тут є налаштування?
+What tables are in here?	Які тут столи?
+What we couldn't check	Що ми не змогли перевірити
+What would you like to find out?	Що б ви хотіли дізнатися?
+What would you like to know about {name}?	Що б ви хотіли дізнатися про {name}?
+What's at this address	Що знаходиться за цією адресою
+What's in this folder?	Що знаходиться в цій папці?
+What's inside this archive?	Що знаходиться всередині цього архіву?
+Whatever Settings → AI builds with.	Якими б не були налаштування → ШІ будує.
+When a folder you pick has files	Коли вибрана вами папка містить файли
+When the builder needs a choice made: show it to you and wait, or let it decide and say what it chose. Each project can choose for itself under its prompt box.	Коли забудовнику потрібно зробити вибір: покажіть його вам і зачекайте, або нехай він вирішить і скаже, що він обрав. Кожен проект може зробити сам для себе вибір у своєму полі підказки.
+When you rebuild an app or game, start it once to picture its window and compare the rebuild with it. It runs that program.	Коли ви перебудовуєте програму чи гру, запустіть її один раз, щоб зобразити її вікно та порівняти перебудований файл. Програма запуститься.
+Where am I	Де я?
+Where is Ghidra installed?	Де встановлено Ghidra?
+Where is the program?	Де знаходиться програма?
+Where should new projects go?	Куди мають спрямовуватися нові проекти?
+Where we found it	Де ми це знайшли
+Whether they're the app to edit in place, or material the app starts from beside them.	Незалежно від того, чи це додаток для редагування на місці, чи матеріал, додаток починає роботу поруч із ними.
+Which AI answers your questions	Який ШІ відповідає на ваші запитання
+Which file is the main program?	Який файл є основним у програмі?
+Which files does it read or write?	Які файли він читає або записує?
+Which function is this in	В якій це функції?
+Which servers does it talk to?	З якими серверами він спілкується?
+Which servers were contacted?	З якими серверами зв’язувалися?
+Which websites does it load?	Які веб-сайти він завантажує?
+Who builds what you make	Хто будує те, що створюєте ви
+Who calls it	Хто це називає
+Who can move funds?	Хто може переміщувати кошти?
+Who signed this Windows program	Хто підписав цю програму Windows
+Who uses this Android class?	Хто користується цим класом для Android?
+Who uses this Java class?	Хто використовує цей клас Java?
+Why we ask	Чому ми запитуємо
+Window / focus info	Інформація про вікно / фокус
+Windows resources	Ресурси Windows
+Wireshark tools check	Перевірка інструментів Wireshark
+Without it, Deep mode uses Craft Anything's own decompiler, which is rougher.	Без нього глибокий режим використовує власний декомпілятор Craft Anything, який працює грубіше.
+Work out a copy's size	Визначте розмір копії
+Work out what an installed app is built on	З'ясуйте, на чому базується встановлений додаток
+Workbench	Верстат
+Worked it out	Розібрався з цим.
+Worked it out: computed step by step from things we saw.	Розрахував це: обчислив крок за кроком, виходячи з побаченого.
+Worked through {n} steps	Виконано {n} кроків
+Working on it	Працюю над цим
+Working on your answer	Працюю над вашою відповіддю
+Working out how much space a copy takes…	Визначення того, скільки місця займає копія…
+Working…	Працюю…
+Working… ({n} steps so far)	Працюю… (поки що кроків: {n})
+Write a project file	Написати файл проєкту
+Write a readable report	Напишіть звіт, який можна читати
+Write comment	Написати коментар
+Write inline comment	Написати вбудований коментар
+Write pseudo-C to a folder	Записати псевдо-C у папку
+Write the brief	Напишіть короткий опис
+Write the handoff	Напишіть передавальний лист
+Wrote {what} to {}	Написав {what} до {}
+You answered: {a}	Ви відповіли: {a}
+You chose:	Ви обрали:
+You're all set	Ви все готові
+Your app is ready	Ваш додаток готовий
+Your brains	Ваш мозок
+Your fal.ai key	Ваш ключ fal.ai
+Your game is ready	Ваша гра готова
+Your message wasn't sent: another project was opened while its pictures were copied.	Ваше повідомлення не надіслано: під час копіювання зображень було відкрито інший проєкт.
+Your own tool installs (optional)	Встановлення власних інструментів (необов'язково)
+Your project starts as soon as it's done.	Ваш проєкт починається одразу після його завершення.
+Your version	Ваша версія
+Your website is ready	Ваш веб-сайт готовий
+a new folder in {dir}	нова папка в {dir}
+a picture	малюнок
+about ${n}	приблизно ${n}
+address, e.g. http://192.168.1.20:11434/v1	адреса, наприклад http://192.168.1.20:11434/v1
+and {n} more	та ще {n}
+arguments (optional)	аргументи (необов'язково)
+call graph	графік викликів
+clean room	чиста кімната
+command, https:// address or .wasm file	команда, адреса https:// або файл .wasm
+deep mode	глибокий режим
+entry point	точка входу
+files	файли
+findings	висновки
+first run	перший запуск
+found on this computer; set up when you start	знайдено на цьому комп’ютері; налаштовано під час запуску
+from the builder's own memory of the build	з власних спогадів будівельника про будівництво
+from the project's files	з файлів проєкту
+id, e.g. docs	ідентифікатор, наприклад, документи
+is required	обов'язковий
+isn't available yet	ще недоступний
+job result	результат роботи
+job {title} panicked: {what}	робота {title} запанікувала: {what}
+just now	щойно
+managed	керований
+model (optional)	модель (необов'язково)
+must be a number	має бути числом
+must be a whole number	має бути цілим числом
+name, e.g. Studio box	назва, наприклад, студійна коробка
+number	число
+objdump output	вивід objdump
+or start with /btw to just ask	або почніть з /btw, щоб просто запитати
+pinned builds couldn't be read: {}	Не вдалося прочитати закріплені збірки: {}
+say how to use the files there	підкажіть, як використовувати файли там
+scene	сцена
+scenes	сцени
+source map	карта джерел
+start page	початкова сторінка
+the app is built beside your files, starting from them	додаток створюється поруч із вашими файлами, починаючи з них
+the built-in engines	вбудовані двигуни
+the prompt box changed height	вікно підказки змінило висоту
+title bar	рядок заголовка
+under $0.01	менше ніж 0,01 долара США
+yesterday	вчора
+your files there are the app, edited in place	ваші файли є в додатку, відредаговані на місці
+{:.1} GB	{:.1} ГБ
+{:.1}M	{:.1}М
+{backend}: {input_tokens} in / {output_tokens} out{cost}	{backend}: {input_tokens} вхід / {output_tokens} вихід {cost}
+{cost} (estimate)	{cost} (оцінка)
+{c} · {size}	{c} · {size}
+{done} of {all} done	{done} з {all} виконано
+{gb} GB for bigger ones	{gb} ГБ для більших
+{gb} GB for programs up to {size}	{gb} ГБ для програм розміром до {size}
+{gb} GB up to {size}	{gb} ГБ до {size}
+{held} of {n} requirements met	Виконано {held} з {n} вимог
+{id} · {summary}	{id} · {summary}
+{in} in, {out} out.	{in} всередину, {out} назовні.
+{k}: {s}	{k}: {s}
+{lbl}  {}	{lbl} {}
+{line}, and {n} more	{line} та ще {n}
+{mb} MB	{mb} МБ
+{name} builds what you make.	{name} створює те, що створюєте ви.
+{name} builds what you make; answers come from {brain}.	{name} створює те, що створюєте ви; відповіді надходять від {brain}.
+{name} can't be attached: a message takes pictures up to 20 MB.	{name} не можна прикріпити: повідомлення містить зображення розміром до 20 МБ.
+{name} can't be attached: it isn't a PNG, JPEG, GIF or WebP picture.	Неможливо прикріпити зображення {name}: воно не є зображенням у форматі PNG, JPEG, GIF або WebP.
+{name} can't be kept to only reading, so it isn't asked questions. Ask with Claude Code, or with an AI that has an API key.	{name} не може обмежуватися лише читанням, тому йому не ставлять питань. Запитайте за допомогою Claude Code або штучного інтелекту, який має ключ API.
+{name} is ready	{name} готовий(-а)
+{name} is ready.	{name} готовий.
+{name} isn't available yet in this build.	{name} ще недоступний у цій збірці.
+{name} isn't on this computer yet.	{name} ще не на цьому комп'ютері.
+{name} key	Ключ {name}
+{n} actions done so far	{n} дій виконано на даний момент
+{n} days ago	{n} днів тому
+{n} h ago	{n} год тому
+{n} item(s)	{n} елемент(ів)
+{n} job(s) running	{n} завдань виконується
+{n} min ago	{n} хв. тому
+{n} picture(s) to match.	{n} зображення(й) для збігу.
+{n} step(s) didn't work and were retried or skipped.	Кроки ({n}) не спрацювали та були повторені або пропущені.
+{n} tokens	{n} токенів
+{n} · ${spent:.2} of ${budget:.2}	{n} · ${spent:.2} від ${budget:.2}
+{n} · ${spent} of ${budget}	{n} · ${spent} з ${budget}
+{scenes} {}	{scenes} {}
+{text}, {}	{text}, {}
+{title} hit a bug and stopped safely. ({what})	{title} натрапив на помилку та безпечно завершив роботу. ({what})
+{title} {id}	{title} {id}
+{title} · {:.0}%	{title} · {:.0}%
+{tool} finished	{tool} завершено
+{tool}: {}	{tool}: {}
+{what} panicked: {msg}	{what} запанікував: {msg}
+{} GB	{} ГБ
+{} isn't available yet in this build.	{} ще недоступний у цій збірці.
+{} item(s)	{} товар(ів)
+{} key	Клавіша {}
+{} report.md	{} report.md
+{} {name}	{} {name}
+{} {said}	{} {said}
+{} {then}	{} {then}
+{} {v}	{} {v}
+{} {why}	{} {why}
+{} {} · {}{cost}	{} {} · {}{cost}
+{} · {mode}	{} · {mode}
+{}: {e}	{}: {e}
+{}: {some}{more}.	{}: {some}{more}.
+{}: {state}	{}: {state}
+{}h {:02}m	{}год {:02}хв
+{}m {:02}s	{}хв {:02}с
+Showing {n}. Use the filter to find the rest.	Показано {n}. Використайте фільтр, щоб знайти решту.
+… {n} more	… ще {n}
+… {n} older	… {n} старше
+… {} more	… ще {}
+… {} older	… {} старше
+← Back	← Назад
+↑↓ to move · Enter to run · Esc to close	↑↓ для переміщення · Enter для запуску · Esc для закриття
+Providers	Постачальники
+Nothing of this kind was found.	Нічого подібного не було знайдено.
+Another model	Інша модель
+Fold a project's plan	Згорнути план проекту
+Fold the plan	Зігніть план
+The Claude desktop app is installed, but building needs Claude Code, its separate command-line tool. Install Claude Code, sign in to it once in a terminal, then look again.	Настільний додаток Claude встановлено, але для його створення потрібен Claude Code, окремий інструмент командного рядка. Встановіть Claude Code, увійдіть у нього один раз у терміналі, а потім перевірте ще раз.
+Unreal is here, but its bundled Clang C++ toolchain wasn't found.	Unreal тут, але його вбудований інструментарій Clang C++ не знайдено.
+Add Unreal's Linux C++ toolchain	Додайте інструментарій Unreal для Linux C++
+Run Engine/Build/BatchFiles/Linux/SetupToolchain.sh in the engine folder to install its bundled Clang toolchain. If you built Unreal from source, Setup.sh downloads the native toolchain instead. A system Clang may not match the engine's version.	Запустіть Engine/Build/BatchFiles/Linux/SetupToolchain.sh у папці рушія, щоб встановити його вбудований набір інструментів Clang. Якщо ви зібрали Unreal з вихідного коду, Setup.sh завантажить натомість вбудований набір інструментів. Системний Clang може не відповідати версії рушія.
+Unreal is here, but it also needs Xcode.	Unreal тут, але йому також потрібен Xcode.
+About 60 GB, an Epic Games account, and Xcode.	Близько 60 ГБ, обліковий запис Epic Games та Xcode.
+File	Файл
+View	Переглянути
+Window	Вікно
+Help	Допомога
+Command palette	Палітра команд
+Craft Anything on GitHub	Craft Anything на GitHub
+Report a problem…	Повідомити про проблему…
+Quit Craft Anything	Вийти з Craft Anything
+About Craft Anything	Про Craft Anything
+Services	Послуги
+Hide Craft Anything	Приховати Craft Anything
+Hide others	Приховати інших
+Show all	Показати всі
+Close window	Закрити вікно
+Full screen	Повний екран
+Zoom	Збільшити
+Bring all to front	Винесіть усе на передній план
+Drag to give the plan more or less room; double-click to reset	Перетягніть, щоб збільшити або зменшити простір для плану; двічі клацніть, щоб скинути налаштування
+Copy the message	Скопіюйте повідомлення
+Copy the version	Скопіюйте версію
+Choose what the builder's approvals get	Виберіть, що отримають дозволи забудовника
+Reading the web	Читання веб-сторінок
+Other commands	Інші команди
+Files outside the project	Файли поза проектом
+Pushing and publishing	Просування та публікація
+Deleting outside the project	Видалення за межами проекту
+System changes	Системні зміни
+Other tools	Інші інструменти
+Allow	Дозволити
+Ask	Запитайте
+Refuse	Відмовитися
+After /approvals, type a kind and allow, ask, refuse or default, like /approvals publish ask. Kinds: {kinds}.	Після /approvals введіть тип і виберіть дозволити, запитати, відмовитися або вибрати значення за замовчуванням, наприклад, /approvals опублікувати запитати. Типи: {kinds}.
+There's no kind called {name}. Kinds: {kinds}.	Немає виду з назвою {name}. Види: {kinds}.
+Approvals	Схвалення
+In this project, {kind}: {choice}.	У цьому проєкті {kind}: {choice}.
+Couldn't change the approvals:	Не вдалося змінити схвалення:
+What the builder may do without asking you, in this project.	Що забудовник може зробити в цьому проекті, не питаючи вас.
+Default follows Auto mode: with it on, what can be undone goes ahead and the rest is refused; with it off, the builder asks.	За замовчуванням використовується автоматичний режим: якщо його ввімкнено, те, що можна скасувати, продовжується, а решта відхиляється; якщо його вимкнено, конструктор запитує.
+Connecting to {name}… {seconds} s	Підключення до {name}… {seconds} с
+Stopped adding {name}.	Додавання {name} зупинено.
+It isn't there any more, so {program} runs in its place.	Його більше немає, тому {program} виконується замість нього.
+Use it	Використовуйте це
+# Native update checks and verified installation.	# Вбудовані перевірки оновлень та перевірена інсталяція.
+ArtCraft Launcher manages this app's version. Change its version there.	ArtCraft Launcher керує версією цієї програми. Змініть її версію там.
+Check again	Перевірте ще раз
+Check for Updates	Перевірити наявність оновлень
+Check for Updates…	Перевірити наявність оновлень…
+Checking for updates…	Перевірка оновлень…
+Couldn't check for updates: {error}	Не вдалося перевірити наявність оновлень: {error}
+Downloading and verifying the update…	Завантаження та перевірка оновлення…
+No installer is available for this platform.	Для цієї платформи інсталятор недоступний.
+Releases	Релізи
+Save your work and stop running tasks before installing an update.	Збережіть свою роботу та зупиніть запущені завдання перед встановленням оновлення.
+The update failed: {error}	Не вдалося оновити: {error}
+The update worker stopped unexpectedly. Try checking again.	Роботу платформи оновлення несподівано зупинили. Спробуйте перевірити ще раз.
+This installation is managed externally. Update it with its package manager or open Releases.	Цей варіант встановлення керується ззовні. Оновіть його за допомогою менеджера пакетів або відкрийте «Релізи».
+Update and restart	Оновлення та перезапуск
+Update ready. Restarting…	Оновлення готове. Перезапуск…
+Updated to {version}.	Оновлено до {version}.
+Use Releases or your package manager to update this installation.	Використовуйте Releases або ваш менеджер пакетів для оновлення цієї інсталяції.
+You're up to date.	У вас остання версія.
+{version} is available.	Доступна {version}.
+Custom endpoint	Користувацька кінцева точка
+Custom LLM endpoint	Користувацька кінцева точка LLM
+Any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	Будь-який рушій, що розмовляє API OpenAI, такий як llama.cpp, або розміщений сервіс з його ключем.
+Service	Сервіс
+Name	Ім'я
+Address	Адреса
+e.g. Home server	наприклад, домашній сервер
+e.g. http://192.168.1.20:8080/v1	наприклад http://192.168.1.20:8080/v1
+if it needs one	якщо він потрібен
+model name	назва моделі
+Custom model	Користувацька модель
+Custom model or alias…	Власна модель або псевдонім…
+Looking for models…	Шукаю моделі…
+{n} models found	Знайдено {n} моделей
+1 model found	Знайдено 1 модель
+It lists no models yet.	У ньому поки що немає переліку моделей.
+Testing… a model that isn't loaded yet can take a minute	Тестування… моделі, яка ще не завантажена, може тривати хвилину
+Answered in {seconds} s	Відповідь отримано за {seconds} с
+Answered in {seconds} s: {reply}	Відповідь надано за {seconds} с: {reply}
+Installed: {reply}	Встановлено: {reply}
+Test	Тест
+Testing…	Тестування…
+Test an AI	Тестування ШІ
+Anthropic API	API Anthropic
+OpenAI API	API OpenAI
+OpenRouter	OpenRouter
+Gemini API	API Gemini
+Coding agent	Кодуючий агент
+You can add a Claude, ChatGPT or OpenRouter key, a local model (llama.cpp, LM Studio) or an agent you already use, later in Settings → AI. A server by its address goes on the Custom endpoint tab.	Ви можете додати ключ Claude, ChatGPT або OpenRouter, локальну модель (llama.cpp, LM Studio) або агента, якого ви вже використовуєте, пізніше в Налаштуваннях → ШІ. Сервер за його адресою знаходиться на вкладці Користувацька кінцева точка.
+Checkpoint	Контрольна точка
+Workflow	Робочий процес
+ComfyUI address	Адреса ComfyUI
+ComfyUI workflow	Робочий процес ComfyUI
+e.g. http://192.168.1.20:8188	наприклад http://192.168.1.20:8188
+API-format workflow JSON, optional	Робочий процес у форматі API JSON, необов'язково
+on your server	на вашому сервері
+No key needed; pictures are made on your server.	Ключ не потрібен; зображення створюються на вашому сервері.
+Test ComfyUI	Тестування ComfyUI
+Looking for checkpoints…	Шукаю контрольно-пропускні пункти…
+{n} checkpoints found	Знайдено {n} контрольних точок
+1 checkpoint found	Знайдено 1 контрольну точку
+Needs a ComfyUI address and checkpoint in Settings → Builds. Until then the game is built without them.	Потрібна адреса ComfyUI та контрольна точка в Налаштуваннях → Збірки. До того часу гра збирається без них.
+Forget a website sign-in	Забути вхід на веб-сайт
+Sign in to a website	Увійти на веб-сайт
+Some shared files could not be hard-linked and were copied instead ({size}).	Деякі спільні файли не вдалося жорстко зв’язати, тому їх було скопійовано ({size}).
+This server lists several chat models. Choose one:	Цей сервер містить кілька моделей чату. Виберіть одну:
+Choose a model	Виберіть модель
+Ghidra is analysing the original. Pausing doesn't stop it, so nothing is lost.	Гідра аналізує оригінал. Пауза не зупиняє його, тому нічого не втрачається.
+Stop the analysis	Зупинити аналіз
+Ghidra stays off for this project until your next request, which starts it again from the beginning. Until then, decompiling uses the built-in engine.	Ghidra залишається вимкненою для цього проєкту до вашого наступного запиту, який запускає його знову з початку. До того часу декомпіляція використовує вбудований механізм.
+Stop Ghidra's analysis	Зупинити аналіз Ghidra
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	Штучний інтелект, обраний для цього проєкту ({saved}), вимкнено або більше не налаштовано. Замість нього збирає {used}.

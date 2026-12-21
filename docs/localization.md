@@ -1,6 +1,6 @@
 # UI localisation
 
-The desktop app offers **Čeština** (`cs`), **Deutsch** (`de`), **Eesti** (`et`), **Español** (`es`), **Italiano** (`it`), **ქართული** (`ka`),
+The desktop app offers **Čeština** (`cs`), **Deutsch** (`de`), **Eesti** (`et`), **Español** (`es`), **Italiano** (`it`), **ქართული** (`ka`), **Українська** (`uk`),
 **한국어** (`ko`), **Русский** (`ru`), **Tiếng Việt** (`vi`), **Português (Brasil)** (`pt-br`), **Türkçe** (`tr`), **ไทย** (`th`), **简体中文** (`zh-hans`) and **繁體中文** (`zh-hant`), alongside
 English, French and Japanese, in **Settings → General → Language**. The choice is saved in the
 existing `language` setting. **System** uses the operating system's preferred
@@ -94,7 +94,7 @@ Thai glyphs come from Noto Sans Thai in craft-fonts, which the script test in `t
 ## Scope and format
 
 The catalogs in `crates/ui-egui/src/i18n/` (one folder per language: `cs/`, `de/`, `es/`, `et/`,
-`it/`, `ka/`, `ko/`, `pt-br/`, `ru/`, `th/`, `tr/`, `vi/`, `zh-hans/` and `zh-hant/`) contain
+`it/`, `ka/`, `ko/`, `pt-br/`, `ru/`, `th/`, `tr/`, `uk/`, `vi/`, `zh-hans/` and `zh-hant/`) contain
 original translations under the repository's MIT OR Apache-2.0 licence. Each `.tsv` file in a
 folder has UTF-8 lines with two columns: `English source<TAB>translation`. Comments begin with
 `#`; `\n` represents a newline. `build.rs` joins a folder's files in name order, and the language
@@ -117,7 +117,7 @@ descriptions, logs and exported reports retain their original text. The CLI,
 MCP, tool IDs, stored project data and the separate browser viewer are unchanged.
 
 Keep placeholders such as `{name}` and `{n}` intact, along with command IDs,
-shortcuts, escapes and trailing `…`. Update every catalog (`cs`, `de`, `es`, `et`, `it`, `ka`, `ko`, `pt-br`, `ru`, `th`, `tr`, `vi`, `zh-hans`, `zh-hant`)
+shortcuts, escapes and trailing `…`. Update every catalog (`cs`, `de`, `es`, `et`, `it`, `ka`, `ko`, `pt-br`, `ru`, `th`, `tr`, `uk`, `vi`, `zh-hans`, `zh-hant`)
 when English source keys change; the tests require matching key sets. Common terms include 净室 / 淨室 (Clean room), 深度 (Deep),
 构建 / 建置 (Build), 证据 / 證據 (Evidence), and 项目 / 專案 (Project).
 The Korean catalog `ko/` uses 클린룸 (Clean room), 심층 (Deep), 분석 / 만들기 / 검사 / 완성

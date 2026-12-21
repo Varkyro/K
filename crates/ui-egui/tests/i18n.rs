@@ -134,6 +134,7 @@ fn chinese_startup_language_menu_and_saved_selection() {
         ("ka", "ქართული", "ენა"),
         ("ko", "한국어", "언어"),
         ("vi", "Tiếng Việt", "Ngôn ngữ"),
+        ("uk", "Українська", "Мова"),
     ] {
         let settings = Settings { mode: Mode::Beginner, first_run_done: true, language: code.into(), ..Default::default() };
         let mut existing = harness(settings, &temp.path().join(code));
@@ -159,10 +160,16 @@ fn builder_replacement_notices(dir: &Path) {
         let settings = Settings { mode: Mode::Beginner, first_run_done: true, language: code.into(), ..Default::default() };
         let mut h = harness(settings, &dir);
         let turkish = i18n::language() == "tr";
+        let ukrainian = i18n::language() == "uk";
         let notice = |saved: &str, used: &str| {
             if turkish {
                 format!(
                     "Bu proje için seçilen yapay zekâ ({saved}) devre dışı bırakılmış veya artık yapılandırılmamış. Projeyi bunun yerine {used} oluşturacak."
+                )
+            } else if ukrainian {
+                i18n::trf(
+                    "The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.",
+                    &[("saved", saved), ("used", used)],
                 )
             } else {
                 craft_anything_ai::rebuild::replaced_builder_notice(saved, used)

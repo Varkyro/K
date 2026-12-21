@@ -213,6 +213,7 @@ fn main() -> eframe::Result {
         .map(|root| root.join("app.ron"))
         .or_else(|| craft_anything_engine::settings::chosen_config_dir().map(|dir| dir.join("app.ron")));
     let mut options = eframe::NativeOptions { viewport, persistence_path, ..Default::default() };
+    options.clipboard_shortcuts = false;
     if let eframe::egui_wgpu::WgpuSetup::CreateNew(setup) = &mut options.wgpu_options.wgpu_setup {
         // Drop unused indirect-call validation before `WGPU_*` overrides (see `instance_flags`).
         setup.instance_descriptor.flags = instance_flags(eframe::wgpu::InstanceFlags::from_build_config()).with_env();

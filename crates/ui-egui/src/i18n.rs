@@ -39,6 +39,7 @@ pub static LANGUAGES: &[LangInfo] = &[
     LangInfo { code: "zh-hans", name: "简体中文", source: catalog!("zh-hans") },
     LangInfo { code: "zh-hant", name: "繁體中文", source: catalog!("zh-hant") },
     LangInfo { code: "ru", name: "Русский", source: catalog!("ru") },
+    LangInfo { code: "uk", name: "Українська", source: catalog!("uk") },
     LangInfo { code: "ko", name: "한국어", source: catalog!("ko") },
     LangInfo { code: "cs", name: "Čeština", source: catalog!("cs") },
     LangInfo { code: "es", name: "Español", source: catalog!("es") },
@@ -176,6 +177,8 @@ mod tests {
         assert_eq!(language_from_tag("tr-TR"), Some("tr"));
         assert_eq!(language_from_tag("th-TH"), Some("th"));
         assert_eq!(language_from_tag("th_TH.UTF-8"), Some("th"));
+        assert_eq!(language_from_tag("uk-UA"), Some("uk"));
+        assert_eq!(language_from_tag("uk_UA.UTF-8"), Some("uk"));
         assert_eq!(preferred_language(["de-DE", "zh-HK"]), "de");
         assert_eq!(preferred_language(["sv-SE", "vi-VN", "en-US"]), "vi");
         assert_eq!(preferred_language(["en-US", "zh-CN"]), "en");
@@ -195,7 +198,7 @@ mod tests {
         let mut catalogs = Vec::new();
         for lang in LANGUAGES
             .iter()
-            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et"))
+            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et" | "uk"))
         {
             let mut keys = std::collections::BTreeSet::new();
             for (i, line) in lang.source.lines().enumerate() {

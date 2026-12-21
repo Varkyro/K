@@ -3019,7 +3019,12 @@ impl eframe::App for CraftApp {
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
         #[cfg(target_os = "macos")]
         menu::feed(self, ctx, raw_input);
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(all(not(target_os = "macos"), not(target_arch = "wasm32")))]
+        {
+            let _ = ctx;
+            paste::recover_text(raw_input);
+        }
+        #[cfg(all(not(target_os = "macos"), target_arch = "wasm32"))]
         let _ = (ctx, raw_input);
     }
 
