@@ -373,6 +373,43 @@ fn normalize_name_text(text: &str) -> String {
     out
 }
 
+/// The decoded values of every attribute `attribute_oid` (dotted, e.g. "2.5.4.10" for O) in a
+/// DER X.509 `Name`, in order, exactly as encoded: not escaped, trimmed or case-folded. `None`
+/// when the input is not exactly one well-formed `Name`, or when a matching value is not a
+/// decodable string, so a caller can't mistake a malformed name for one without the attribute.
+pub fn name_attribute_values(name_der: &[u8], attribute_oid: &str) -> Option<Vec<String>> {
+    let name = read(name_der, 0)?;
+    if name.tag != 0x30 || name.end() != name_der.len() {
+        return None;
+    }
+    let mut values = Vec::new();
+    let mut consumed = name.content;
+    for set in children(name_der, &name) {
+        if set.tag != 0x31 {
+            return None;
+        }
+        consumed = set.end();
+        let mut set_end = set.content;
+        for atv in children(name_der, &set) {
+            set_end = atv.end();
+            let kids = children(name_der, &atv);
+            let (Some(oid_tlv), Some(value), None) = (kids.first(), kids.get(1), kids.get(2)) else {
+                return None;
+            };
+            if atv.tag != 0x30 || oid_tlv.tag != 0x06 || value.end() != atv.end() {
+                return None;
+            }
+            if oid(oid_tlv.bytes(name_der)?) == attribute_oid {
+                values.push(string_value(value.tag, value.bytes(name_der)?)?);
+            }
+        }
+        if set_end != set.end() {
+            return None;
+        }
+    }
+    (consumed == name.end()).then_some(values)
+}
+
 /// A distinguished name as `CN=…, O=…`.
 pub fn name(data: &[u8], seq: &Tlv) -> String {
     let mut parts = Vec::new();
@@ -808,6 +845,30 @@ mod tests {
         // One RDN containing a common name and an organization.
         let data = b"\x30\x16\x31\x14\x30\x08\x06\x03\x55\x04\x03\x0c\x01a\x30\x08\x06\x03\x55\x04\x0a\x0c\x01b";
         assert_eq!(name(data, &read(data, 0).unwrap()), "CN=a+O=b");
+    }
+
+    #[test]
+    fn name_attribute_values_are_exact_and_refuse_malformed_names() {
+        let data = b"\x30\x16\x31\x14\x30\x08\x06\x03\x55\x04\x03\x0c\x01a\x30\x08\x06\x03\x55\x04\x0a\x0c\x01b";
+        assert_eq!(name_attribute_values(data, "2.5.4.10"), Some(vec!["b".to_string()]));
+        assert_eq!(name_attribute_values(data, "2.5.4.3"), Some(vec!["a".to_string()]));
+        assert_eq!(name_attribute_values(data, "2.5.4.11"), Some(vec![]));
+        // A value with separators comes back as encoded, not escaped.
+        let cert = craft_anything_testkit::android::certificate_der("Alpha, O=Beta", "One+Two");
+        let parts = certificate_parts(&cert).unwrap();
+        assert_eq!(name_attribute_values(parts.subject, "2.5.4.10"), Some(vec!["One+Two".to_string()]));
+        // Trailing bytes, a truncated name, a non-SET RDN and an undecodable value are refused.
+        let mut trailing = data.to_vec();
+        trailing.push(0);
+        assert_eq!(name_attribute_values(&trailing, "2.5.4.10"), None);
+        assert_eq!(name_attribute_values(&data[..data.len() - 1], "2.5.4.10"), None);
+        let not_set = b"\x30\x0a\x30\x08\x06\x03\x55\x04\x0a\x0c\x01b";
+        assert_eq!(name_attribute_values(not_set, "2.5.4.10"), None);
+        let empty = b"\x30\x0b\x31\x09\x30\x07\x06\x03\x55\x04\x0a\x0c\x00";
+        assert_eq!(name_attribute_values(empty, "2.5.4.10"), Some(vec![String::new()]));
+        let invalid_utf8 = b"\x30\x0c\x31\x0a\x30\x08\x06\x03\x55\x04\x0a\x0c\x01\xff";
+        assert_eq!(name_attribute_values(invalid_utf8, "2.5.4.10"), None);
+        assert_eq!(name_attribute_values(b"", "2.5.4.10"), None);
     }
 
     #[test]
