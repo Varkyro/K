@@ -1,6 +1,6 @@
 //! The same agent model catalogue and validated selection for CLI/MCP clients.
 
-use crate::{AiConfig, Effort, ModelContext, cli_agents};
+use crate::{AiConfig, AiHub, Effort, ModelContext, cli_agents};
 use craft_anything_engine::tool::{Ctx, Effects, Requires, ToolOutput, ToolSpec, Toolset, parse_params, schema_of};
 use craft_anything_evidence::ToolError;
 use schemars::JsonSchema;
@@ -14,7 +14,7 @@ pub fn specs() -> Vec<ToolSpec> {
         ToolSpec {
             id: "ai_models_list",
             title: "List an agent's models",
-            summary: "List the visible chat models and supported thinking depths of a configured catalogue-capable coding agent. Uses the selected installation's configuration and credentials; only OpenCode supports SSH discovery. Returns a total and a page (offset, limit: default 200, maximum 1000). Discovery may start a process and update the CLI cache.",
+            summary: "List the visible chat models and supported thinking depths of a configured catalogue-capable coding agent, or of an OpenRouter backend (the ids its API returns; no thinking catalogue). Uses the selected installation's configuration and credentials; only OpenCode supports SSH discovery. Returns a total and a page (offset, limit: default 200, maximum 1000). Discovery may start a process and update the CLI cache.",
             beginner: "Shows which models this agent can use.",
             toolset: Toolset::Setup,
             effects,
@@ -65,15 +65,47 @@ fn context(ctx: &Ctx<'_>, name: &str) -> Result<ModelContext, ToolError> {
     Ok(ModelContext { backend, directory: ctx.session.project.as_ref().map(|p| p.root.clone()) })
 }
 
+/// The backend kinds that list their models over their API instead of through an agent's own CLI.
+fn is_api_listed(kind: crate::BackendKind) -> bool {
+    matches!(kind, crate::BackendKind::Openrouter)
+}
+
+/// A listed model as the headless tool shows it: an API backend has no thinking-depth catalogue.
+fn api_model(id: String) -> cli_agents::AgentModel {
+    cli_agents::AgentModel { id, name: String::new(), thinking: Vec::new() }
+}
+
+/// One page of a model list, with its total and the offset the caller asked for.
+fn page_of(p: &ListParams, models: Vec<cli_agents::AgentModel>) -> ToolOutput {
+    let total = models.len();
+    let page: Vec<_> = models.into_iter().skip(p.offset).take(p.limit.unwrap_or(200).min(1000)).collect();
+    ToolOutput::Value(json!({"name": p.name, "total": total, "offset": p.offset, "models": page}))
+}
+
+/// List the models of an API-listed backend through `list`, and page them.
+fn list_api_models(p: &ListParams, list: impl FnOnce(&str) -> Result<Vec<String>, ToolError>) -> Result<ToolOutput, ToolError> {
+    let models = list(&p.name)?.into_iter().map(api_model).collect::<Vec<_>>();
+    Ok(page_of(p, models))
+}
+
 /// Discover models with tool-linked cancellation and return a bounded page alongside the total count.
 fn ai_models_list(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolError> {
     let p: ListParams = parse_params(params)?;
+    let listed = AiConfig::from_table(&ctx.session.settings.ai)?.get(&p.name).map(|e| e.config.kind).filter(|k| is_api_listed(*k));
+    if listed.is_some() {
+        let engine = engine(ctx).ok_or_else(|| ToolError::unavailable("This tool is not available in this engine."))?;
+        let hub = AiHub::with_stores(engine, ctx.session.config_dir().join("config.toml"), crate::KeyStore::system());
+        return list_api_models(&p, |name| hub.list_models(name));
+    }
     let c = context(ctx, &p.name)?;
     let stop = crate::model::Stop::for_tool(ctx.cancel.clone());
     let models = cli_agents::adapter_for(&c.backend.config.model).model_catalog(&c.backend.config, &c.backend.options, c.directory.as_deref(), &stop)?;
-    let total = models.len();
-    let page: Vec<_> = models.into_iter().skip(p.offset).take(p.limit.unwrap_or(200).min(1000)).collect();
-    Ok(ToolOutput::Value(json!({"name": p.name, "total": total, "offset": p.offset, "models": page})))
+    Ok(page_of(&p, models))
+}
+
+/// The engine this tool was registered on, if the session still has one.
+fn engine(ctx: &Ctx<'_>) -> Option<std::sync::Arc<craft_anything_engine::Engine>> {
+    ctx.session.ext.get::<craft_anything_engine::EngineRef>().and_then(|r| r.0.upgrade())
 }
 
 /// Validate and persist a model/depth selection, updating session settings only after the save succeeds.
@@ -194,6 +226,38 @@ mod tests {
                 assert_eq!(std::fs::read(&path).unwrap(), bytes);
                 assert_eq!(hub.engine.session().settings, before);
             }
+        }
+    }
+
+    /// An OpenRouter backend is listed over its API: the tool pages the ids the provider returns,
+    /// with no thinking-depth catalogue, and keeps the requested offset and limit.
+    #[test]
+    fn an_api_listed_backend_pages_the_ids_its_provider_returns() {
+        let p = ListParams { name: "Router".into(), offset: 1, limit: Some(2) };
+
+        let out = list_api_models(&p, |_| Ok(vec!["a/one".into(), "b/two".into(), "c/three".into()])).unwrap();
+
+        let ToolOutput::Value(v) = out else { panic!("ai_models_list returns a value") };
+        assert_eq!(v["total"], 3, "{v:?}");
+        assert_eq!(v["offset"], 1, "{v:?}");
+        let ids: Vec<&str> = v["models"].as_array().unwrap().iter().filter_map(|m| m["id"].as_str()).collect();
+        assert_eq!(ids, vec!["b/two", "c/three"], "{v:?}");
+        assert!(v["models"][0]["thinking"].as_array().is_some_and(|t| t.is_empty()), "an API backend has no thinking catalogue: {v:?}");
+    }
+
+    /// The API-listed kinds stay a closed set: an agent backend goes through its own CLI, not the
+    /// provider API.
+    #[test]
+    fn only_openrouter_is_listed_over_its_api() {
+        assert!(is_api_listed(crate::BackendKind::Openrouter));
+        for kind in [
+            crate::BackendKind::AgentCli,
+            crate::BackendKind::Anthropic,
+            crate::BackendKind::Openai,
+            crate::BackendKind::Gemini,
+            crate::BackendKind::OpenaiCompatible,
+        ] {
+            assert!(!is_api_listed(kind), "{kind:?} is not listed over its API here");
         }
     }
 

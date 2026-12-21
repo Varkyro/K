@@ -1056,6 +1056,7 @@ Owner: open · Status: todo
       runs (or stops at its daily limit with a plain message)
 - [ ] An OpenRouter AI has no headless way to list its models from MCP (`ai_models_list` covers
       catalogue-capable coding agents only); the CLI's `ai models` does
+      — claimed: XiaoBinGan, branch feature/r5.5-openrouter-models-list
 - [x] A saved fal.ai key reaches an API-key build's asset tools; every call said "No fal.ai key"
       (#923). Outside a project the tools now say that instead. Not checked with a real fal.ai key
       or API build
