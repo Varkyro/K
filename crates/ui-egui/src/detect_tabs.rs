@@ -5,8 +5,8 @@
 //! for a key they didn't need (#186). A third tab holds the form for an endpoint Detect can't find.
 //! The line naming the searches a scan left out is here too, for every screen that lists results.
 
-use craft_anything_ai::Detected;
 use craft_anything_ai::detect::{LeftOut, Part};
+use craft_anything_ai::{BackendKind, Detected};
 
 /// Which half of the detected list is showing.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -103,6 +103,60 @@ fn tab_of_part(part: &Part) -> DetectTab {
     if part.finds_agents() { DetectTab::Harnesses } else { DetectTab::Providers }
 }
 
+/// Split the known `Found <agent> at <path>` reason for an agent detection, matching the agent's
+/// display name before the path so delimiters such as ` at ` or ` running at ` inside the path
+/// stay part of it. Other detections can carry the same prefix (a local server named like an
+/// agent) and are left for their own reason shapes.
+fn agent_path(rest: &str, kind: BackendKind) -> Option<(&'static str, &str)> {
+    if kind != BackendKind::AgentCli {
+        return None;
+    }
+    craft_anything_ai::cli_agents::KNOWN.iter().find_map(|(_, _, display)| {
+        let path = rest.strip_prefix(display)?.strip_prefix(" at ")?;
+        Some((*display, path))
+    })
+}
+
+/// Translate the plain-words reason a detected AI card carries. Reasons are built in the AI crate
+/// as English sentences, so their fixed parts are looked up here. A reason that matches none of
+/// the known forms (for example a test fixture) is shown unchanged.
+pub(crate) fn reason_words(detected: &Detected) -> String {
+    use crate::i18n::{tr, trf};
+    let reason = detected.reason.as_str();
+    if let Some(rest) = reason.strip_prefix("Found ") {
+        if let Some((name, path)) = agent_path(rest, detected.suggestion.kind) {
+            return trf("Found {name} at {path}", &[("name", name), ("path", path)]);
+        }
+        if let Some(var) = rest.strip_suffix(" in your environment") {
+            return trf("Found {var} in your environment", &[("var", var)]);
+        }
+        if let Some(name) = rest.strip_suffix(" running with 1 model") {
+            return trf("Found {name} running with 1 model", &[("name", name)]);
+        }
+        if let Some((name, n)) = rest.strip_suffix(" models").and_then(|s| s.rsplit_once(" running with "))
+            && !n.is_empty()
+            && n.chars().all(|c| c.is_ascii_digit())
+        {
+            return trf("Found {name} running with {n} models", &[("name", name), ("n", n)]);
+        }
+        if let Some((name, address)) = rest.rsplit_once(" running at ") {
+            return trf("Found {name} running at {address}", &[("name", name), ("address", address)]);
+        }
+    }
+    if let Some(rest) = reason.strip_prefix("SSH host ")
+        && let Some((host, label)) = rest.split_once(" from ~/.ssh/config (adding it checks that ")
+        && let Some(label) = label.strip_suffix(" is installed there)")
+    {
+        return trf("SSH host {host} from ~/.ssh/config (adding it checks that {label} is installed there)", &[("host", host), ("label", label)]);
+    }
+    match reason {
+        "Gemini: paste a free key from Google AI Studio (aistudio.google.com/api-keys)"
+        | "OpenRouter: paste your key (it starts with sk-or-), then choose any model it offers"
+        | "OpenCode Go, with its key in your environment" => tr(reason),
+        _ => reason.to_string(),
+    }
+}
+
 /// One line naming the searches of `tab` that the last scan left out, so a short list isn't taken for
 /// all there is. It is a live region: it appears when the scan ends, away from keyboard focus. Nothing
 /// is drawn when each of the tab's searches answered.
@@ -194,6 +248,14 @@ mod tests {
         assert_eq!(resolve(Some(DetectTab::Harnesses), 2, 0), DetectTab::Harnesses, "a clicked empty tab stays");
         assert_eq!(resolve(Some(DetectTab::Providers), 0, 3), DetectTab::Providers, "a clicked empty tab stays");
         assert_eq!(resolve(Some(DetectTab::Harnesses), 2, 3), DetectTab::Harnesses);
+    }
+
+    #[test]
+    fn detected_agent_paths_keep_delimiters_but_server_reasons_are_not_paths() {
+        assert_eq!(agent_path("Codex at /opt/AI at work/bin/codex", BackendKind::AgentCli), Some(("Codex", "/opt/AI at work/bin/codex")));
+        assert_eq!(agent_path("Codex at /opt/AI running at work/bin/codex", BackendKind::AgentCli), Some(("Codex", "/opt/AI running at work/bin/codex")));
+        assert_eq!(agent_path("Codex at home from OpenCode running with 2 models", BackendKind::OpenaiCompatible), None);
+        assert_eq!(agent_path("Ollama running at http://127.0.0.1:11434/v1", BackendKind::OpenaiCompatible), None);
     }
 
     /// #1358: hosted API providers accept a pasted key even when found in the environment, while

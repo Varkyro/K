@@ -146,6 +146,42 @@ fn chinese_startup_language_menu_and_saved_selection() {
     assert_eq!(i18n::language(), "en");
     assert_eq!(i18n::tr("Settings"), "Settings");
     builder_replacement_notices(temp.path());
+    raw_picker_keeps_final_labels_in_estonian(temp.path());
+}
+
+/// The raw picker shows its already-translated and disambiguated labels once, without translating
+/// them a second time, and keeps a console name apart from a translated project build.
+fn raw_picker_keeps_final_labels_in_estonian(parent: &Path) {
+    use craft_anything_ai::raw::RawStreamOrigin;
+    use craft_anything_ui_egui::state::BottomTab;
+    let dir = parent.join("raw-picker");
+    std::fs::create_dir_all(&dir).unwrap();
+    let settings = Settings { mode: Mode::Experienced, first_run_done: true, language: "et".into(), ..Default::default() };
+    let mut h = Harness::builder().with_size(egui::vec2(1280.0, 1120.0)).with_max_steps(32).build_eframe(move |cc| {
+        CraftApp::setup_context(&cc.egui_ctx);
+        let engine = demo::engine(Mode::Experienced, true);
+        {
+            let mut session = engine.session();
+            *session = Session::isolated(&dir);
+            session.settings = settings;
+        }
+        let mut app = demo::app(engine);
+        demo::fill_workbench(&mut app);
+        app.state.show_raw = true;
+        app.state.bottom = BottomTab::Raw;
+        app.raw.record_sent("Messages", "one");
+        app.raw.record_sent("Sõnumid", "two");
+        app.raw.record_sent_as("Build: snake", RawStreamOrigin::Build, "build");
+        app.raw.record_sent("Ehitus: snake", "console");
+        app
+    });
+    h.run_steps(4);
+    assert_eq!(i18n::language(), "et");
+    assert_eq!(h.query_all_by_label("Messages").count(), 1);
+    assert_eq!(h.query_all_by_label("Sõnumid").count(), 2, "one picker segment and the Messages filter checkbox");
+    assert_eq!(h.query_all_by_label("Ehitus: snake (projekti ehitus)").count(), 1);
+    assert_eq!(h.query_all_by_label("Ehitus: snake (vestlus-AI)").count(), 1);
+    i18n::set_language("en");
 }
 
 /// Run alongside the other locale checks in this test, never concurrently with them.
@@ -159,11 +195,14 @@ fn builder_replacement_notices(dir: &Path) {
         let settings = Settings { mode: Mode::Beginner, first_run_done: true, language: code.into(), ..Default::default() };
         let mut h = harness(settings, &dir);
         let turkish = i18n::language() == "tr";
+        let estonian = i18n::language() == "et";
         let notice = |saved: &str, used: &str| {
             if turkish {
                 format!(
                     "Bu proje için seçilen yapay zekâ ({saved}) devre dışı bırakılmış veya artık yapılandırılmamış. Projeyi bunun yerine {used} oluşturacak."
                 )
+            } else if estonian {
+                format!("Selle projekti jaoks valitud AI ({saved}) on välja lülitatud või pole enam seadistatud. Selle asemel ehitab {used}.")
             } else {
                 craft_anything_ai::rebuild::replaced_builder_notice(saved, used)
             }

@@ -1543,5 +1543,4 @@ Stop the analysis	Peata analüüs
 Ghidra stays off for this project until your next request, which starts it again from the beginning. Until then, decompiling uses the built-in engine.	Ghidra jääb selle projekti jaoks välja kuni sinu järgmise palveni, mis alustab analüüsi uuesti algusest. Seni dekompileerib sisseehitatud mootor.
 Stop Ghidra's analysis	Peata Ghidra analüüs
 
-# Saved-builder notice: English until native-speaker review.
-The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	Selle projekti jaoks valitud AI ({saved}) on välja lülitatud või pole enam seadistatud. Selle asemel ehitab {used}.

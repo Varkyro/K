@@ -1,0 +1,309 @@
+# Keys added for the Estonian UI build. Other catalogs keep the English fallback until
+# a native speaker translates them.
+Open in its own window	Open in its own window
+Copy these lines	Copy these lines
+Wrap long lines	Wrap long lines
+Drag to change the height	Drag to change the height
+{name}: build activity	{name}: build activity
+{name} is turned off. Turn it on or choose another AI.	{name} is turned off. Turn it on or choose another AI.
+Choose another AI	Choose another AI
+Requests per minute	Requests per minute
+Set request rate	Set request rate
+Set to 0 for no limit.	Set to 0 for no limit.
+Enter a whole number, or 0 for no limit.	Enter a whole number, or 0 for no limit.
+Builder's tools	Builder's tools
+Auto: building tools only below a 64k window, every tool from there.	Auto: building tools only below a 64k window, every tool from there.
+Auto: every tool, as this AI is a paid service.	Auto: every tool, as this AI is a paid service.
+Change a builder's tools	Change a builder's tools
+That folder's name has characters Craft Anything can't read. Pick another folder.	That folder's name has characters Craft Anything can't read. Pick another folder.
+Does the site show more once you're signed in?	Does the site show more once you're signed in?
+Sign in to this site	Sign in to this site
+A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied.	A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied.
+Sign in in the browser window that opened, then close it.	Sign in in the browser window that opened, then close it.
+Stop waiting	Stop waiting
+Finish signing in to the site first.	Finish signing in to the site first.
+Couldn't sign in to the site.	Couldn't sign in to the site.
+The sign-in window was closed. Studies of this site will use what it saved.	The sign-in window was closed. Studies of this site will use what it saved.
+Your sign-in was saved, but the site still asks you to sign in. Sign in again and choose "remember me" if the site offers it.	Your sign-in was saved, but the site still asks you to sign in. Sign in again and choose "remember me" if the site offers it.
+Your sign-in was saved, but opening the site again to check it didn't work.	Your sign-in was saved, but opening the site again to check it didn't work.
+The sign-in window was open too long, so it was closed. What it had saved is kept.	The sign-in window was open too long, so it was closed. What it had saved is kept.
+Stopped waiting for the sign-in window. What it had saved is kept.	Stopped waiting for the sign-in window. What it had saved is kept.
+Stopped the sign-in.	Stopped the sign-in.
+From your request:	From your request:
+A sign-in is saved for this site, and studies of it use it.	A sign-in is saved for this site, and studies of it use it.
+The window opens with the saved sign-in; what you leave when you close it replaces it. To use another account, sign out on the site there first.	The window opens with the saved sign-in; what you leave when you close it replaces it. To use another account, sign out on the site there first.
+Forget the saved sign-in	Forget the saved sign-in
+Studies of this site start signed out again.	Studies of this site start signed out again.
+Forgot the saved sign-in. Studies of this site start signed out again.	Forgot the saved sign-in. Studies of this site start signed out again.
+No sign-in was saved, so there was nothing to forget.	No sign-in was saved, so there was nothing to forget.
+Couldn't forget the sign-in.	Couldn't forget the sign-in.
+Wait until the new project is made.	Wait until the new project is made.
+This project's usage record couldn't be read, so what its builds spent isn't known.	This project's usage record couldn't be read, so what its builds spent isn't known.
+Arguments in square brackets must be a list of quoted words, like ["--port", "8080"]. Or leave out the brackets and separate them with spaces.	Arguments in square brackets must be a list of quoted words, like ["--port", "8080"]. Or leave out the brackets and separate them with spaces.
+Search project files	Search project files
+Starts it and reads its tools, without adding it.	Starts it and reads its tools, without adding it.
+Test a plugin	Test a plugin
+It answered, with no tools.	It answered, with no tools.
+It answered with {n} tools: {names}.	It answered with {n} tools: {names}.
+The plugin's test failed.	The plugin's test failed.
+This run used {tokens}, {cost}.	This run used {tokens}, {cost}.
+This run used {tokens}. Its cost isn't known: not every turn reported its own.	This run used {tokens}. Its cost isn't known: not every turn reported its own.
+This run's builder didn't report how many tokens it used.	This run's builder didn't report how many tokens it used.
+Take a sound out of an Unreal game	Take a sound out of an Unreal game
+Hold to the floor	Hold to the floor
+{program} (or its path on {host})	{program} (or its path on {host})
+Chat AI	Chat AI
+Use for chat	Use for chat
+Builder for a new run: {name}	Builder for a new run: {name}
+No builder available for a new run.	No builder available for a new run.
+Builds aren't counted while this record can't be read.	Builds aren't counted while this record can't be read.
+Set it aside and count again	Set it aside and count again
+Moves usage.json aside as usage.unreadable.json in the project folder and starts a new record. Builds from now on are counted; earlier ones aren't included.	Moves usage.json aside as usage.unreadable.json in the project folder and starts a new record. Builds from now on are counted; earlier ones aren't included.
+Count the usage again	Count the usage again
+Set aside as usage.unreadable.json. Builds are counted again from now.	Set aside as usage.unreadable.json. Builds are counted again from now.
+Couldn't set the usage record aside.	Couldn't set the usage record aside.
+at least {n}	at least {n}
+Counted again since an unreadable usage record was set aside (usage.unreadable.json): earlier builds aren't included.	Counted again since an unreadable usage record was set aside (usage.unreadable.json): earlier builds aren't included.
+Count a project's usage again	Count a project's usage again
+A newer version of Ghidra is available.	A newer version of Ghidra is available.
+Needs a newer Java	Needs a newer Java
+Install incomplete	Install incomplete
+Unsupported version	Unsupported version
+Get Ghidra {version}	Get Ghidra {version}
+Ghidra's install is incomplete.	Ghidra's install is incomplete.
+An older Ghidra is installed and still works. Craft Anything can bring Ghidra {version} and the Java runtime it needs (about {mb} MB) in beside it, in its own folder. Nothing else on your computer changes.	An older Ghidra is installed and still works. Craft Anything can bring Ghidra {version} and the Java runtime it needs (about {mb} MB) in beside it, in its own folder. Nothing else on your computer changes.
+Your reply to ‘{question}’ is saved, but its delivery isn't confirmed: {reply}	Your reply to ‘{question}’ is saved, but its delivery isn't confirmed: {reply}
+Retry these words while the question is still waiting. If it has ended, keep them for your next message.	Retry these words while the question is still waiting. If it has ended, keep them for your next message.
+Delivery status couldn't be confirmed: {reason}	Delivery status couldn't be confirmed: {reason}
+Send the answer	Send the answer
+Read the conversation	Read the conversation
+Reading the conversation	Reading the conversation
+Sending your answer…	Sending your answer…
+UI scale	UI scale
+UI scale percentage	UI scale percentage
+Reset UI scale	Reset UI scale
+{name} can't be attached: a message takes videos up to 100 MB.	{name} can't be attached: a message takes videos up to 100 MB.
+Attach pictures or videos	Attach pictures or videos
+Pictures and videos	Pictures and videos
+Videos	Videos
+Attach pictures or videos (or drop them here; paste pictures)	Attach pictures or videos (or drop them here; paste pictures)
+The builder gets videos as files, not as pictures of their frames.	The builder gets videos as files, not as pictures of their frames.
+(1 video attached)	(1 video attached)
+({n} videos attached)	({n} videos attached)
+(1 picture and 1 video attached)	(1 picture and 1 video attached)
+({n} pictures and 1 video attached)	({n} pictures and 1 video attached)
+(1 picture and {n} videos attached)	(1 picture and {n} videos attached)
+({p} pictures and {v} videos attached)	({p} pictures and {v} videos attached)
+Copy this entry	Copy this entry
+Longer than shown here: Copy takes all of it.	Longer than shown here: Copy takes all of it.
+Nothing here with these filters.	Nothing here with these filters.
+Nothing recorded yet	Nothing recorded yet
+Show the Raw tab	Show the Raw tab
+What an AI is sent and sends back shows here as it happens: messages, tool calls with their JSON, tool results and summaries. Secrets are hidden. It stays on this computer.	What an AI is sent and sends back shows here as it happens: messages, tool calls with their JSON, tool results and summaries. Secrets are hidden. It stays on this computer.
+cut to fit	cut to fit
+failed	failed
+showing the newest {n}	showing the newest {n}
+streaming	streaming
+succeeded	succeeded
+{n} entries, {kb} KB kept	{n} entries, {kb} KB kept
+{n} older ones let go	{n} older ones let go
+Free models have their own daily request limits and can be busy.	Free models have their own daily request limits and can be busy.
+This model can't call tools, so builds ask it in plain text, which works less well.	This model can't call tools, so builds ask it in plain text, which works less well.
+Its context window is only {tokens} tokens, so long builds may not fit.	Its context window is only {tokens} tokens, so long builds may not fit.
+{n} models found, {free} free	{n} models found, {free} free
+free	free
+no tools	no tools
+Coding agents	Coding agents
+Many sign in with your own subscription, so no key is needed.	Many sign in with your own subscription, so no key is needed.
+An API key, billed per use, or a model server such as llama.cpp.	An API key, billed per use, or a model server such as llama.cpp.
+Nothing can build yet: install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once (many sign in with your own subscription, so no API key is needed), or add an API key below.	Nothing can build yet: install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once (many sign in with your own subscription, so no API key is needed), or add an API key below.
+Install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once, then press Look again. Many sign in with your own subscription, so no API key is needed. Or add any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	Install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once, then press Look again. Many sign in with your own subscription, so no API key is needed. Or add any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.
+Building needs a coding agent on this computer (Claude Code, Codex or Gemini CLI: install one and sign in to it once in its own window). Many sign in with your own subscription, so no API key is needed. Or add an AI with an API key. Craft Anything never sees your account.	Building needs a coding agent on this computer (Claude Code, Codex or Gemini CLI: install one and sign in to it once in its own window). Many sign in with your own subscription, so no API key is needed. Or add an AI with an API key. Craft Anything never sees your account.
+Nothing found yet. We look for coding agents (Claude Code, Codex, Gemini CLI: many need no API key once you sign in), API keys and local model servers (llama.cpp, LM Studio). One on another port or computer can be added on the Custom endpoint tab.	Nothing found yet. We look for coding agents (Claude Code, Codex, Gemini CLI: many need no API key once you sign in), API keys and local model servers (llama.cpp, LM Studio). One on another port or computer can be added on the Custom endpoint tab.
+Subscription sign-in	Subscription sign-in
+Your own server	Your own server
+The app's own sign-in	The app's own sign-in
+Uses your plan's limits; requests aren't billed to an API key.	Uses your plan's limits; requests aren't billed to an API key.
+Each request is billed to the key's account.	Each request is billed to the key's account.
+Runs on a server you control; no account is billed.	Runs on a server you control; no account is billed.
+Uses whatever the app is signed in with: a plan or a key. Check it to find out which.	Uses whatever the app is signed in with: a plan or a key. Check it to find out which.
+Account: {account}	Account: {account}
+Saved findings by kind	Saved findings by kind
+No saved findings yet	No saved findings yet
+What tools find is saved here; nothing runs again to show it.	What tools find is saved here; nothing runs again to show it.
+Ask about this	Ask about this
+Attached: {what}	Attached: {what}
+Remove the attachment	Remove the attachment
+Extracted by	Extracted by
+No separate AI	No separate AI
+The builder takes what it needs itself.	The builder takes what it needs itself.
+After the study, this AI takes the game's own files out for the builder. For everything you make, like Extracts in Settings → AI.	After the study, this AI takes the game's own files out for the builder. For everything you make, like Extracts in Settings → AI.
+unknown version	unknown version
+the folder set in Settings → Engines	the folder set in Settings → Engines
+the engine store	the engine store
+a standard install folder	a standard install folder
+an unpacked copy	an unpacked copy
+Ghidra {version}: {path}, from {source}.	Ghidra {version}: {path}, from {source}.
+Some searches didn't finish, so something may be missing: {searches}.	Some searches didn't finish, so something may be missing: {searches}.
+coding agents other than OpenCode	coding agents other than OpenCode
+the server at {address}	the server at {address}
+Show AI requests	Show AI requests
+{backend} · {n} req/min	{backend} · {n} req/min
+AI without a name	AI without a name
+AI requests	AI requests
+Requests from this window to API backends. Other apps and other Craft Anything processes aren't included.	Requests from this window to API backends. Other apps and other Craft Anything processes aren't included.
+request spacing: at most {n} per minute	request spacing: at most {n} per minute
+No request is finished yet.	No request is finished yet.
+Model reply	Model reply
+Summary	Summary
+Model list	Model list
+Context size lookup	Context size lookup
+Connection test	Connection test
+retry	retry
+{n} s	{n} s
+unknown	unknown
+none	none
+Held {held} · first data {data} · first text {text} · total {total}	Held {held} · first data {data} · first text {text} · total {total}
+Success	Success
+Stopped	Stopped
+HTTP 429: the service refused the request. The cause can be your request rate or high demand.	HTTP 429: the service refused the request. The cause can be your request rate or high demand.
+{result} (HTTP {status})	{result} (HTTP {status})
+Error	Error
+Tokens: {input} in, {output} out	Tokens: {input} in, {output} out
+Retry time from the service: {n} s	Retry time from the service: {n} s
+held {n} s	held {n} s
+429, retry in {n} s	429, retry in {n} s
+retry in {n} s	retry in {n} s
+no reply {n} s	no reply {n} s
+{backend}: HTTP 429. Craft Anything will send the request again.	{backend}: HTTP 429. Craft Anything will send the request again.
+{backend}: Craft Anything will send the request again.	{backend}: Craft Anything will send the request again.
+{backend}: new HTTP 429 refusal of the request sent at {time}	{backend}: new HTTP 429 refusal of the request sent at {time}
+Waiting for your answer: {what}	Waiting for your answer: {what}
+What does this text say?	What does this text say?
+What is this file for?	What is this file for?
+A text file (notes, source code or settings)	A text file (notes, source code or settings)
+Anthropic (Claude API)	Anthropic (Claude API)
+OpenAI	OpenAI
+Gemini (Google AI Studio)	Gemini (Google AI Studio)
+Local / OpenAI-compatible server	Local / OpenAI-compatible server
+Agent app (command line)	Agent app (command line)
+Saved findings	Saved findings
+Raw	Raw
+Messages	Messages
+Tool calls	Tool calls
+Results	Results
+Sent	Sent
+Received	Received
+Tool call	Tool call
+Tool result	Tool result
+Note	Note
+Undo	Undo
+Redo	Redo
+Cut	Cut
+Copy	Copy
+Paste	Paste
+Select all	Select all
+Edit	Edit
+Raw agent stream	Raw agent stream
+Adds a Raw tab to the Advanced console: everything each AI is sent and sends back, as it happens, with secrets hidden. It's kept in memory on this computer and never sent anywhere.	Adds a Raw tab to the Advanced console: everything each AI is sent and sends back, as it happens, with secrets hidden. It's kept in memory on this computer and never sent anywhere.
+Add with key	Add with key
+Accessibility floor	Accessibility floor
+Websites: every page must give its controls a name, its pictures an alt attribute and say its language, even where the original doesn't. A floor, not an accessibility audit.	Websites: every page must give its controls a name, its pictures an alt attribute and say its language, even where the original doesn't. A floor, not an accessibility audit.
+Build: {name}	Build: {name}
+Minimal	Minimal
+Xhigh	Xhigh
+Max	Max
+An Unreal Engine Linux installation with its bundled Clang C++ toolchain.	An Unreal Engine Linux installation with its bundled Clang C++ toolchain.
+{why}. Until that's fixed, Craft Anything uses its default settings and won't save over it.	{why}. Until that's fixed, Craft Anything uses its default settings and won't save over it.
+Found {var} in your environment	Found {var} in your environment
+Found {name} at {path}	Found {name} at {path}
+Found {name} running at {address}	Found {name} running at {address}
+Found {name} running with 1 model	Found {name} running with 1 model
+Found {name} running with {n} models	Found {name} running with {n} models
+Gemini: paste a free key from Google AI Studio (aistudio.google.com/api-keys)	Gemini: paste a free key from Google AI Studio (aistudio.google.com/api-keys)
+OpenRouter: paste your key (it starts with sk-or-), then choose any model it offers	OpenRouter: paste your key (it starts with sk-or-), then choose any model it offers
+OpenCode Go, with its key in your environment	OpenCode Go, with its key in your environment
+SSH host {host} from ~/.ssh/config (adding it checks that {label} is installed there)	SSH host {host} from ~/.ssh/config (adding it checks that {label} is installed there)
+default	default
+minimal	minimal
+low	low
+medium	medium
+high	high
+xhigh	xhigh
+max	max
+Decompiled	Decompiled
+Other	Other
+{agent} hasn't reported its plan's usage limits, so they can't be shown.	{agent} hasn't reported its plan's usage limits, so they can't be shown.
+Reported by {agent} {ago} ago.	Reported by {agent} {ago} ago.
+5-hour limit	5-hour limit
+Weekly limit	Weekly limit
+Weekly limit (Opus)	Weekly limit (Opus)
+Weekly limit (Sonnet)	Weekly limit (Sonnet)
+Extra usage	Extra usage
+Limit ({id})	Limit ({id})
+Used up	Used up
+{n}% used	{n}% used
+Near the limit	Near the limit
+Within the limit	Within the limit
+{used}, resets in {when}	{used}, resets in {when}
+{used} before it reset	{used} before it reset
+Resize the list	Resize the list
+Resize the side panel	Resize the side panel
+Resize the console	Resize the console
+Automatic (recommended)	Automatic (recommended)
+Takes effect the next time Craft Anything starts. Change this only if the window flickers, stays blank or keeps the processor busy while idle.	Takes effect the next time Craft Anything starts. Change this only if the window flickers, stays blank or keeps the processor busy while idle.
+{renderer} couldn't open the window, so it draws as Automatic would until you choose another one and start Craft Anything again.	{renderer} couldn't open the window, so it draws as Automatic would until you choose another one and start Craft Anything again.
+Your choice of {renderer} was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open.	Your choice of {renderer} was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open.
+The window couldn't open with {renderer}, the renderer chosen in Settings, so Craft Anything draws it as Automatic would until you choose another one in Settings › General and start Craft Anything again.	The window couldn't open with {renderer}, the renderer chosen in Settings, so Craft Anything draws it as Automatic would until you choose another one in Settings › General and start Craft Anything again.
+Your choice of {renderer} in Settings was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open. The window draws as Automatic would until that note can be saved.	Your choice of {renderer} in Settings was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open. The window draws as Automatic would until that note can be saved.
+Set a project's build spending limit	Set a project's build spending limit
+Build limits	Build limits
+Craft Anything doesn't run {builder}'s commands or set their time limit, so this limit doesn't reach them. A command that runs long is named in the build's feed.	Craft Anything doesn't run {builder}'s commands or set their time limit, so this limit doesn't reach them. A command that runs long is named in the build's feed.
+From Settings ({time})	From Settings ({time})
+No limit	No limit
+Set a project's command time limit	Set a project's command time limit
+Stop at a limit	Stop at a limit
+What API keys were billed isn't known: the usage record can't be read.	What API keys were billed isn't known: the usage record can't be read.
+{n} h	{n} h
+{n} min	{n} min
+{time}, from Settings	{time}, from Settings
+Billed to API keys so far: {amount}	Billed to API keys so far: {amount}
+If {builder} uses an API key, the spending it reports counts against this limit. It is checked between the builder's turns, so one turn may go over the limit; Claude Code also stops itself at what is left. Builds on a plan don't count.	If {builder} uses an API key, the spending it reports counts against this limit. It is checked between the builder's turns, so one turn may go over the limit; Claude Code also stops itself at what is left. Builds on a plan don't count.
+{builder} runs on another computer over SSH, where Craft Anything doesn't check whether it uses an API key, so this limit doesn't hold its builds.	{builder} runs on another computer over SSH, where Craft Anything doesn't check whether it uses an API key, so this limit doesn't hold its builds.
+Saving the last change…	Saving the last change…
+{builder} isn't billed to an API key, so its builds don't count against this limit.	{builder} isn't billed to an API key, so its builds don't count against this limit.
+{builder} runs on a server of your own, so its builds aren't billed and don't count against this limit.	{builder} runs on a server of your own, so its builds aren't billed and don't count against this limit.
+A build {builder} is already running keeps the limit it started with; a change here applies from the next build.	A build {builder} is already running keeps the limit it started with; a change here applies from the next build.
+Show the card	Show the card
+Craft Anything counts only builds it bills to an API key itself, so {builder}'s builds aren't counted against a spending limit.	Craft Anything counts only builds it bills to an API key itself, so {builder}'s builds aren't counted against a spending limit.
+{builder}'s builds count only when it uses an API key. Its spending is then checked between its turns, so one turn may go over the limit.	{builder}'s builds count only when it uses an API key. Its spending is then checked between its turns, so one turn may go over the limit.
+This answer's cost isn't in the project's usage:	This answer's cost isn't in the project's usage:
+Craft Anything {new} is available (you have {now}).	Craft Anything {new} is available (you have {now}).
+Get it	Get it
+Later	Later
+Check quietly	Check quietly
+When the app opens, check quietly for a newer Craft Anything and say so on Home. The check uses the ArtCraft release catalog or GitHub. These servers can see your public IP address and other connection metadata. No answer is fine.	When the app opens, check quietly for a newer Craft Anything and say so on Home. The check uses the ArtCraft release catalog or GitHub. These servers can see your public IP address and other connection metadata. No answer is fine.
+Craft Anything doesn't set the time limit of {builder}'s own commands, so this limit reaches only the ones it runs through Craft Anything. A command that runs long is named in the build's feed.	Craft Anything doesn't set the time limit of {builder}'s own commands, so this limit reaches only the ones it runs through Craft Anything. A command that runs long is named in the build's feed.
+LM Studio is installed, but its local server isn't running. Start the server in LM Studio, load a model, then press Detect.	LM Studio is installed, but its local server isn't running. Start the server in LM Studio, load a model, then press Detect.
+Model servers on this computer, such as llama.cpp, LM Studio or Ollama, are found only while they run. One on another port or computer can be added on the Custom endpoint tab.	Model servers on this computer, such as llama.cpp, LM Studio or Ollama, are found only while they run. One on another port or computer can be added on the Custom endpoint tab.
+Limits	Limits
+Limits on builds	Limits on builds
+They keep a builder's work in bounds. Change them any time in Settings → Builds.	They keep a builder's work in bounds. Change them any time in Settings → Builds.
+Command time limit	Command time limit
+The longest one of the builder's commands may run. A command that asks for no limit stops after 20 minutes, or at this limit if it is lower; it may ask for up to this.	The longest one of the builder's commands may run. A command that asks for no limit stops after 20 minutes, or at this limit if it is lower; it may ask for up to this.
+Spending limit for new projects	Spending limit for new projects
+A build stops and asks once API keys were billed this much for it. Each project keeps its own once created.	A build stops and asks once API keys were billed this much for it. Each project keeps its own once created.
+Spending limit	Spending limit
+A builder's command that asks for no time limit stops after 20 minutes, or this limit if it is lower; it may ask for up to this, at most 8 hours (480 minutes). New and existing projects use it unless the project sets its own.	A builder's command that asks for no time limit stops after 20 minutes, or this limit if it is lower; it may ask for up to this, at most 8 hours (480 minutes). New and existing projects use it unless the project sets its own.
+A build stops and asks once API keys were billed this much for it. Only builds billed to an API key count. A coding agent on an API key is checked between its turns, so one turn may go over; one run over SSH isn't checked. Each project keeps its own once created.	A build stops and asks once API keys were billed this much for it. Only builds billed to an API key count. A coding agent on an API key is checked between its turns, so one turn may go over; one run over SSH isn't checked. Each project keeps its own once created.
+Show the limits before a new project's first build	Show the limits before a new project's first build
+A card names the limits a new project will use, and its build starts when you pick Start. Off, the build's feed names them instead.	A card names the limits a new project will use, and its build starts when you pick Start. Off, the build's feed names them instead.
+Check for a new version	Check for a new version
+Draw the window with	Draw the window with
+DirectX 12	DirectX 12
+Windows' software renderer	Windows' software renderer
+Vulkan	Vulkan
+OpenGL	OpenGL
+min	min
+project build	project build
+console AI	console AI

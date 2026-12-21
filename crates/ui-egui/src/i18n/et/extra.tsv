@@ -1,0 +1,309 @@
+# Keys added for the Estonian UI build. Other catalogs keep the English fallback until
+# a native speaker translates them.
+Open in its own window	Ava oma aknas
+Copy these lines	Kopeeri need read
+Wrap long lines	Murra pikad read ümber
+Drag to change the height	Lohista kõrguse muutmiseks
+{name}: build activity	{name}: ehitustegevus
+{name} is turned off. Turn it on or choose another AI.	{name} on välja lülitatud. Lülita see sisse või vali teine AI.
+Choose another AI	Vali teine AI
+Requests per minute	Päringuid minutis
+Set request rate	Määra päringute sagedus
+Set to 0 for no limit.	Piirangu puudumiseks määra 0.
+Enter a whole number, or 0 for no limit.	Sisesta täisarv või 0 piirangu puudumiseks.
+Builder's tools	Ehitaja tööriistad
+Auto: building tools only below a 64k window, every tool from there.	Automaatne: ehitamise tööriistad ainult alla 64k kontekstiaknaga, sealt edasi kõik tööriistad.
+Auto: every tool, as this AI is a paid service.	Automaatne: kõik tööriistad, kuna see AI on tasuline teenus.
+Change a builder's tools	Muuda ehitaja tööriistu
+That folder's name has characters Craft Anything can't read. Pick another folder.	Selle kausta nimes on märgid, mida Craft Anything ei suuda lugeda. Vali teine kaust.
+Does the site show more once you're signed in?	Kas sait näitab sisse logides rohkem?
+Sign in to this site	Logi sellesse saiti sisse
+A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied.	Avaneb brauseriaken: logi seal ise sisse ja sulge see siis. Craft Anything ei näe kunagi sinu parooli. Sisselogimine hoitakse selles arvutis ja seda kasutatakse selle saidi uurimisel.
+Sign in in the browser window that opened, then close it.	Logi avanenud brauseriaknas sisse ja sulge see siis.
+Stop waiting	Lõpeta ootamine
+Finish signing in to the site first.	Lõpeta esmalt saidile sisselogimine.
+Couldn't sign in to the site.	Saidile ei õnnestunud sisse logida.
+The sign-in window was closed. Studies of this site will use what it saved.	Sisselogimisaken suleti. Selle saidi uuringud kasutavad seda, mis oli salvestatud.
+Your sign-in was saved, but the site still asks you to sign in. Sign in again and choose "remember me" if the site offers it.	Sinu sisselogimine salvestati, kuid sait küsib endiselt sisselogimist. Logi uuesti sisse ja vali „remember me“, kui sait seda pakub.
+Your sign-in was saved, but opening the site again to check it didn't work.	Sinu sisselogimine salvestati, kuid saidi uuesti avamine kontrollimiseks ei õnnestunud.
+The sign-in window was open too long, so it was closed. What it had saved is kept.	Sisselogimisaken oli liiga kaua lahti, seega see suleti. Salvestatu jäi alles.
+Stopped waiting for the sign-in window. What it had saved is kept.	Sisselogimisakna ootamine lõpetati. Salvestatu jäi alles.
+Stopped the sign-in.	Sisselogimine lõpetati.
+From your request:	Sinu palvest:
+A sign-in is saved for this site, and studies of it use it.	Sellele saidile on sisselogimine salvestatud ja selle uuringud kasutavad seda.
+The window opens with the saved sign-in; what you leave when you close it replaces it. To use another account, sign out on the site there first.	Aken avaneb salvestatud sisselogimisega; see, millega sa selle sulgedes lahkud, asendab selle. Teise konto kasutamiseks logi seal saidil esmalt välja.
+Forget the saved sign-in	Unusta salvestatud sisselogimine
+Studies of this site start signed out again.	Selle saidi uuringud algavad taas välja logitult.
+Forgot the saved sign-in. Studies of this site start signed out again.	Salvestatud sisselogimine unustati. Selle saidi uuringud algavad taas välja logitult.
+No sign-in was saved, so there was nothing to forget.	Sisselogimist polnud salvestatud, seega polnud midagi unustada.
+Couldn't forget the sign-in.	Sisselogimist ei õnnestunud unustada.
+Wait until the new project is made.	Oota, kuni uus projekt on loodud.
+This project's usage record couldn't be read, so what its builds spent isn't known.	Selle projekti kasutuskirjet ei õnnestunud lugeda, seega pole teada, kui palju selle ehitused kulutasid.
+Arguments in square brackets must be a list of quoted words, like ["--port", "8080"]. Or leave out the brackets and separate them with spaces.	Nurksulgudes argumendid peavad olema jutumärkidega sõnade loend, näiteks ["--port", "8080"]. Või jäta sulud välja ja eralda need tühikutega.
+Search project files	Otsi projektifaile
+Starts it and reads its tools, without adding it.	Käivitab selle ja loeb selle tööriistad, lisamata seda.
+Test a plugin	Testi pluginat
+It answered, with no tools.	See vastas ilma tööriistadeta.
+It answered with {n} tools: {names}.	See vastas {n} tööriistaga: {names}.
+The plugin's test failed.	Plugina test ebaõnnestus.
+This run used {tokens}, {cost}.	See käivitus kasutas {tokens}, {cost}.
+This run used {tokens}. Its cost isn't known: not every turn reported its own.	See käivitus kasutas {tokens}. Selle kulu pole teada: iga voor ei teatanud oma kulu.
+This run's builder didn't report how many tokens it used.	Selle käivituse ehitaja ei teatanud, kui palju tokeneid see kasutas.
+Take a sound out of an Unreal game	Võta Unreali mängust heli välja
+Hold to the floor	Hoia alampiiri
+{program} (or its path on {host})	{program} (või selle tee masinas {host})
+Chat AI	Vestlus-AI
+Use for chat	Kasuta vestluseks
+Builder for a new run: {name}	Uue käivituse ehitaja: {name}
+No builder available for a new run.	Uue käivituse jaoks pole ehitajat saadaval.
+Builds aren't counted while this record can't be read.	Ehitusi ei loendata, kuni seda kirjet ei saa lugeda.
+Set it aside and count again	Pane see kõrvale ja loenda uuesti
+Moves usage.json aside as usage.unreadable.json in the project folder and starts a new record. Builds from now on are counted; earlier ones aren't included.	Liigutab usage.json projekti kaustas nimeks usage.unreadable.json ja alustab uut kirjet. Edaspidised ehitused loendatakse; varasemad ei kuulu hulka.
+Count the usage again	Loenda kasutus uuesti
+Set aside as usage.unreadable.json. Builds are counted again from now.	Kõrvale pandud nimega usage.unreadable.json. Ehitused loendatakse nüüdsest uuesti.
+Couldn't set the usage record aside.	Kasutuskirjet ei õnnestunud kõrvale panna.
+at least {n}	vähemalt {n}
+Counted again since an unreadable usage record was set aside (usage.unreadable.json): earlier builds aren't included.	Loendatud uuesti, kuna loetamatu kasutuskirje pandi kõrvale (usage.unreadable.json): varasemad ehitused ei kuulu hulka.
+Count a project's usage again	Loenda projekti kasutus uuesti
+A newer version of Ghidra is available.	Ghidra uuem versioon on saadaval.
+Needs a newer Java	Vajab uuemat Javat
+Install incomplete	Paigaldus lõpetamata
+Unsupported version	Toetamata versioon
+Get Ghidra {version}	Hangi Ghidra {version}
+Ghidra's install is incomplete.	Ghidra paigaldus on lõpetamata.
+An older Ghidra is installed and still works. Craft Anything can bring Ghidra {version} and the Java runtime it needs (about {mb} MB) in beside it, in its own folder. Nothing else on your computer changes.	Vanem Ghidra on paigaldatud ja töötab endiselt. Craft Anything saab selle kõrvale eraldi kausta tuua Ghidra {version} ja selle vajaliku Java käituskeskkonna (umbes {mb} MB). Midagi muud sinu arvutis ei muutu.
+Your reply to ‘{question}’ is saved, but its delivery isn't confirmed: {reply}	Sinu vastus küsimusele „{question}“ on salvestatud, kuid selle kohaletoimetamine pole kinnitatud: {reply}
+Retry these words while the question is still waiting. If it has ended, keep them for your next message.	Saada need sõnad uuesti, kuni küsimus veel ootab. Kui see on lõppenud, jäta need järgmiseks sõnumiks.
+Delivery status couldn't be confirmed: {reason}	Kohaletoimetamise olekut ei õnnestunud kinnitada: {reason}
+Send the answer	Saada vastus
+Read the conversation	Loe vestlust
+Reading the conversation	Vestluse lugemine
+Sending your answer…	Sinu vastuse saatmine…
+UI scale	Liidese skaala
+UI scale percentage	Liidese skaala protsent
+Reset UI scale	Lähtesta liidese skaala
+{name} can't be attached: a message takes videos up to 100 MB.	{name} ei saa manustada: sõnum võtab videoid kuni 100 MB.
+Attach pictures or videos	Lisa pilte või videoid
+Pictures and videos	Pildid ja videod
+Videos	Videod
+Attach pictures or videos (or drop them here; paste pictures)	Lisa pilte või videoid (või lohista need siia; kleebi pilte)
+The builder gets videos as files, not as pictures of their frames.	Ehitaja saab videod failidena, mitte nende kaadritest tehtud piltidena.
+(1 video attached)	(1 video lisatud)
+({n} videos attached)	({n} videot lisatud)
+(1 picture and 1 video attached)	(1 pilt ja 1 video lisatud)
+({n} pictures and 1 video attached)	({n} pilti ja 1 video lisatud)
+(1 picture and {n} videos attached)	(1 pilt ja {n} videot lisatud)
+({p} pictures and {v} videos attached)	({p} pilti ja {v} videot lisatud)
+Copy this entry	Kopeeri see kirje
+Longer than shown here: Copy takes all of it.	Pikem kui siin näidatud: Kopeeri võtab kogu teksti.
+Nothing here with these filters.	Nende filtritega pole siin midagi.
+Nothing recorded yet	Veel pole midagi salvestatud
+Show the Raw tab	Näita töötlemata vahekaarti
+What an AI is sent and sends back shows here as it happens: messages, tool calls with their JSON, tool results and summaries. Secrets are hidden. It stays on this computer.	Siin näed toimimise ajal, mis AI-le saadetakse ja mis ta tagasi saadab: sõnumid, tööriistakutsed koos JSON-iga, tööriistade tulemused ja kokkuvõtted. Saladused on peidetud. See jääb sellesse arvutisse.
+cut to fit	kärbitud
+failed	ebaõnnestus
+showing the newest {n}	näitan uusimaid {n}
+streaming	voogesitus
+succeeded	õnnestus
+{n} entries, {kb} KB kept	{n} kirjet, {kb} KB alles
+{n} older ones let go	{n} vanemat kõrvaldatud
+Free models have their own daily request limits and can be busy.	Tasuta mudelitel on oma päevased päringupiirangud ja need võivad olla hõivatud.
+This model can't call tools, so builds ask it in plain text, which works less well.	See mudel ei saa tööriistu kutsuda, seega küsivad ehitused sellelt lihttekstina, mis töötab halvemini.
+Its context window is only {tokens} tokens, so long builds may not fit.	Selle kontekstiaken on ainult {tokens} tokenit, seega pikad ehitused ei pruugi mahtuda.
+{n} models found, {free} free	Leiti {n} mudelit, {free} tasuta
+free	tasuta
+no tools	tööriistadeta
+Coding agents	Programmeerimisagendid
+Many sign in with your own subscription, so no key is needed.	Paljud logivad sisse oma tellimusega, seega pole võtit vaja.
+An API key, billed per use, or a model server such as llama.cpp.	API võti, mida arvestatakse kasutuse järgi, või mudeliserver nagu llama.cpp.
+Nothing can build yet: install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once (many sign in with your own subscription, so no API key is needed), or add an API key below.	Veel ei saa miski ehitada: paigalda programmeerimisagent nagu Claude Code, Codex või Gemini CLI ja logi sellesse üks kord sisse (paljud logivad sisse oma tellimusega, seega pole API võtit vaja) või lisa allpool API võti.
+Install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once, then press Look again. Many sign in with your own subscription, so no API key is needed. Or add any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	Paigalda programmeerimisagent nagu Claude Code, Codex või Gemini CLI ja logi sellesse üks kord sisse, seejärel vajuta „Vaata uuesti“. Paljud logivad sisse oma tellimusega, seega pole API võtit vaja. Või lisa mis tahes mootor, mis räägib OpenAI API-t, näiteks llama.cpp, või majutatud teenus oma võtmega.
+Building needs a coding agent on this computer (Claude Code, Codex or Gemini CLI: install one and sign in to it once in its own window). Many sign in with your own subscription, so no API key is needed. Or add an AI with an API key. Craft Anything never sees your account.	Ehitamiseks on selles arvutis vaja programmeerimisagenti (Claude Code, Codex või Gemini CLI: paigalda üks ja logi oma aknas üks kord sisse). Paljud logivad sisse oma tellimusega, seega pole API võtit vaja. Või lisa AI API võtmega. Craft Anything ei näe kunagi sinu kontot.
+Nothing found yet. We look for coding agents (Claude Code, Codex, Gemini CLI: many need no API key once you sign in), API keys and local model servers (llama.cpp, LM Studio). One on another port or computer can be added on the Custom endpoint tab.	Veel ei leitud midagi. Otsime programmeerimisagente (Claude Code, Codex, Gemini CLI: paljud ei vaja pärast sisselogimist API võtit), API võtmeid ja kohalikke mudeliservereid (llama.cpp, LM Studio). Teise pordi või arvuti oma saab lisada vahekaardil Oma otspunkt.
+Subscription sign-in	Tellimuse sisselogimine
+Your own server	Sinu oma server
+The app's own sign-in	Rakenduse oma sisselogimine
+Uses your plan's limits; requests aren't billed to an API key.	Kasutab sinu plaani piiranguid; päringuid ei arvestata API võtme arvele.
+Each request is billed to the key's account.	Iga päring arvestatakse võtme kontole.
+Runs on a server you control; no account is billed.	Töötab sinu kontrolli all olevas serveris; ühelegi kontole ei arvestata.
+Uses whatever the app is signed in with: a plan or a key. Check it to find out which.	Kasutab seda, millega rakendus on sisse logitud: plaani või võtit. Kontrollimiseks vaata, milline see on.
+Account: {account}	Konto: {account}
+Saved findings by kind	Salvestatud leiud liigi järgi
+No saved findings yet	Salvestatud leide veel pole
+What tools find is saved here; nothing runs again to show it.	Siia salvestatakse see, mida tööriistad leiavad; näitamiseks ei käivitata midagi uuesti.
+Ask about this	Küsi selle kohta
+Attached: {what}	Lisatud: {what}
+Remove the attachment	Eemalda manus
+Extracted by	Välja võtab
+No separate AI	Eraldi AI-d pole
+The builder takes what it needs itself.	Ehitaja võtab vajaliku ise.
+After the study, this AI takes the game's own files out for the builder. For everything you make, like Extracts in Settings → AI.	Pärast uuringut võtab see AI ehitaja jaoks mängu enda failid välja. Kõige jaoks, mida lood, nagu Väljavõtted jaotises Seaded → AI.
+unknown version	teadmata versioon
+the folder set in Settings → Engines	jaotises Seaded → Mootorid määratud kaust
+the engine store	mootorite hoidla
+a standard install folder	tavaline paigalduskaust
+an unpacked copy	lahtipakitud koopia
+Ghidra {version}: {path}, from {source}.	Ghidra {version}: {path}, allikas: {source}.
+Some searches didn't finish, so something may be missing: {searches}.	Mõned otsingud ei lõppenud, seega võib midagi puudu olla: {searches}.
+coding agents other than OpenCode	programmeerimisagendid peale OpenCode'i
+the server at {address}	server aadressil {address}
+Show AI requests	Näita AI päringuid
+{backend} · {n} req/min	{backend} · {n} päringut/min
+AI without a name	Nimetu AI
+AI requests	AI päringud
+Requests from this window to API backends. Other apps and other Craft Anything processes aren't included.	Selle akna päringud API taustarakendustele. Muud rakendused ja teised Craft Anythingi protsessid ei kuulu hulka.
+request spacing: at most {n} per minute	päringute piirang: kõige rohkem {n} minutis
+No request is finished yet.	Ükski päring pole veel lõppenud.
+Model reply	Mudeli vastus
+Summary	Kokkuvõte
+Model list	Mudelite loend
+Context size lookup	Konteksti suuruse päring
+Connection test	Ühenduse test
+retry	kordus
+{n} s	{n} s
+unknown	teadmata
+none	puudub
+Held {held} · first data {data} · first text {text} · total {total}	Ootusaeg {held} · esimesed andmed {data} · esimene tekst {text} · kokku {total}
+Success	Õnnestus
+Stopped	Peatatud
+HTTP 429: the service refused the request. The cause can be your request rate or high demand.	HTTP 429: teenus keeldus päringust. Põhjuseks võib olla sinu päringute sagedus või suur nõudlus.
+{result} (HTTP {status})	{result} (HTTP {status})
+Error	Viga
+Tokens: {input} in, {output} out	Tokenid: {input} sisse, {output} välja
+Retry time from the service: {n} s	Teenuse määratud uuestiproovimise aeg: {n} s
+held {n} s	ootel {n} s
+429, retry in {n} s	429, uuesti {n} s pärast
+retry in {n} s	uuesti {n} s pärast
+no reply {n} s	vastust pole {n} s
+{backend}: HTTP 429. Craft Anything will send the request again.	{backend}: HTTP 429. Craft Anything saadab päringu uuesti.
+{backend}: Craft Anything will send the request again.	{backend}: Craft Anything saadab päringu uuesti.
+{backend}: new HTTP 429 refusal of the request sent at {time}	{backend}: uus HTTP 429 keeldumine päringule, mis saadeti {time}
+Waiting for your answer: {what}	Ootan sinu vastust: {what}
+What does this text say?	Mida see tekst ütleb?
+What is this file for?	Milleks see fail on?
+A text file (notes, source code or settings)	Tekstifail (märkmed, lähtekood või seaded)
+Anthropic (Claude API)	Anthropic (Claude API)
+OpenAI	OpenAI
+Gemini (Google AI Studio)	Gemini (Google AI Studio)
+Local / OpenAI-compatible server	Kohalik / OpenAI-ühilduv server
+Agent app (command line)	Agendirakendus (käsurida)
+Saved findings	Salvestatud leiud
+Raw	Töötlemata
+Messages	Sõnumid
+Tool calls	Tööriistakutsed
+Results	Tulemused
+Sent	Saadetud
+Received	Saadud
+Tool call	Tööriistakutse
+Tool result	Tööriista tulemus
+Note	Märkus
+Undo	Võta tagasi
+Redo	Tee uuesti
+Cut	Lõika
+Copy	Kopeeri
+Paste	Kleebi
+Select all	Vali kõik
+Edit	Redigeeri
+Raw agent stream	Agentide töötlemata voog
+Adds a Raw tab to the Advanced console: everything each AI is sent and sends back, as it happens, with secrets hidden. It's kept in memory on this computer and never sent anywhere.	Lisab täpsemas konsoolis töötlemata vahekaardi: kõik, mis iga AI-le saadetakse ja mis ta tagasi saadab, toimimise ajal, saladused peidetud. Seda hoitakse selles arvutis mälus ega saadeta kuhugi.
+Add with key	Lisa võtmega
+Accessibility floor	Ligipääsetavuse alampiir
+Websites: every page must give its controls a name, its pictures an alt attribute and say its language, even where the original doesn't. A floor, not an accessibility audit.	Veebisaidid: igal lehel peab olema juhtelementidel nimi, piltidel alt-atribuut ja märgitud keel ka siis, kui originaalil neid pole. See on alampiir, mitte ligipääsetavuse audit.
+Build: {name}	Ehitus: {name}
+Minimal	Minimaalne
+Xhigh	Väga kõrge
+Max	Maksimaalne
+An Unreal Engine Linux installation with its bundled Clang C++ toolchain.	Unreal Engine'i Linuxi paigaldus koos selle kaasas oleva Clang C++ tööriistakomplektiga.
+{why}. Until that's fixed, Craft Anything uses its default settings and won't save over it.	{why}. Kuni see on parandamata, kasutab Craft Anything vaikeseadeid ega salvesta selle üle.
+Found {var} in your environment	Keskkonnast leiti {var}
+Found {name} at {path}	Leiti {name}: {path}
+Found {name} running at {address}	Leiti {name}, töötab aadressil {address}
+Found {name} running with 1 model	Leiti {name}, töötab 1 mudeliga
+Found {name} running with {n} models	Leiti {name}, töötab {n} mudeliga
+Gemini: paste a free key from Google AI Studio (aistudio.google.com/api-keys)	Gemini: kleebi tasuta võti Google AI Studiost (aistudio.google.com/api-keys)
+OpenRouter: paste your key (it starts with sk-or-), then choose any model it offers	OpenRouter: kleebi oma võti (algab sk-or-), seejärel vali mõni selle pakutav mudel
+OpenCode Go, with its key in your environment	OpenCode Go, võti on sinu keskkonnas
+SSH host {host} from ~/.ssh/config (adding it checks that {label} is installed there)	SSH-host {host} failist ~/.ssh/config (lisamisel kontrollitakse, kas {label} on seal paigaldatud)
+default	vaikimisi
+minimal	minimaalne
+low	madal
+medium	keskmine
+high	kõrge
+xhigh	väga kõrge
+max	maksimaalne
+Decompiled	Dekompileeritud
+Other	Muu
+{agent} hasn't reported its plan's usage limits, so they can't be shown.	{agent} pole oma plaani kasutuspiirangutest teatanud, seega ei saa neid näidata.
+Reported by {agent} {ago} ago.	Teatas {agent} {ago} tagasi.
+5-hour limit	5 tunni piirang
+Weekly limit	Nädalapiirang
+Weekly limit (Opus)	Nädalapiirang (Opus)
+Weekly limit (Sonnet)	Nädalapiirang (Sonnet)
+Extra usage	Lisakasutus
+Limit ({id})	Piirang ({id})
+Used up	Otsas
+{n}% used	{n}% kasutatud
+Near the limit	Piirangu lähedal
+Within the limit	Piirangu piires
+{used}, resets in {when}	{used}, lähtestub {when} pärast
+{used} before it reset	{used} enne lähtestamist
+Resize the list	Muuda loendi suurust
+Resize the side panel	Muuda külgpaneeli suurust
+Resize the console	Muuda konsooli suurust
+Automatic (recommended)	Automaatne (soovitatud)
+Takes effect the next time Craft Anything starts. Change this only if the window flickers, stays blank or keeps the processor busy while idle.	Mõjub Craft Anythingi järgmisel käivitamisel. Muuda seda ainult siis, kui aken vilgub, jääb tühjaks või hoiab protsessorit jõudeolekus hõivatuna.
+{renderer} couldn't open the window, so it draws as Automatic would until you choose another one and start Craft Anything again.	{renderer} ei suutnud akent avada, seega joonistatakse aken nii, nagu Automaatne teeks, kuni valid teise võimaluse ja käivitad Craft Anythingi uuesti.
+Your choice of {renderer} was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open.	Sinu valik {renderer} jäeti sellel käivitamisel kõrvale: Craft Anything ei suutnud seadete kõrvale märkust salvestada, mida see vajab juhuks, kui aken ei avane.
+The window couldn't open with {renderer}, the renderer chosen in Settings, so Craft Anything draws it as Automatic would until you choose another one in Settings › General and start Craft Anything again.	Akent ei õnnestunud avada valikuga {renderer}, mis on seadetes valitud, seega joonistab Craft Anything selle nii, nagu Automaatne teeks, kuni valid jaotises Seaded › Üldine teise võimaluse ja käivitad Craft Anythingi uuesti.
+Your choice of {renderer} in Settings was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open. The window draws as Automatic would until that note can be saved.	Sinu valik {renderer} seadetes jäeti sellel käivitamisel kõrvale: Craft Anything ei suutnud seadete kõrvale märkust salvestada, mida see vajab juhuks, kui aken ei avane. Aken joonistatakse nii, nagu Automaatne teeks, kuni selle märkuse saab salvestada.
+Set a project's build spending limit	Määra projekti ehituse kulutuspiirang
+Build limits	Ehituse piirangud
+Craft Anything doesn't run {builder}'s commands or set their time limit, so this limit doesn't reach them. A command that runs long is named in the build's feed.	Craft Anything ei käivita {builder} käske ega sea neile ajapiirangut, seega see piirang neid ei puuduta. Pikk käsk nimetatakse ehituse voos.
+From Settings ({time})	Seadetest ({time})
+No limit	Piiranguta
+Set a project's command time limit	Määra projekti käsu ajapiirang
+Stop at a limit	Peatu piirangu juures
+What API keys were billed isn't known: the usage record can't be read.	Pole teada, mida API võtmetele arvestati: kasutuskirjet ei saa lugeda.
+{n} h	{n} h
+{n} min	{n} min
+{time}, from Settings	{time}, seadetest
+Billed to API keys so far: {amount}	API võtmetele seni arvestatud: {amount}
+If {builder} uses an API key, the spending it reports counts against this limit. It is checked between the builder's turns, so one turn may go over the limit; Claude Code also stops itself at what is left. Builds on a plan don't count.	Kui {builder} kasutab API võtit, arvestatakse selle teatatud kulutused selle piirangu vastu. Seda kontrollitakse ehitaja voorude vahel, seega üks voor võib piirangu ületada; Claude Code peatub ise ka selle juures, mis alles jääb. Plaaniga tehtud ehitused ei loe.
+{builder} runs on another computer over SSH, where Craft Anything doesn't check whether it uses an API key, so this limit doesn't hold its builds.	{builder} töötab SSH kaudu teises arvutis, kus Craft Anything ei kontrolli, kas see kasutab API võtit, seega see piirang selle ehitustele ei kehti.
+Saving the last change…	Viimase muudatuse salvestamine…
+{builder} isn't billed to an API key, so its builds don't count against this limit.	{builder} ei ole API võtme peal arvel, seega selle ehitused selle piirangu vastu ei loe.
+{builder} runs on a server of your own, so its builds aren't billed and don't count against this limit.	{builder} töötab sinu oma serveris, seega selle ehituste eest ei arvestata ja need ei loe selle piirangu vastu.
+A build {builder} is already running keeps the limit it started with; a change here applies from the next build.	Juba töötav {builder} ehitus jätkab alguses kehtinud piiranguga; muudatus siin mõjub järgmisest ehitusest.
+Show the card	Näita kaarti
+Craft Anything counts only builds it bills to an API key itself, so {builder}'s builds aren't counted against a spending limit.	Craft Anything arvestab ainult ehitustega, mille see ise API võtmele arvele paneb, seega {builder} ehitused ei loe kulutuspiirangu vastu.
+{builder}'s builds count only when it uses an API key. Its spending is then checked between its turns, so one turn may go over the limit.	{builder} ehitused loevad ainult siis, kui see kasutab API võtit. Siis kontrollitakse selle kulutusi voorude vahel, seega üks voor võib piirangu ületada.
+This answer's cost isn't in the project's usage:	Selle vastuse kulu ei ole projekti kasutuses:
+Craft Anything {new} is available (you have {now}).	Craft Anything {new} on saadaval (sinul on {now}).
+Get it	Hangi see
+Later	Hiljem
+Check quietly	Kontrolli vaikselt
+When the app opens, check quietly for a newer Craft Anything and say so on Home. The check uses the ArtCraft release catalog or GitHub. These servers can see your public IP address and other connection metadata. No answer is fine.	Kui rakendus avaneb, kontrolli vaikselt, kas on uuem Craft Anything, ja ütle sellest avalehel. Kontroll kasutab ArtCrafti väljalaske-kataloogi või GitHubi. Need serverid näevad sinu avalikku IP-aadressi ja muid ühenduse metaandmeid. Vastuse puudumine on okei.
+Craft Anything doesn't set the time limit of {builder}'s own commands, so this limit reaches only the ones it runs through Craft Anything. A command that runs long is named in the build's feed.	Craft Anything ei sea {builder} enda käskudele ajapiirangut, seega see piirang kehtib ainult käskudele, mida see käivitab Craft Anythingi kaudu. Pikk käsk nimetatakse ehituse voos.
+LM Studio is installed, but its local server isn't running. Start the server in LM Studio, load a model, then press Detect.	LM Studio on paigaldatud, kuid selle kohalik server ei tööta. Käivita LM Studios server, laadi mudel ja vajuta seejärel Tuvasta.
+Model servers on this computer, such as llama.cpp, LM Studio or Ollama, are found only while they run. One on another port or computer can be added on the Custom endpoint tab.	Selles arvutis olevad mudeliserverid, nagu llama.cpp, LM Studio või Ollama, leitakse ainult siis, kui need töötavad. Teise pordi või arvuti oma saab lisada vahekaardil Oma otspunkt.
+Limits	Piirangud
+Limits on builds	Ehituse piirangud
+They keep a builder's work in bounds. Change them any time in Settings → Builds.	Need hoiavad ehitaja töö piirides. Neid saab igal ajal muuta jaotises Seaded → Ehitused.
+Command time limit	Käsu ajapiirang
+The longest one of the builder's commands may run. A command that asks for no limit stops after 20 minutes, or at this limit if it is lower; it may ask for up to this.	Kõige pikem aeg, mille jooksul üks ehitaja käsk võib töötada. Käsk, mis ei küsi ajapiirangut, peatub 20 minuti pärast või selle piirangul, kui see on lühem; see võib küsida kuni seda piirangut.
+Spending limit for new projects	Uute projektide kulutuspiirang
+A build stops and asks once API keys were billed this much for it. Each project keeps its own once created.	Ehitus peatub ja küsib, kui API võtmetele on selle eest nii palju arvestatud. Iga projekt hoiab pärast loomist oma piirangut.
+Spending limit	Kulutuspiirang
+A builder's command that asks for no time limit stops after 20 minutes, or this limit if it is lower; it may ask for up to this, at most 8 hours (480 minutes). New and existing projects use it unless the project sets its own.	Ehitaja käsk, mis ei küsi ajapiirangut, peatub 20 minuti pärast või selle piirangu juures, kui see on lühem; see võib küsida kuni seda piirangut, kõige rohkem 8 tundi (480 minutit). Uued ja olemasolevad projektid kasutavad seda, kui projekt ei määra oma.
+A build stops and asks once API keys were billed this much for it. Only builds billed to an API key count. A coding agent on an API key is checked between its turns, so one turn may go over; one run over SSH isn't checked. Each project keeps its own once created.	Ehitus peatub ja küsib, kui API võtmetele on selle eest nii palju arvestatud. Loeb ainult API võtmele arvestatud ehitused. Programmeerimisagent API võtmega on kontrollitud voorude vahel, seega üks voor võib ületada; SSH kaudu käivitatud ehitust ei kontrollita. Iga projekt hoiab pärast loomist oma piirangut.
+Show the limits before a new project's first build	Näita piiranguid enne uue projekti esimest ehitust
+A card names the limits a new project will use, and its build starts when you pick Start. Off, the build's feed names them instead.	Kaart nimetab piirangud, mida uus projekt kasutab, ja selle ehitus algab, kui vajutad Start. Väljas: ehituse voog nimetab need selle asemel.
+Check for a new version	Otsi uut versiooni
+Draw the window with	Akna joonistamise viis
+DirectX 12	DirectX 12
+Windows' software renderer	Windowsi tarkvaraline renderdaja
+Vulkan	Vulkan
+OpenGL	OpenGL
+min	min
+project build	projekti ehitus
+console AI	vestlus-AI
