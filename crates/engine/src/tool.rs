@@ -328,9 +328,62 @@ impl ToolSpec {
     }
 }
 
+/// Replace boolean schema nodes with equivalent object schemas.
+///
+/// `serde_json::Value` fields are emitted by schemars as the boolean schema `true`, which is valid
+/// JSON Schema but rejected by some strict MCP hosts. Walking schema positions only (not values
+/// inside `enum`, `const`, `default` or `examples`) preserves the schema's semantics.
+fn normalize_boolean_schemas(schema: &mut Value) {
+    match schema {
+        Value::Bool(true) => *schema = Value::Object(Default::default()),
+        Value::Bool(false) => *schema = serde_json::json!({"not": {}}),
+        Value::Array(items) => {
+            for item in items {
+                normalize_boolean_schemas(item);
+            }
+        }
+        Value::Object(map) => {
+            for (key, child) in map.iter_mut() {
+                match key.as_str() {
+                    "properties" | "patternProperties" | "$defs" | "definitions" | "dependentSchemas" => {
+                        if let Value::Object(entries) = child {
+                            for entry in entries.values_mut() {
+                                normalize_boolean_schemas(entry);
+                            }
+                        }
+                    }
+                    "allOf" | "anyOf" | "oneOf" | "prefixItems" => {
+                        if let Value::Array(items) = child {
+                            for item in items {
+                                normalize_boolean_schemas(item);
+                            }
+                        }
+                    }
+                    "items" => {
+                        if let Value::Array(items) = child {
+                            for item in items {
+                                normalize_boolean_schemas(item);
+                            }
+                        } else {
+                            normalize_boolean_schemas(child);
+                        }
+                    }
+                    "additionalProperties" | "additionalItems" | "contains" | "propertyNames" | "not"
+                    | "if" | "then" | "else" | "unevaluatedItems" | "unevaluatedProperties"
+                    | "contentSchema" => normalize_boolean_schemas(child),
+                    _ => {}
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
 /// JSON Schema for a params type.
 pub fn schema_of<T: schemars::JsonSchema>() -> Value {
-    serde_json::to_value(schemars::schema_for!(T)).unwrap_or(Value::Null)
+    let mut schema = serde_json::to_value(schemars::schema_for!(T)).unwrap_or(Value::Null);
+    normalize_boolean_schemas(&mut schema);
+    schema
 }
 
 /// The schema of a tool that takes no params.
@@ -598,6 +651,32 @@ mod parameter_tests {
         question: String,
         #[serde(default)]
         probes: Vec<String>,
+    }
+
+    #[derive(schemars::JsonSchema)]
+    struct AnyJsonParams {
+        value: Value,
+    }
+
+    #[test]
+    fn boolean_schema_nodes_are_normalized_for_strict_hosts() {
+        let schema = schema_of::<AnyJsonParams>();
+        assert_eq!(schema["properties"]["value"], json!({}));
+
+        let mut raw = json!({
+            "properties": {"any": true, "never": false},
+            "allOf": [false],
+            "enum": [true, false],
+            "default": false,
+            "$defs": {"Nested": {"not": false}}
+        });
+        normalize_boolean_schemas(&mut raw);
+        assert_eq!(raw["properties"]["any"], json!({}));
+        assert_eq!(raw["properties"]["never"], json!({"not": {}}));
+        assert_eq!(raw["allOf"][0], json!({"not": {}}));
+        assert_eq!(raw["enum"], json!([true, false]));
+        assert_eq!(raw["default"], false);
+        assert_eq!(raw["$defs"]["Nested"]["not"], json!({"not": {}}));
     }
 
     #[test]
