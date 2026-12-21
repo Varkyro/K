@@ -1065,3 +1065,20 @@ pub fn signed_apk(tamper: bool) -> Vec<u8> {
     }
     apk
 }
+
+/// An APK signed only with a real JAR (v1) signature over AndroidManifest.xml, classes.dex and
+/// resources.arsc, then `extra` entries appended after signing (not listed in MANIFEST.MF). An
+/// extra entry may repeat a signed entry's name, giving the archive a duplicate entry.
+pub fn v1_signed_apk(extra: &[(&str, &[u8])]) -> Vec<u8> {
+    let manifest = manifest_axml();
+    let dex = notes_dex();
+    let arsc = resources_arsc();
+    let signed_entries: Vec<(&str, &[u8])> = vec![("AndroidManifest.xml", &manifest), ("classes.dex", &dex), ("resources.arsc", &arsc)];
+    let v1 = v1_files(&signed_entries);
+    let mut entries: Vec<(&str, &[u8])> = signed_entries.clone();
+    for (n, b) in &v1 {
+        entries.push((n.as_str(), b.as_slice()));
+    }
+    entries.extend_from_slice(extra);
+    zip_stored(&entries)
+}

@@ -431,8 +431,11 @@ fn android_package_show(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
         zip::read_entry(&pkg.input.bytes, e, 16 << 20).ok()
     };
     let manifest_mf = read_entry("META-INF/MANIFEST.MF");
+    let entry_names: Vec<&str> = z.entries.iter().map(|e| e.name.as_str()).collect();
     let mut v1 = Vec::new();
     let mut v1_any_valid = false;
+    // A v1 signature that checks out cryptographically but leaves entries uncovered (or repeated).
+    let mut v1_partial: Option<(usize, usize)> = None;
     for e in z.entries.iter().filter(|e| {
         let n = e.name.to_ascii_uppercase();
         n.starts_with("META-INF/") && !n.trim_start_matches("META-INF/").contains('/') && (n.ends_with(".RSA") || n.ends_with(".DSA") || n.ends_with(".EC"))
@@ -448,13 +451,20 @@ fn android_package_show(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
                 let sf = read_entry(&sf_name);
                 let pkcs7 = sf.as_deref().and_then(|sf| verify::verify_pkcs7_detached(sf, &b));
                 let integrity = match (&manifest_mf, &sf) {
-                    (Some(mf), Some(sf)) => Some(verify::verify_jar_integrity(mf, sf, &read_entry)),
+                    (Some(mf), Some(sf)) => Some(verify::verify_jar_archive(mf, sf, &entry_names, &read_entry)),
                     _ => None,
                 };
                 if pkcs7.as_ref().is_some_and(|p| p.signature_valid.is_valid())
-                    && integrity.as_ref().is_some_and(|i| i.manifest_digest_matches == Some(true) && i.files_mismatched == 0 && i.files_matched > 0)
+                    && let Some(i) = integrity.as_ref()
+                    && i.manifest_digest_matches == Some(true)
+                    && i.files_mismatched == 0
+                    && i.files_matched > 0
                 {
-                    v1_any_valid = true;
+                    if i.covers_archive() {
+                        v1_any_valid = true;
+                    } else if v1_partial.is_none() {
+                        v1_partial = Some((i.files_uncovered.unwrap_or(0), i.duplicate_entries.unwrap_or(0)));
+                    }
                 }
                 v1.push(json!({"file": e.name, "bytes": b.len(), "certificates": certs, "signature_file": sf_name, "pkcs7": pkcs7, "integrity": integrity}));
             }
@@ -520,12 +530,41 @@ fn android_package_show(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
     let res_files = z.entries.iter().filter(|e| e.name.starts_with("res/")).count();
     let has_arsc = z.entries.iter().any(|e| e.name == "resources.arsc");
     let m = manifest.clone().unwrap_or_default();
+    // What a cryptographically valid v1 signature leaves uncovered, in words, when nothing else verified.
+    let v1_gaps = v1_partial.filter(|_| !any_scheme_verified && !v1_any_valid).map(|(uncovered, duplicates)| {
+        let mut gaps = Vec::new();
+        if uncovered > 0 {
+            gaps.push(if uncovered == 1 {
+                "1 entry isn't covered by the signature".to_string()
+            } else {
+                format!("{uncovered} entries aren't covered by the signature")
+            });
+        }
+        if duplicates > 0 {
+            gaps.push(format!("{duplicates} entry name(s) appear more than once"));
+        }
+        gaps.join(" and ")
+    });
     let sig_desc = if schemes.is_empty() {
         "no signature found".to_string()
     } else {
-        let verified = any_scheme_verified || v1_any_valid;
-        format!("scheme {} ({})", schemes.join(", "), if verified { "cryptographically VERIFIED" } else { "present but NOT verified" })
+        let state = if any_scheme_verified || v1_any_valid {
+            "cryptographically VERIFIED".to_string()
+        } else if let Some(gaps) = &v1_gaps {
+            format!("v1 signature valid, but {gaps}; NOT verified")
+        } else {
+            "present but NOT verified".to_string()
+        };
+        format!("scheme {} ({state})", schemes.join(", "))
     };
+    if let Some(gaps) = &v1_gaps {
+        lims.push(Limitation::new(
+            "v1_partial_coverage",
+            format!(
+                "The v1 (JAR) signature is cryptographically valid and every digest it lists matches, but it doesn't vouch for the whole APK: {gaps}. Those entries could have been added or swapped after signing; signing.v1[].integrity names them (unlisted_names, duplicate_names)."
+            ),
+        ));
+    }
     let summary = format!(
         "{} ({}, version {}, SDK {}–{}): {} permissions, {} components ({} exported), {} DEX file(s), native code for {}; signed with {}.",
         m.package.as_deref().unwrap_or("unknown package"),
@@ -1518,6 +1557,56 @@ mod tests {
         let rb = &vb["result"];
         assert_eq!(rb["signing"]["signing_block"]["signers"][0]["verification"]["digest_matches"], false);
         assert_eq!(rb["signing"]["signing_block"]["signers"][0]["verification"]["verified"], false);
+    }
+
+    #[test]
+    fn v1_signature_is_verified_only_when_it_covers_every_entry() {
+        let e = Engine::new(crate::testing::session());
+        let show = |name: &str, bytes: Vec<u8>| call(&e, "android_package_show", json!({"path": craft_anything_testkit::temp_file(name, &bytes)}));
+        let has_partial_limitation = |v: &serde_json::Value| v["limitations"].as_array().unwrap().iter().any(|l| l["code"] == "v1_partial_coverage");
+
+        // Fully covered: every non-signature entry is listed and matches.
+        let full = show("v1-full.apk", fx::v1_signed_apk(&[]));
+        assert_eq!(full["result"]["signing"]["schemes"], json!(["v1"]));
+        let integrity = &full["result"]["signing"]["v1"][0]["integrity"];
+        assert_eq!(full["result"]["signing"]["v1"][0]["pkcs7"]["signature_valid"]["status"], "valid", "{integrity}");
+        assert_eq!(
+            (integrity["files_unlisted"].as_u64(), integrity["files_uncovered"].as_u64(), integrity["duplicate_entries"].as_u64()),
+            (Some(0), Some(0), Some(0))
+        );
+        assert!(full["summary"].as_str().unwrap().contains("cryptographically VERIFIED"), "{}", full["summary"]);
+        assert!(!has_partial_limitation(&full));
+
+        // One entry added after signing: valid signature, but not the whole archive.
+        let extra = show("v1-extra.apk", fx::v1_signed_apk(&[("assets/added.txt", b"added after signing")]));
+        let integrity = &extra["result"]["signing"]["v1"][0]["integrity"];
+        assert_eq!(extra["result"]["signing"]["v1"][0]["pkcs7"]["signature_valid"]["status"], "valid");
+        assert_eq!(integrity["manifest_digest_matches"], true);
+        assert_eq!(integrity["files_mismatched"], 0);
+        assert_eq!(integrity["files_unlisted"], 1, "{integrity}");
+        assert_eq!(integrity["files_uncovered"], 1);
+        assert_eq!(integrity["unlisted_names"], json!(["assets/added.txt"]));
+        let summary = extra["summary"].as_str().unwrap();
+        assert!(!summary.contains("VERIFIED"), "{summary}");
+        assert!(summary.contains("v1 signature valid, but 1 entry isn't covered by the signature; NOT verified"), "{summary}");
+        assert!(has_partial_limitation(&extra));
+
+        // An unsigned META-INF file that isn't a signature file must be listed too.
+        let meta = show("v1-meta.apk", fx::v1_signed_apk(&[("META-INF/services/x.Provider", b"x.Impl")]));
+        assert_eq!(meta["result"]["signing"]["v1"][0]["integrity"]["files_unlisted"], 1);
+        assert!(!meta["summary"].as_str().unwrap().contains("VERIFIED"), "{}", meta["summary"]);
+
+        // A second entry with a signed entry's name: the signed copy matches, but a reader may take the other.
+        let dup = show("v1-dup.apk", fx::v1_signed_apk(&[("classes.dex", b"swapped code")]));
+        let integrity = &dup["result"]["signing"]["v1"][0]["integrity"];
+        assert_eq!(integrity["files_mismatched"], 0, "{integrity}");
+        assert_eq!(integrity["files_unlisted"], 0);
+        assert_eq!(integrity["duplicate_entries"], 1);
+        assert_eq!(integrity["duplicate_names"], json!(["classes.dex"]));
+        let summary = dup["summary"].as_str().unwrap();
+        assert!(!summary.contains("VERIFIED"), "{summary}");
+        assert!(summary.contains("1 entry name(s) appear more than once"), "{summary}");
+        assert!(has_partial_limitation(&dup));
     }
 
     #[test]
