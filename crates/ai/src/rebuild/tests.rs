@@ -6301,7 +6301,7 @@ fn build_detach_and_api_chat_keep_build_investigations_isolated() {
 }
 
 /// Keeps what the crate logs, so a test can read it.
-struct CapturedLog(Mutex<Vec<String>>);
+pub(crate) struct CapturedLog(pub(crate) Mutex<Vec<String>>);
 
 impl log::Log for CapturedLog {
     fn enabled(&self, _: &log::Metadata) -> bool {
@@ -6316,9 +6316,9 @@ impl log::Log for CapturedLog {
     fn flush(&self) {}
 }
 
-/// The one log capture both log tests share, and a lock so they don't read each other's lines.
-static LOG: CapturedLog = CapturedLog(Mutex::new(Vec::new()));
-static LOG_TESTS: Mutex<()> = Mutex::new(());
+/// The one log capture the crate's log tests share, and a lock so they don't read each other's lines.
+pub(crate) static LOG: CapturedLog = CapturedLog(Mutex::new(Vec::new()));
+pub(crate) static LOG_TESTS: Mutex<()> = Mutex::new(());
 
 /// A filesystem failure is logged with a fixed description and the error kind only: neither the
 /// private path nor the raw error text reaches the log, and a missing path logs nothing.

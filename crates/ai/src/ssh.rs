@@ -125,15 +125,14 @@ fn hosts_from_file(path: &Path, base: &Path, depth: u32, parse: fn(&str) -> Vec<
     if depth > 4 {
         return Vec::new();
     }
-    let text = match std::fs::metadata(path) {
-        Ok(m) if m.len() <= 1024 * 1024 => match std::fs::read_to_string(path) {
-            Ok(text) => text,
-            Err(e) => {
-                log::warn!("Reading an SSH config file failed: {:?}", e.kind());
-                String::new()
-            }
-        },
-        _ => return Vec::new(),
+    let Some(meta) = crate::fsio::present(std::fs::metadata(path), "Reading an SSH config file's size") else {
+        return Vec::new();
+    };
+    if meta.len() > 1024 * 1024 {
+        return Vec::new();
+    }
+    let Some(text) = crate::fsio::present(std::fs::read_to_string(path), "Reading an SSH config file") else {
+        return Vec::new();
     };
     let mut out = parse(&text);
     for inc in includes(&text) {
@@ -303,6 +302,40 @@ mod tests {
         let cfg = "# c\nHost studio-mac gpu\n  HostName 10.0.0.2\nHost *\n  User x\nhost=lab !bad *.corp\nMatch host foo\nHost gpu\n";
         assert_eq!(parse_hosts(cfg), vec!["studio-mac", "gpu", "lab"]);
         assert_eq!(includes("Include config.d/*\ninclude a b\n"), vec!["config.d/*", "a", "b"]);
+    }
+
+    /// A missing config gives no hosts and logs nothing; a config that can't be checked for another
+    /// reason gives no hosts too, but says so in the log.
+    #[test]
+    fn missing_config_is_silent_and_other_failures_are_logged() {
+        use crate::rebuild::tests::{LOG, LOG_TESTS};
+        let _one_at_a_time = LOG_TESTS.lock().unwrap_or_else(|e| e.into_inner());
+        let _ = log::set_logger(&LOG);
+        log::set_max_level(log::LevelFilter::Trace);
+        let dir = tempfile::tempdir().unwrap();
+
+        LOG.0.lock().unwrap().clear();
+        assert!(hosts_from_file(&dir.path().join("config"), dir.path(), 0, parse_hosts).is_empty());
+        let logged = LOG.0.lock().unwrap().join("\n");
+        assert!(!logged.contains("SSH config"), "a missing config is silent: {logged}");
+
+        // A folder where a file is expected: no hosts, and the failed read is logged.
+        LOG.0.lock().unwrap().clear();
+        assert!(hosts_from_file(dir.path(), dir.path(), 0, parse_hosts).is_empty());
+        let logged = LOG.0.lock().unwrap().join("\n");
+        assert!(logged.contains("Reading an SSH config file failed"), "the failed read is logged: {logged}");
+
+        // A file where a folder is expected fails the size check with "not a directory" on Unix
+        // (Windows reports it as not found), which is logged instead of dropped.
+        #[cfg(unix)]
+        {
+            let file = dir.path().join("file");
+            std::fs::write(&file, b"Host a\n").unwrap();
+            LOG.0.lock().unwrap().clear();
+            assert!(hosts_from_file(&file.join("config"), dir.path(), 0, parse_hosts).is_empty());
+            let logged = LOG.0.lock().unwrap().join("\n");
+            assert!(logged.contains("Reading an SSH config file's size failed"), "the failed size check is logged: {logged}");
+        }
     }
 
     #[test]

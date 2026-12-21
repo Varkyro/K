@@ -62,7 +62,7 @@ pub mod stacks;
 pub mod stand_in;
 mod study;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 pub mod tools;
 
 use brief::*;
