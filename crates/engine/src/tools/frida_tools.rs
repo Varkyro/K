@@ -5,7 +5,9 @@
 //! process or holding a program it spawned paused, kept by a generated id for this run (at most
 //! 4 at a time). Its scripts live in one file the console loads; running or forgetting a script
 //! rewrites that file and reloads it, and each step ends at a marker the console echoes, so a call
-//! returns what that step printed. Ending a session exits the console: a spawned program is told
+//! returns what that step printed. A cancel or a timeout while waiting for a reload leaves the
+//! session and its target as they are, its scripts marked unconfirmed; only a console that has
+//! gone or broke mid-reload is ended. Ending a session exits the console: a spawned program is told
 //! to end with it (not confirmed), an attached process is detached. `frida_instrument_run` stays
 //! one bounded CLI run. Running a script executes foreign code, so `frida_script_run`,
 //! `frida_script_forget`, `frida_session_continue` and `frida_instrument_run` carry
@@ -77,7 +79,7 @@ pub fn specs() -> Vec<ToolSpec> {
         spec(
             "frida_script_run",
             "Run a Frida script",
-            "Load an instrumentation script into a live session and return what it printed (console.log and send) within wait_ms (default 1000). It stays loaded: its hooks keep firing, and frida_session_show returns what they print later. The session's scripts load together, so earlier ones run again. source_kind=inline with source, or source_kind=file with an absolute path. Executing a script runs foreign code, so this is consent-gated and changes the target.",
+            "Load an instrumentation script into a live session and return what it printed (console.log and send) within wait_ms (default 1000). It stays loaded: its hooks keep firing, and frida_session_show returns what they print later. The session's scripts load together, so earlier ones run again. source_kind=inline with source, or source_kind=file with an absolute path. A cancel, or the console not answering within 30 s, stops the wait but leaves the session and its target as they are (a spawned program isn't ended): the error says so, the script is listed, and frida_session_show reports scripts_confirmed=false (each listed script may or may not run) until a later run or forget is confirmed. Only a console that has gone or whose pipe broke during the reload is ended. Executing a script runs foreign code, so this is consent-gated and changes the target.",
             "Run a small instrumentation script against the app and collect what it reports.",
             Frida,
             foreign,
@@ -99,7 +101,7 @@ pub fn specs() -> Vec<ToolSpec> {
         spec(
             "frida_script_forget",
             "Unload a Frida script",
-            "Unload a script from a live session: the session's other scripts are reloaded without it, so its hooks stop and the others run again from their start. Executes foreign code, so this is consent-gated.",
+            "Unload a script from a live session: the session's other scripts are reloaded without it, so its hooks stop and the others run again from their start. A cancel, or the console not answering within 30 s, stops the wait but leaves the session and its target as they are (a spawned program isn't ended): the error says so, the script stays listed, and frida_session_show reports scripts_confirmed=false (it may still run) until a later run or forget is confirmed. Only a console that has gone or whose pipe broke during the reload is ended. Executes foreign code, so this is consent-gated.",
             "Stop a script you ran earlier; the session's other scripts run again.",
             Frida,
             foreign,
@@ -110,7 +112,7 @@ pub fn specs() -> Vec<ToolSpec> {
         spec(
             "frida_session_show",
             "Frida session status",
-            "Report a live session's state (whether its console is still running), its device and target, its scripts with what each printed when loaded, and new_output: what the console printed since the last look (at most 5000 lines a look; more_output says when more waits for the next one), such as hooks firing while the target runs.",
+            "Report a live session's state (whether its console is still running), its device and target, its scripts with what each printed when loaded, scripts_confirmed (false after a run or forget whose wait was cancelled or timed out, until a later one is confirmed), and new_output: what the console printed since the last look (at most 5000 lines a look; more_output says when more waits for the next one), such as hooks firing while the target runs.",
             "Check on an instrumentation session you started.",
             Frida,
             Effects::MUTATES_SESSION,
@@ -198,6 +200,9 @@ struct FridaSession {
     mode: Mode,
     state: State,
     scripts: Vec<ScriptRecord>,
+    /// Set when a reload's wait was cut short while its console ran: until a later reload is
+    /// confirmed, each listed script may or may not run (and none that isn't listed does).
+    unconfirmed: Option<Interruption>,
 }
 
 /// Most sessions open at once.
@@ -282,8 +287,7 @@ impl Drop for TempDir {
 
 /// A session's live console: the process, the pipe to it and what it printed.
 struct Live {
-    process: Mutex<RunningProcess>,
-    stdin: Mutex<Option<ChildStdin>>,
+    console: Box<dyn Console>,
     feed: Arc<Mutex<Feed>>,
     /// The folder holding the scripts file; removed when the console has gone, or when the
     /// session ends or is dropped.
@@ -294,6 +298,57 @@ struct Live {
     /// Held by a call that changes the session's scripts or state (run, forget, continue) from
     /// start to end, so two of them never interleave their writes, reloads and waits.
     op: Mutex<()>,
+    /// How long the console may take to answer a step ([`ANSWER`]; shorter in tests).
+    answer: Duration,
+}
+
+/// Why a line couldn't be written to the console.
+enum WriteFailed {
+    /// The pipe was let go already: the console is being or has been stopped.
+    Closed,
+    /// The write failed: the console is going away.
+    Broken,
+}
+
+/// A console's process and the pipe to it. Tests stand in for Frida's console through this,
+/// without starting a program.
+trait Console: Send + Sync {
+    /// Write `line` and a line break, flushed; `before` runs once the pipe is known to be there,
+    /// before anything is written.
+    fn write_line(&self, line: &str, before: &mut dyn FnMut()) -> Result<(), WriteFailed>;
+    /// Whether the console may still run. While another call is stopping it, it isn't confirmed
+    /// gone yet, so this says yes without waiting.
+    fn running(&self) -> bool;
+    /// Let go of the pipe and stop the console, and say whether it's confirmed stopped.
+    fn stop(&self) -> bool;
+}
+
+/// Frida's console: a process with its stdin a pipe we own.
+struct Piped {
+    process: Mutex<RunningProcess>,
+    stdin: Mutex<Option<ChildStdin>>,
+}
+
+impl Console for Piped {
+    fn write_line(&self, line: &str, before: &mut dyn FnMut()) -> Result<(), WriteFailed> {
+        let mut stdin = self.stdin.lock().unwrap_or_else(PoisonError::into_inner);
+        let pipe = stdin.as_mut().ok_or(WriteFailed::Closed)?;
+        before();
+        pipe.write_all(format!("{line}\n").as_bytes()).and_then(|()| pipe.flush()).map_err(|_| WriteFailed::Broken)
+    }
+
+    fn running(&self) -> bool {
+        match self.process.try_lock() {
+            Ok(mut p) => !p.is_finished(),
+            Err(std::sync::TryLockError::Poisoned(p)) => !p.into_inner().is_finished(),
+            Err(std::sync::TryLockError::WouldBlock) => true,
+        }
+    }
+
+    fn stop(&self) -> bool {
+        self.stdin.lock().unwrap_or_else(PoisonError::into_inner).take();
+        self.process.lock().unwrap_or_else(PoisonError::into_inner).close_and_wait(None, Duration::from_secs(3), Duration::from_secs(10))
+    }
 }
 
 /// How far the feed was returned to the caller: everything before `upto`, and the stretches
@@ -381,31 +436,26 @@ const LOADED: &str = "craft-loaded-";
 
 impl Live {
     fn send(&self, line: &str) -> Result<(), ToolError> {
-        let written = {
-            let mut stdin = self.stdin.lock().unwrap_or_else(PoisonError::into_inner);
-            let pipe = stdin.as_mut().ok_or_else(|| ended(&[]))?;
-            self.feed.lock().unwrap_or_else(PoisonError::into_inner).echoes.push_back(line.to_string());
-            pipe.write_all(format!("{line}\n").as_bytes()).and_then(|()| pipe.flush())
-        };
-        written.map_err(|_| {
-            // Frida's reason is the last thing it printed: let the output be read to its end.
-            let until = std::time::Instant::now() + Duration::from_secs(2);
-            while self.alive() && std::time::Instant::now() < until {
-                std::thread::sleep(Duration::from_millis(20));
+        let echo = || self.feed.lock().unwrap_or_else(PoisonError::into_inner).echoes.push_back(line.to_string());
+        match self.console.write_line(line, &mut { echo }) {
+            Ok(()) => Ok(()),
+            Err(WriteFailed::Closed) => Err(ended(&[])),
+            Err(WriteFailed::Broken) => {
+                // Frida's reason is the last thing it printed: let the output be read to its end.
+                let until = std::time::Instant::now() + Duration::from_secs(2);
+                while self.alive() && std::time::Instant::now() < until {
+                    std::thread::sleep(Duration::from_millis(20));
+                }
+                Err(ended(&self.tail()))
             }
-            ended(&self.tail())
-        })
+        }
     }
 
     /// Whether the console may still run. While another call is stopping it (it holds the
     /// process for as long as that takes), it isn't confirmed gone yet, so this says yes
     /// without waiting.
     fn alive(&self) -> bool {
-        match self.process.try_lock() {
-            Ok(mut p) => !p.is_finished(),
-            Err(std::sync::TryLockError::Poisoned(p)) => !p.into_inner().is_finished(),
-            Err(std::sync::TryLockError::WouldBlock) => true,
-        }
+        self.console.running()
     }
 
     /// Wait for the session's other changing calls, or give up when cancelled.
@@ -486,7 +536,7 @@ impl Live {
         let n = self.marks.fetch_add(1, Ordering::Relaxed);
         let mark = format!("craft-mark-{n}");
         self.send(&format!("'{mark}'"))?;
-        let until = std::time::Instant::now() + ANSWER;
+        let until = std::time::Instant::now() + self.answer;
         loop {
             {
                 let mut feed = self.feed.lock().unwrap_or_else(PoisonError::into_inner);
@@ -502,7 +552,7 @@ impl Live {
                 return Err(ended(&self.tail()));
             }
             if std::time::Instant::now() >= until {
-                return Err(ToolError::new(ErrorCode::TimedOut, "Frida's console didn't answer in time.")
+                return Err(ToolError::new(ErrorCode::TimedOut, format!("Frida's console didn't answer within {} s.", self.answer.as_secs()))
                     .with_remediation("The target may be stopped in a hook; check it with frida_session_show, or end the session."));
             }
             std::thread::sleep(Duration::from_millis(20));
@@ -520,8 +570,7 @@ impl Live {
                 std::thread::sleep(Duration::from_millis(20));
             }
         }
-        self.stdin.lock().unwrap_or_else(PoisonError::into_inner).take();
-        self.process.lock().unwrap_or_else(PoisonError::into_inner).close_and_wait(None, Duration::from_secs(3), Duration::from_secs(10))
+        self.console.stop()
     }
 }
 
@@ -920,13 +969,13 @@ fn frida_session_begin(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, T
     let mut process = frida.console(&selector, &attach, &dir.0.join("scripts.js"), sink)?;
     let stdin = process.take_stdin();
     let live = Arc::new(Live {
-        process: Mutex::new(process),
-        stdin: Mutex::new(stdin),
+        console: Box::new(Piped { process: Mutex::new(process), stdin: Mutex::new(stdin) }),
         feed,
         dir: Mutex::new(Some(dir)),
         marks: AtomicU64::new(0),
         shown: Mutex::new(Shown::default()),
         op: Mutex::new(()),
+        answer: ANSWER,
     });
     // The console answers once it has attached or spawned; the target's pid comes with it.
     let cancel = ctx.cancel.clone();
@@ -954,6 +1003,7 @@ fn frida_session_begin(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, T
         mode,
         state,
         scripts: Vec::new(),
+        unconfirmed: None,
     };
     {
         let mut guard = st.0.lock().unwrap_or_else(PoisonError::into_inner);
@@ -988,8 +1038,44 @@ enum Stage {
     NotSent,
     /// Frida refused the file: it runs none of it, not even the scripts it ran before.
     Rejected,
-    /// Sent and not confirmed either way: which scripts run isn't known.
+    /// Sent, and waiting for the console to confirm it stopped short (a cancel, or no answer in
+    /// time) while the console still ran. The file it was sent to load is the one on disk, so
+    /// once the console gets to it, it runs that file's scripts or, refusing it, none: nothing
+    /// the session doesn't list once the file's scripts are listed. The session and its target
+    /// are left as they are.
+    Interrupted(Interruption),
+    /// Sent and not confirmed either way, with the console gone or its pipe broken: which
+    /// scripts run isn't known.
     Unknown,
+}
+
+/// What stopped the wait for a reload's answer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Interruption {
+    /// The call was cancelled.
+    Cancelled,
+    /// The console didn't answer within [`ANSWER`].
+    TimedOut,
+}
+
+impl Interruption {
+    fn as_str(self) -> &'static str {
+        match self {
+            Interruption::Cancelled => "cancelled",
+            Interruption::TimedOut => "timed_out",
+        }
+    }
+}
+
+/// How far a reload whose answer was awaited got, from what [`Live::settle`] returned: only its
+/// own cancel and deadline (typed by their codes) stop it while the console runs; any other
+/// failure means the console has gone or its pipe broke.
+fn settle_stage(error: &ToolError, live: &Live) -> Stage {
+    match error.code {
+        ErrorCode::Cancelled if live.alive() => Stage::Interrupted(Interruption::Cancelled),
+        ErrorCode::TimedOut if live.alive() => Stage::Interrupted(Interruption::TimedOut),
+        _ => Stage::Unknown,
+    }
 }
 
 struct ReloadFailed {
@@ -1026,7 +1112,7 @@ fn reload(ctx: &Ctx<'_>, live: &Live, scripts: &[(String, Vec<u8>)], wait_ms: u3
     let from = live.end_of_feed();
     live.send("%reload").map_err(not_sent)?;
     let cancel = ctx.cancel.clone();
-    let (mut lines, next) = live.settle(from, &|| cancel.is_cancelled()).map_err(|error| ReloadFailed { error, stage: Stage::Unknown })?;
+    let (mut lines, next) = live.settle(from, &|| cancel.is_cancelled()).map_err(|error| ReloadFailed { stage: settle_stage(&error, live), error })?;
     let file = dir.join("scripts.js").to_string_lossy().into_owned();
     // Searched in everything the console printed, not only the lines returned. A file that ran
     // to its end printed its closing line, so a script printing its own stack trace isn't taken
@@ -1080,6 +1166,8 @@ fn end_unknown(st: &FridaStore, id: &str, live: &Live, failed: ReloadFailed) -> 
     if failed.stage != Stage::Unknown {
         return failed.error;
     }
+    // The console has gone, or its pipe broke after the reload was sent: nothing more can be sent
+    // to bring it back in step, so it's ended.
     let stopped = live.close();
     let ToolError { code, message, .. } = failed.error;
     if !stopped {
@@ -1091,6 +1179,31 @@ fn end_unknown(st: &FridaStore, id: &str, live: &Live, failed: ReloadFailed) -> 
     }
     ToolError::new(code, format!("{message} The session was ended, because which of its scripts run couldn't be confirmed."))
         .with_remediation("Start a new session with frida_session_begin.")
+        .with_details(json!({"session_id": id, "session_kept": false, "scripts_confirmed": false}))
+}
+
+/// A reload whose wait was cut short while its console ran: the session and its target are left
+/// as they are (no console is closed, so a spawned program isn't ended), `listed` brings the
+/// session's scripts up to what the file sent holds, and the session's scripts count as
+/// unconfirmed until a later reload is confirmed. The error says so.
+fn keep_unconfirmed(st: &FridaStore, id: &str, why: Interruption, error: ToolError, listed: &mut dyn FnMut(&mut FridaSession)) -> ToolError {
+    if let Some(s) = st.0.lock().unwrap_or_else(PoisonError::into_inner).get_mut(id) {
+        listed(s);
+        s.unconfirmed = Some(why);
+    }
+    let ToolError { code, message, .. } = error;
+    let stopped = match why {
+        Interruption::Cancelled => "The wait for Frida's console was cancelled",
+        Interruption::TimedOut => "Frida's console didn't answer in time",
+    };
+    ToolError::new(
+        code,
+        format!(
+            "{message} {stopped} after the reload was sent; the session and its target were left as they are. Until a later script run or forget is confirmed, each of the session's scripts may or may not be running, and none that it doesn't list is."
+        ),
+    )
+    .with_remediation("Check it with frida_session_show; run or forget a script to load the session's scripts again, or end it with frida_session_end.")
+    .with_details(json!({"session_id": id, "session_kept": true, "interrupted": why.as_str(), "scripts_confirmed": false}))
 }
 
 /// A session whose console has gone keeps what describes it; its scripts' sources and folder,
@@ -1106,7 +1219,11 @@ fn detach(s: &mut FridaSession) {
 /// [`reload`] `scripts`; when it fails, bring the console back to `fallback` (what it ran
 /// before) or end the session, and say why. A file Frida refused leaves none of it running: the
 /// fallback is loaded again, or the session is ended when even that can't be confirmed, with
-/// both reasons in the error. Nothing sent leaves the console as it was.
+/// both reasons in the error. Nothing sent leaves the console as it was. A wait cut short by a
+/// cancel or a timeout while the console runs leaves the session and its target as they are:
+/// `listed` adds what `scripts` has and the session doesn't list yet, and the session's scripts
+/// count as unconfirmed (see [`keep_unconfirmed`]). Only a console that has gone or broke is ended.
+#[allow(clippy::too_many_arguments)]
 fn reload_or_recover(
     ctx: &Ctx<'_>,
     st: &FridaStore,
@@ -1115,21 +1232,38 @@ fn reload_or_recover(
     scripts: &[(String, Vec<u8>)],
     fallback: &[(String, Vec<u8>)],
     wait_ms: u32,
+    listed: &mut dyn FnMut(&mut FridaSession),
 ) -> Result<Reloaded, ToolError> {
+    let confirmed = || {
+        if let Some(s) = st.0.lock().unwrap_or_else(PoisonError::into_inner).get_mut(id) {
+            s.unconfirmed = None;
+        }
+    };
     let failed = match reload(ctx, live, scripts, wait_ms) {
-        Ok(r) => return Ok(r),
+        Ok(r) => {
+            confirmed();
+            return Ok(r);
+        }
         Err(failed) => failed,
     };
     let error = match failed.stage {
         Stage::NotSent => failed.error,
+        Stage::Interrupted(why) => keep_unconfirmed(st, id, why, failed.error, listed),
         Stage::Rejected if live.alive() => match reload(ctx, live, fallback, 0) {
-            Ok(_) => failed.error,
+            Ok(_) => {
+                confirmed();
+                failed.error
+            }
             Err(again) => {
                 let error = ToolError::new(
                     again.error.code,
                     format!("{}; loading the scripts the session had before failed too: {}", failed.error.message, again.error.message),
                 );
-                end_unknown(st, id, live, ReloadFailed { error, stage: Stage::Unknown })
+                match again.stage {
+                    // The file sent is the fallback, which the session lists already.
+                    Stage::Interrupted(why) => keep_unconfirmed(st, id, why, error, &mut |_| {}),
+                    _ => end_unknown(st, id, live, ReloadFailed { error, stage: Stage::Unknown }),
+                }
             }
         },
         _ => end_unknown(st, id, live, failed),
@@ -1169,7 +1303,19 @@ fn frida_script_run(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Tool
     let before = scripts_of(&st, &p.session_id);
     let mut scripts = before.clone();
     scripts.push((script_id.clone(), script.clone()));
-    let Reloaded { lines: messages, partial, lost, from, upto } = reload_or_recover(ctx, &st, &p.session_id, &live, &scripts, &before, p.wait_ms)?;
+    // A wait cut short lists the script, since the file sent holds it, with nothing printed.
+    let mut listed = |s: &mut FridaSession| {
+        s.scripts.push(ScriptRecord {
+            script_id: script_id.clone(),
+            source: script.clone(),
+            source_kind: source_kind.to_string(),
+            source_path: source_path.clone(),
+            source_sha256: source_sha256.clone(),
+            messages: Vec::new(),
+            messages_truncated: true,
+        })
+    };
+    let Reloaded { lines: messages, partial, lost, from, upto } = reload_or_recover(ctx, &st, &p.session_id, &live, &scripts, &before, p.wait_ms, &mut listed)?;
     live.mark_shown(from, upto);
     let truncated = messages.len() >= MAX_MESSAGES || lost;
     let mut guard = st.0.lock().unwrap_or_else(PoisonError::into_inner);
@@ -1250,7 +1396,8 @@ fn frida_script_forget(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, T
     }
     // The record goes only once the console has reloaded without it. A file Frida refuses is
     // handled as when a script is run: the scripts the session had are loaded again.
-    let Reloaded { lines, from, upto, .. } = reload_or_recover(ctx, &st, &p.session_id, &live, &scripts, &had, 0)?;
+    // A wait cut short keeps the script's record: it may still run until a reload is confirmed.
+    let Reloaded { lines, from, upto, .. } = reload_or_recover(ctx, &st, &p.session_id, &live, &scripts, &had, 0, &mut |_| {})?;
     live.mark_shown(from, upto);
     if let Some(s) = st.0.lock().unwrap_or_else(PoisonError::into_inner).get_mut(&p.session_id) {
         s.scripts.retain(|sc| sc.script_id != p.script_id);
@@ -1307,16 +1454,27 @@ fn frida_session_show(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, To
         "mode": s.mode.as_str(), "state": s.state.as_str(), "console_alive": alive, "new_output": new_output,
         "more_output": more_output, "dropped_lines": dropped,
         "scripts": scripts, "script_count": s.scripts.len(),
+        "scripts_confirmed": s.unconfirmed.is_none(), "unconfirmed_by": s.unconfirmed.map(Interruption::as_str),
     });
+    let unconfirmed = s.unconfirmed;
     drop(guard);
-    let e = EvidenceBuilder::new("frida_session_show", frida_subject(&target), env)
+    let mut e = EvidenceBuilder::new("frida_session_show", frida_subject(&target), env)
         .params(json!({"session_id": p.session_id}))
         .authority(Authority::OutsideService)
         .confidence(Confidence::Observed)
         .result(result)
         .summary(summary)
-        .coverage(Coverage::complete(1))
-        .build()?;
+        .coverage(Coverage::complete(1));
+    if let Some(why) = unconfirmed {
+        e = e.limitation(Limitation::new(
+            "scripts_unconfirmed",
+            format!(
+                "A reload's wait was cut short ({}) after it was sent, so each listed script may or may not be running until a later script run or forget is confirmed; none that isn't listed is.",
+                why.as_str()
+            ),
+        ));
+    }
+    let e = e.build()?;
     done(e)
 }
 
@@ -1609,6 +1767,207 @@ mod tests {
             .unwrap_err();
         assert_eq!(refused.code, ErrorCode::ProgramFailed, "{refused:?}");
         assert!(refused.message.contains("Failed"), "{}", refused.message);
+    }
+
+    /// How the stand-in console answers a marker.
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum Answer {
+        /// Never: a target stopped in a hook, or a console still busy.
+        Never,
+        /// At once, and a reload runs its file to its end.
+        Always,
+        /// The pipe breaks and the console goes: what happens to the reload isn't known.
+        Break,
+    }
+
+    /// Frida's console as these tests stand in for it: no program is started, the lines it's
+    /// sent are kept, and it answers as `answer` says.
+    struct StandIn {
+        feed: Arc<Mutex<Feed>>,
+        dir: PathBuf,
+        answer: Mutex<Answer>,
+        running: std::sync::atomic::AtomicBool,
+        stopped: std::sync::atomic::AtomicBool,
+        sent: Mutex<Vec<String>>,
+    }
+
+    impl Console for Arc<StandIn> {
+        fn write_line(&self, line: &str, before: &mut dyn FnMut()) -> Result<(), WriteFailed> {
+            if !self.running.load(Ordering::SeqCst) {
+                return Err(WriteFailed::Closed);
+            }
+            before();
+            self.sent.lock().unwrap_or_else(PoisonError::into_inner).push(line.to_string());
+            let answer = *self.answer.lock().unwrap_or_else(PoisonError::into_inner);
+            let mut feed = self.feed.lock().unwrap_or_else(PoisonError::into_inner);
+            if line == "%reload" && answer == Answer::Always {
+                // The file runs to its end: its closing line is printed.
+                let file = std::fs::read_to_string(self.dir.join("scripts.js")).unwrap();
+                let token = file.lines().last().unwrap().trim_start_matches("console.log(\"").trim_end_matches("\");");
+                feed.push(token.to_string());
+            } else if let Some(mark) = line.strip_prefix('\'').and_then(|l| l.strip_suffix('\'')) {
+                match answer {
+                    Answer::Always => feed.push(format!("\"{mark}\"")),
+                    Answer::Never => {}
+                    Answer::Break => {
+                        self.running.store(false, Ordering::SeqCst);
+                        return Err(WriteFailed::Broken);
+                    }
+                }
+            }
+            Ok(())
+        }
+
+        fn running(&self) -> bool {
+            self.running.load(Ordering::SeqCst)
+        }
+
+        fn stop(&self) -> bool {
+            self.stopped.store(true, Ordering::SeqCst);
+            self.running.store(false, Ordering::SeqCst);
+            true
+        }
+    }
+
+    const SID: &str = "fs_standin";
+
+    /// A session with a stand-in console, registered as `SID` in a test session (a spawned
+    /// program, paused, so closing the console would end it).
+    fn stand_in_session(answer: Answer, wait: Duration) -> (Session, Arc<StandIn>, tempfile::TempDir) {
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path().join("scripts");
+        std::fs::create_dir(&dir).unwrap();
+        write_scripts(&dir, &[], None).unwrap();
+        let feed = Arc::new(Mutex::new(Feed::default()));
+        let console = Arc::new(StandIn {
+            feed: Arc::clone(&feed),
+            dir: dir.clone(),
+            answer: Mutex::new(answer),
+            running: true.into(),
+            stopped: false.into(),
+            sent: Mutex::new(Vec::new()),
+        });
+        let live = Arc::new(Live {
+            console: Box::new(Arc::clone(&console)),
+            feed,
+            dir: Mutex::new(Some(TempDir(dir))),
+            marks: AtomicU64::new(0),
+            shown: Mutex::new(Shown::default()),
+            op: Mutex::new(()),
+            answer: wait,
+        });
+        let session = FridaSession {
+            session_id: SID.into(),
+            device_label: "local".into(),
+            target: "/bin/program".into(),
+            live,
+            pid: Some(4242),
+            mode: Mode::Spawn,
+            state: State::Paused,
+            scripts: Vec::new(),
+            unconfirmed: None,
+        };
+        let mut s = crate::testing::session();
+        s.ext.insert(Arc::new(FridaStore(Mutex::new(HashMap::from([(SID.to_string(), session)])), AtomicUsize::new(0))));
+        (s, console, tmp)
+    }
+
+    type ToolFn = fn(&mut Ctx<'_>, Value) -> Result<ToolOutput, ToolError>;
+
+    /// Run a Frida tool on `session` directly (no program is located or started), cancelled
+    /// from the start when `cancelled`.
+    fn run_tool(session: &mut Session, tool: ToolFn, params: Value, cancelled: bool) -> Result<Value, ToolError> {
+        let cancel = crate::CancelToken::default();
+        if cancelled {
+            cancel.cancel();
+        }
+        let mut ctx = Ctx { tool: "test", session, cancel, progress: &|_| {}, caller: crate::Caller::Mcp };
+        tool(&mut ctx, params).map(|o| o.to_json())
+    }
+
+    fn inline(source: &str) -> Value {
+        json!({"session_id": SID, "source_kind": "inline", "source": source, "wait_ms": 0})
+    }
+
+    /// The session's state as the store holds it, and how many scripts it lists.
+    fn registered(session: &Session) -> Option<(State, usize, Option<Interruption>)> {
+        let st = session.ext.get::<FridaStore>().unwrap();
+        let guard = st.0.lock().unwrap_or_else(PoisonError::into_inner);
+        guard.get(SID).map(|s| (s.state, s.scripts.len(), s.unconfirmed))
+    }
+
+    fn closed_console(console: &StandIn) -> bool {
+        console.stopped.load(Ordering::SeqCst) || console.sent.lock().unwrap_or_else(PoisonError::into_inner).iter().any(|l| l == "exit")
+    }
+
+    /// #3085: pressing Cancel while a reload's answer is awaited stops the wait and nothing
+    /// else: the console isn't closed (which would end a spawned program), the session stays,
+    /// and its scripts read as unconfirmed until a later reload is confirmed.
+    #[test]
+    fn a_cancelled_reload_keeps_the_session_and_its_program() {
+        let (mut session, console, _tmp) = stand_in_session(Answer::Never, ANSWER);
+        let err = run_tool(&mut session, frida_script_run, inline("console.log('hi');"), true).unwrap_err();
+        assert_eq!(err.code, ErrorCode::Cancelled, "{err:?}");
+        let details = err.details.clone().unwrap_or_default();
+        assert_eq!((details["session_kept"].as_bool(), details["interrupted"].as_str()), (Some(true), Some("cancelled")), "{err:?}");
+        assert_eq!(details["scripts_confirmed"], false, "{err:?}");
+        assert!(err.message.contains("left as they are"), "the error says what happened: {}", err.message);
+        assert!(!closed_console(&console), "a cancel doesn't close the console");
+        assert!(console.running.load(Ordering::SeqCst));
+        assert_eq!(registered(&session), Some((State::Paused, 1, Some(Interruption::Cancelled))), "the session stays, listing the script the file sent holds");
+
+        let shown = run_tool(&mut session, frida_session_show, json!({"session_id": SID}), false).unwrap();
+        assert_eq!(shown["result"]["scripts_confirmed"], false, "{shown}");
+        assert_eq!(shown["result"]["unconfirmed_by"], "cancelled", "{shown}");
+        assert_eq!(shown["result"]["console_alive"], true, "{shown}");
+        assert!(shown.to_string().contains("scripts_unconfirmed"), "the evidence names it: {shown}");
+
+        // A later reload the console confirms brings the session back in step.
+        *console.answer.lock().unwrap() = Answer::Always;
+        let ran = run_tool(&mut session, frida_script_run, inline("console.log('again');"), false).unwrap();
+        assert_eq!(ran["result"]["scripts_loaded"], 2, "{ran}");
+        assert_eq!(registered(&session), Some((State::Paused, 2, None)));
+        let shown = run_tool(&mut session, frida_session_show, json!({"session_id": SID}), false).unwrap();
+        assert_eq!(shown["result"]["scripts_confirmed"], true, "{shown}");
+        assert!(!closed_console(&console));
+    }
+
+    /// A console that doesn't answer in time is left running too (the target may be stopped
+    /// in a hook, not gone), and the error says it timed out; a forget cut short keeps the
+    /// script listed, since it may still run.
+    #[test]
+    fn a_timed_out_reload_keeps_the_session_and_says_so() {
+        let (mut session, console, _tmp) = stand_in_session(Answer::Never, Duration::from_millis(100));
+        let err = run_tool(&mut session, frida_script_run, inline("console.log('hi');"), false).unwrap_err();
+        assert_eq!(err.code, ErrorCode::TimedOut, "{err:?}");
+        let details = err.details.clone().unwrap_or_default();
+        assert_eq!((details["session_kept"].as_bool(), details["interrupted"].as_str()), (Some(true), Some("timed_out")), "{err:?}");
+        assert!(err.message.contains("didn't answer"), "{}", err.message);
+        assert!(!closed_console(&console), "a timeout doesn't close the console");
+        assert_eq!(registered(&session), Some((State::Paused, 1, Some(Interruption::TimedOut))));
+
+        let script_id = {
+            let st = session.ext.get::<FridaStore>().unwrap();
+            let guard = st.0.lock().unwrap();
+            guard[SID].scripts[0].script_id.clone()
+        };
+        let err = run_tool(&mut session, frida_script_forget, json!({"session_id": SID, "script_id": script_id}), true).unwrap_err();
+        assert_eq!(err.code, ErrorCode::Cancelled, "{err:?}");
+        assert_eq!(registered(&session), Some((State::Paused, 1, Some(Interruption::Cancelled))), "the script stays listed");
+        assert!(!closed_console(&console));
+    }
+
+    /// A console whose pipe breaks during a reload has gone: which scripts ran isn't known, and
+    /// the session is ended as before, saying so.
+    #[test]
+    fn an_unknown_reload_still_ends_the_session() {
+        let (mut session, console, _tmp) = stand_in_session(Answer::Break, ANSWER);
+        let err = run_tool(&mut session, frida_script_run, inline("console.log('hi');"), false).unwrap_err();
+        assert_eq!(err.code, ErrorCode::ProgramFailed, "{err:?}");
+        assert!(err.message.contains("The session was ended"), "{}", err.message);
+        assert_eq!(err.details.clone().unwrap_or_default()["session_kept"], false, "{err:?}");
+        assert!(console.stopped.load(Ordering::SeqCst), "the console is closed");
+        assert_eq!(registered(&session), Some((State::Detached, 0, None)), "the session is ended and lists nothing new");
     }
 
     #[test]

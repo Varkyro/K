@@ -774,6 +774,12 @@ the buffer before a real dependency appeared. Discover wrapper bindings first an
 recognised dependencies against their limit. Keep the buffer bounded, and test unrelated calls,
 forward declarations and more actual dependencies than the limit permits.
 
+**A cancel that ended the program being studied.** A Frida reload cut short by Cancel or its
+30 s wait was taken for an unknown state, and the session's console was closed, which ends a
+spawned program (`--kill-on-exit`). The reload had been sent and the console still ran, so what
+could run was known: the file sent. Tell a cancel and a timeout apart from a console that has gone
+(a typed stage), stop only the wait, list what the file sent holds and mark it unconfirmed.
+
 **A capped window's counts read as totals.** A source-to-bundle comparison stopped examining after
 `max_rows` scripts but put its matched/unmatched counts beside the total script count, and reported
 the truncated unclaimed rows as the number of unclaimed units. Report how many were examined, count
