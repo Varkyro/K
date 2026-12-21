@@ -110,7 +110,7 @@ pub fn specs() -> Vec<ToolSpec> {
         spec(
             "game_pak_extract",
             "Take files out of an Unreal pak",
-            "Copy files out of an Unreal Engine .pak archive (absolute path). `file` is one file's path as game_pak_list shows it (any case) and `output` an absolute path that doesn't exist yet (its folders are made); the result has the size and SHA-256. A `file` ending in `/` (e.g. `Game/Content/UI/`) takes out every file under that folder into the folder `output`, keeping their layout, up to `limit` files per call: files already there are skipped, so calling again carries on. Stored and zlib-compressed files are supported and streamed. Encrypted files need the game's AES key and Oodle-compressed ones need Oodle (a commercial library the game ships), so both are refused with the reason.",
+            "Copy files out of an Unreal Engine .pak archive (absolute path). `file` is one file's path as game_pak_list shows it (any case) and `output` an absolute path that doesn't exist yet (its folders are made); the result has the size and SHA-256. A `file` ending in `/` (e.g. `Game/Content/UI/`) takes out every file under that folder into the folder `output`, keeping their layout, up to `limit` files and `max_bytes` bytes (default 4 GiB) per call: files already there are skipped, so calling again carries on. Stored and zlib-compressed files are supported and streamed. Encrypted files need the game's AES key and Oodle-compressed ones need Oodle (a commercial library the game ships), so both are refused with the reason.",
             "Take a file, or a whole folder, out of an Unreal game's .pak file.",
             Toolset::Formats,
             Effects::EVIDENCE.union(Effects::WRITES_FILESYSTEM),
@@ -175,6 +175,14 @@ pub struct ExtractParams {
     /// For a folder: the most files to take out in this call (at most 5000).
     #[serde(default = "d_limit")]
     pub limit: usize,
+    /// For a folder: the most bytes to write in this call (default 4 GiB, at most 64 GiB). It stops
+    /// before the file that would go past it; call again to carry on.
+    #[serde(default = "d_max_bytes")]
+    pub max_bytes: u64,
+}
+
+fn d_max_bytes() -> u64 {
+    FOLDER_BYTES
 }
 
 fn read_at(file: &mut File, path: &Path, at: u64, len: u64) -> Result<Vec<u8>, ToolError> {
@@ -1428,7 +1436,7 @@ fn entry_bytes(pak: &mut Pak, e: &Entry, cancel: &CancelToken) -> Result<Vec<u8>
     if e.uncompressed_size > MAX_INDEX {
         return Err(ToolError::new(ErrorCode::OverLimit, format!("{} is {} bytes; the limit is {MAX_INDEX}", shown(e), e.uncompressed_size)));
     }
-    let mut sink = Sink { file: Vec::with_capacity(e.uncompressed_size as usize), hash: Default::default(), written: 0 };
+    let mut sink = Sink { file: Vec::with_capacity(e.uncompressed_size as usize), hash: Default::default(), written: 0, cap: MAX_INDEX };
     copy_entry(pak, e, zlib, &mut sink, Path::new(&e.path), cancel)?;
     Ok(sink.file)
 }
@@ -1438,20 +1446,35 @@ struct Sink<W: Write> {
     file: W,
     hash: sha2::Sha256,
     written: u64,
+    /// The most bytes this file may take, whatever its entry declares.
+    cap: u64,
 }
 
 impl<W: Write> Sink<W> {
     fn put(&mut self, bytes: &[u8], out: &Path) -> Result<(), ToolError> {
         use sha2::Digest;
+        let next = self.written.checked_add(bytes.len() as u64).filter(|n| *n <= self.cap);
+        let Some(next) = next else {
+            return Err(ToolError::new(ErrorCode::OverLimit, format!("{} would go past {} bytes, the limit for one file here", out.display(), self.cap)));
+        };
         self.file.write_all(bytes).map_err(|e| ToolError::io(out.display(), e))?;
         self.hash.update(bytes);
-        self.written += bytes.len() as u64;
+        self.written = next;
         Ok(())
     }
 }
 
+/// The most one block may inflate to (Unreal's default block is 64 KiB uncompressed).
+const MAX_BLOCK_OUT: u64 = 64 << 20;
+
 /// Copy `e` out of the pak into `sink`: stored bytes as they are, zlib blocks inflated.
 fn copy_entry<W: Write>(pak: &mut Pak, e: &Entry, zlib: bool, sink: &mut Sink<W>, out: &Path, cancel: &CancelToken) -> Result<(), ToolError> {
+    if e.uncompressed_size > sink.cap {
+        return Err(ToolError::new(
+            ErrorCode::OverLimit,
+            format!("{} says it is {} bytes; the limit for one file here is {}", shown(e), e.uncompressed_size, sink.cap),
+        ));
+    }
     if zlib {
         for &(start, end) in &e.blocks {
             cancel.check()?;
@@ -1459,7 +1482,7 @@ fn copy_entry<W: Write>(pak: &mut Pak, e: &Entry, zlib: bool, sink: &mut Sink<W>
                 return Err(damaged(format!("a block of {} lies outside it", shown(e))));
             }
             let raw = read_at(&mut pak.file, &pak.path, start, end - start)?;
-            let room = e.uncompressed_size.saturating_sub(sink.written);
+            let room = e.uncompressed_size.saturating_sub(sink.written).min(MAX_BLOCK_OUT);
             let block = craft_anything_formats::firmware::inflate(&raw, true, room, true)
                 .map_err(|err| damaged(format!("a block of {} didn't inflate ({err})", shown(e))))?;
             sink.put(&block.data.unwrap_or_default(), out)?;
@@ -1502,7 +1525,7 @@ fn game_pak_extract(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Tool
     })?;
     let file = shown(&entry).to_string();
     ctx.report(None, format!("Taking {file} out of {}", pak.name));
-    let (size, sha256) = take_out(&mut pak, &entry, &out, &ctx.cancel.clone())?;
+    let (size, sha256) = take_out(&mut pak, &entry, &out, MAX_ENTRY_BYTES, &ctx.cancel.clone())?;
     let result = json!({"file": file, "output": out.display().to_string(), "size": size, "sha256": sha256, "compression": entry.compression});
     let b = builder(ctx, "game_pak_extract", Subject { kind: "archive".into(), sha256: None, name: Some(pak.name.clone()) }, params_json(&p))
         .result(result)
@@ -1517,11 +1540,12 @@ fn encrypted_index(pak: &Pak) -> ToolError {
     ToolError::unsupported(format!("{}'s index is encrypted, so its files can't be found without the game's AES key.", pak.name))
 }
 
-/// Write `e` into the new file `out`; returns its size and SHA-256. A failed copy leaves nothing behind.
-fn take_out(pak: &mut Pak, e: &Entry, out: &Path, cancel: &CancelToken) -> Result<(u64, String), ToolError> {
+/// Write `e`, at most `cap` bytes of it, into the new file `out`; returns its size and SHA-256. A
+/// failed copy, one cut off at `cap` included, leaves nothing behind.
+fn take_out(pak: &mut Pak, e: &Entry, out: &Path, cap: u64, cancel: &CancelToken) -> Result<(u64, String), ToolError> {
     let zlib = readable(e)?;
     let target = std::fs::OpenOptions::new().write(true).create_new(true).open(out).map_err(|err| ToolError::io(out.display(), err))?;
-    let mut sink = Sink { file: target, hash: Default::default(), written: 0 };
+    let mut sink = Sink { file: target, hash: Default::default(), written: 0, cap };
     if let Err(err) = copy_entry(pak, e, zlib, &mut sink, out, cancel) {
         drop(sink);
         let _ = std::fs::remove_file(out);
@@ -1532,6 +1556,15 @@ fn take_out(pak: &mut Pak, e: &Entry, out: &Path, cancel: &CancelToken) -> Resul
 }
 
 const MAX_FOLDER_FILES: usize = 5000;
+/// The bytes a folder extraction writes in one call unless `max_bytes` says otherwise.
+const FOLDER_BYTES: u64 = 4 << 30;
+/// The most `max_bytes` may ask for.
+const MAX_FOLDER_BYTES: u64 = 64 << 30;
+/// The largest file taken out, whatever its entry declares.
+#[cfg(not(test))]
+const MAX_ENTRY_BYTES: u64 = 16 << 30;
+#[cfg(test)]
+const MAX_ENTRY_BYTES: u64 = 1 << 10;
 
 /// Every file under a pak folder into `output`, keeping the layout; files already there are skipped.
 fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, ToolError> {
@@ -1550,8 +1583,10 @@ fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, Too
             .with_remediation("game_pak_list shows the paths inside; its filter narrows them."));
     }
     let limit = p.limit.clamp(1, MAX_FOLDER_FILES);
+    let max_bytes = p.max_bytes.clamp(1, MAX_FOLDER_BYTES);
     let cancel = ctx.cancel.clone();
     let (mut taken, mut there, mut bytes, mut looked) = (0usize, 0usize, 0u64, 0usize);
+    let mut byte_limit_reached = false;
     let mut refused = Vec::new();
     for e in &under {
         if taken == limit {
@@ -1568,21 +1603,48 @@ fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, Too
             there += 1;
             continue;
         }
+        // A file too big for any call is refused; stop before one that would go past this call's budget.
+        if e.uncompressed_size > MAX_ENTRY_BYTES {
+            refused.push(format!("{file}: it says it is {} bytes; the limit for one file here is {MAX_ENTRY_BYTES}", e.uncompressed_size));
+            continue;
+        }
+        let room = max_bytes.saturating_sub(bytes);
+        if e.uncompressed_size > room {
+            looked = looked.saturating_sub(1);
+            byte_limit_reached = true;
+            break;
+        }
         if taken % 100 == 0 {
             ctx.report(Some(looked as f32 / under.len() as f32), format!("Taking {file} out of {}", pak.name));
         }
         let made = out.parent().map_or(Ok(()), std::fs::create_dir_all).map_err(|err| ToolError::io(out.display(), err));
-        match made.and_then(|()| take_out(&mut pak, e, &out, &cancel)) {
+        match made.and_then(|()| take_out(&mut pak, e, &out, room.min(MAX_ENTRY_BYTES), &cancel)) {
             Ok((size, _)) => {
                 taken += 1;
-                bytes += size;
+                bytes = bytes.saturating_add(size);
             }
             Err(err) if err.code == ErrorCode::Cancelled => return Err(err),
             Err(err) => refused.push(format!("{file}: {}", err.message)),
         }
     }
-    let left = under.len() - looked;
-    let more = if left > 0 { format!(" {left} more are left: call again with the same folder to carry on.") } else { String::new() };
+    let left = under.len().saturating_sub(looked);
+    let more = match (left, byte_limit_reached) {
+        (0, _) => String::new(),
+        (_, true) => format!(
+            " It stopped at the {max_bytes}-byte limit for one call; {left} more are left: call again to carry on, with a larger max_bytes if the next file is bigger than that."
+        ),
+        (_, false) => format!(" {left} more are left: call again with the same folder to carry on."),
+    };
+    let skipped_for_bytes = if byte_limit_reached { left } else { 0 };
+    let mut lims = Vec::new();
+    if byte_limit_reached {
+        lims.push(Limitation::new(
+            "byte_limit",
+            format!(
+                "Stopped after {bytes} bytes: the next file would pass the {max_bytes}-byte limit for one call, so {left} file(s) weren't looked at or written."
+            ),
+        ));
+    }
     let summary = format!(
         "Took {taken} files ({bytes} bytes) under {prefix} out of {} into {}; {there} were already there and {} couldn't be taken out.{more}",
         pak.name,
@@ -1592,11 +1654,13 @@ fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, Too
     let result = json!({
         "folder": prefix, "output": root.display().to_string(), "files": under.len(), "taken": taken, "bytes": bytes,
         "already_there": there, "refused": refused.len(), "refused_examples": refused.iter().take(20).collect::<Vec<_>>(), "left": left,
+        "max_bytes": max_bytes, "byte_limit_reached": byte_limit_reached, "skipped_for_bytes": skipped_for_bytes,
     });
     let b = builder(ctx, "game_pak_extract", Subject { kind: "archive".into(), sha256: None, name: Some(pak.name.clone()) }, params_json(&p))
         .result(result)
         .summary(summary)
         .confidence(Confidence::Observed)
+        .limitations(lims)
         .coverage(Coverage::page(looked as u64, under.len() as u64, 0))
         .location(Location::new("path", root.display().to_string()));
     Ok(ToolOutput::evidence(b.build()?))
@@ -2412,6 +2476,93 @@ mod tests {
         assert!(!dir.path().join("Game.uproject").exists() && !out.join("Game.uproject").exists());
         let none = e.call("game_pak_extract", json!({"path": p, "file": "Game/Nope/", "output": out}), CallOptions::new(Caller::Mcp));
         assert!(none.unwrap_err().message.contains("no files under"));
+    }
+
+    fn extract_folder(e: &Engine, p: &std::path::Path, out: &std::path::Path, extra: serde_json::Value) -> serde_json::Value {
+        let mut params = json!({"path": p, "file": "Game/Content/", "output": out});
+        if let (Some(params), Some(extra)) = (params.as_object_mut(), extra.as_object()) {
+            params.extend(extra.clone());
+        }
+        e.call("game_pak_extract", params, CallOptions::new(Caller::Mcp)).unwrap().to_json()
+    }
+
+    #[test]
+    fn a_small_folder_comes_out_whole_within_the_byte_limit() {
+        let e = Engine::new(crate::testing::session());
+        let p = craft_anything_testkit::temp_file("Game-Windows.pak", &pak());
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("Original");
+        let v = extract_folder(&e, &p, &out, json!({}));
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["bytes"].as_u64(), r["left"].as_u64()), (Some(2), Some(15), Some(0)), "{v}");
+        assert_eq!((r["byte_limit_reached"].as_bool(), r["skipped_for_bytes"].as_u64()), (Some(false), Some(0)));
+        assert_eq!(r["max_bytes"].as_u64(), Some(super::FOLDER_BYTES));
+        assert_eq!(v["coverage"]["status"].as_str(), Some("complete"), "{v}");
+        assert_eq!(std::fs::read(out.join("Maps").join("Level.umap")).unwrap(), b"level bytes");
+        assert_eq!(std::fs::read(out.join("Maps").join("Level.uexp")).unwrap(), b"more");
+    }
+
+    #[test]
+    fn a_folder_stops_at_its_byte_limit_and_says_so() {
+        let e = Engine::new(crate::testing::session());
+        let files: Vec<(String, Vec<u8>)> = (0..5).map(|i| (format!("f{i}.bin"), vec![b'a' + i as u8; 100])).collect();
+        let entries: Vec<(&str, &str, &[u8], bool)> = files.iter().map(|(n, d)| ("Game/Content/", n.as_str(), d.as_slice(), true)).collect();
+        let p = craft_anything_testkit::temp_file("Big-Windows.pak", &craft_anything_testkit::games::unreal_pak(&entries));
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("Original");
+        // 250 bytes fit two 100-byte files; the third would pass the limit, so nothing more is written.
+        let v = extract_folder(&e, &p, &out, json!({"max_bytes": 250}));
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["bytes"].as_u64(), r["max_bytes"].as_u64()), (Some(2), Some(200), Some(250)), "{v}");
+        assert_eq!((r["byte_limit_reached"].as_bool(), r["skipped_for_bytes"].as_u64(), r["left"].as_u64()), (Some(true), Some(3), Some(3)));
+        assert_eq!(v["coverage"]["status"].as_str(), Some("partial"), "{v}");
+        assert!(v["limitations"].as_array().unwrap().iter().any(|l| l["code"] == "byte_limit"), "{v}");
+        assert!(v["summary"].as_str().unwrap().contains("250-byte limit"), "{v}");
+        let written: Vec<_> = std::fs::read_dir(&out).unwrap().map(|f| f.unwrap().file_name()).collect();
+        assert_eq!(written.len(), 2, "{written:?}");
+        // Files already there cost nothing, even past the budget; the next new one still stops it.
+        let v = extract_folder(&e, &p, &out, json!({"max_bytes": 50}));
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["already_there"].as_u64(), r["skipped_for_bytes"].as_u64()), (Some(0), Some(2), Some(3)), "{v}");
+        assert_eq!(r["byte_limit_reached"].as_bool(), Some(true));
+        // Calling again carries on under a fresh budget; a limit past the ceiling is held to it.
+        let v = extract_folder(&e, &p, &out, json!({"max_bytes": u64::MAX}));
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["already_there"].as_u64(), r["byte_limit_reached"].as_bool()), (Some(3), Some(2), Some(false)), "{v}");
+        assert_eq!(r["max_bytes"].as_u64(), Some(super::MAX_FOLDER_BYTES));
+    }
+
+    #[test]
+    fn a_file_past_the_one_file_limit_is_refused_and_left_out() {
+        let e = Engine::new(crate::testing::session());
+        // Tests hold one file to MAX_ENTRY_BYTES (1 KiB); this one inflates to 2 KiB.
+        let big = vec![b'z'; 2 * super::MAX_ENTRY_BYTES as usize];
+        let p = craft_anything_testkit::temp_file(
+            "Big-Windows.pak",
+            &craft_anything_testkit::games::unreal_pak(&[("Game/Content/", "big.bin", &big, true), ("Game/Content/", "small.bin", b"small", false)]),
+        );
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("Original");
+        let v = extract_folder(&e, &p, &out, json!({}));
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["refused"].as_u64(), r["byte_limit_reached"].as_bool()), (Some(1), Some(1), Some(false)), "{v}");
+        assert!(r["refused_examples"][0].as_str().unwrap().contains("limit for one file"), "{v}");
+        assert!(!out.join("big.bin").exists());
+        assert_eq!(std::fs::read(out.join("small.bin")).unwrap(), b"small");
+        // Taken out on its own, it's refused the same way, and nothing is left behind.
+        let one = dir.path().join("big.bin");
+        let err = e.call("game_pak_extract", json!({"path": p, "file": "Game/Content/big.bin", "output": one}), CallOptions::new(Caller::Mcp));
+        assert!(err.unwrap_err().message.contains("limit for one file"));
+        assert!(!one.exists());
+    }
+
+    #[test]
+    fn a_sink_refuses_bytes_past_its_cap() {
+        let mut sink = super::Sink { file: Vec::new(), hash: Default::default(), written: 0, cap: 4 };
+        let out = std::path::Path::new("x");
+        sink.put(b"abc", out).unwrap();
+        assert!(sink.put(b"de", out).unwrap_err().message.contains("limit for one file"));
+        assert_eq!((sink.file.as_slice(), sink.written), (b"abc".as_slice(), 3));
     }
 
     #[test]
