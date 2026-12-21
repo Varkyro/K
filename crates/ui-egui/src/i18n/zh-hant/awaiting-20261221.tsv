@@ -1,0 +1,233 @@
+# Traditional Chinese (Taiwan) translations for strings in awaiting.txt
+Open in its own window	在獨立視窗中開啟
+Copy these lines	複製這些行
+Wrap long lines	自動換行
+Drag to change the height	拖曳以調整高度
+{name}: build activity	{name}：建置動態
+{name} is turned off. Turn it on or choose another AI.	{name} 已關閉。請開啟它或選擇其他 AI。
+Choose another AI	選擇其他 AI
+Requests per minute	每分鐘請求次數
+Set request rate	設定請求頻率
+Set to 0 for no limit.	設為 0 表示不限制。
+Enter a whole number, or 0 for no limit.	請輸入整數，或輸入 0 表示不限制。
+Builder's tools	建置助手的工具
+Auto: building tools only below a 64k window, every tool from there.	自動：低於 64k 視窗僅使用建置工具，達到或超過時使用所有工具。
+Auto: every tool, as this AI is a paid service.	自動：使用所有工具（此 AI 為付費服務）。
+Change a builder's tools	變更建置助手的工具
+That folder's name has characters Craft Anything can't read. Pick another folder.	該資料夾名稱包含 Craft Anything 無法讀取的字元。請選擇其他資料夾。
+Does the site show more once you're signed in?	登入後該網站是否會顯示更多內容？
+Sign in to this site	登入此網站
+A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied.	系統會開啟一個瀏覽器視窗：請自行在其中登入，然後關閉視窗。Craft Anything 絕不會看到你的密碼。登入狀態只會儲存在這台電腦上，並於研究此網站時使用。
+Sign in in the browser window that opened, then close it.	請在開啟的瀏覽器視窗中登入，然後將其關閉。
+Stop waiting	停止等待
+Finish signing in to the site first.	請先完成網站登入。
+Couldn't sign in to the site.	無法登入此網站。
+The sign-in window was closed. Studies of this site will use what it saved.	登入視窗已關閉。研究此網站時將使用已儲存的登入狀態。
+Your sign-in was saved, but the site still asks you to sign in. Sign in again and choose "remember me" if the site offers it.	登入狀態已儲存，但網站仍要求登入。請重新登入，若網站提供「記住我」選項請勾選它。
+Your sign-in was saved, but opening the site again to check it didn't work.	登入狀態已儲存，但重新開啟網站進行檢查時失敗。
+The sign-in window was open too long, so it was closed. What it had saved is kept.	登入視窗開啟時間過長，已自動關閉。先前已儲存的內容仍會保留。
+Stopped waiting for the sign-in window. What it had saved is kept.	已停止等待登入視窗。先前已儲存的內容仍會保留。
+Stopped the sign-in.	已停止登入。
+From your request:	來自你的要求：
+A sign-in is saved for this site, and studies of it use it.	已為此網站儲存登入狀態，研究此網站時將會使用。
+The window opens with the saved sign-in; what you leave when you close it replaces it. To use another account, sign out on the site there first.	視窗會以已儲存的登入狀態開啟；關閉時的狀態將覆蓋原有記錄。若要改用其他帳號，請先在該網站上登出。
+Forget the saved sign-in	清除已儲存的登入狀態
+Studies of this site start signed out again.	此網站的研究將重新以未登入狀態開始。
+Forgot the saved sign-in. Studies of this site start signed out again.	已清除儲存的登入狀態。此網站的研究將重新以未登入狀態開始。
+No sign-in was saved, so there was nothing to forget.	尚未儲存任何登入狀態，無需清除。
+Couldn't forget the sign-in.	無法清除登入狀態。
+Wait until the new project is made.	請等候新專案建立完成。
+This project's usage record couldn't be read, so what its builds spent isn't known.	無法讀取此專案的使用量記錄，因此無法得知建置花費。
+Arguments in square brackets must be a list of quoted words, like ["--port", "8080"]. Or leave out the brackets and separate them with spaces.	方括號內的引數必須是以引號括起的字串清單，例如 ["--port", "8080"]。或者省略方括號並以空格分隔。
+Search project files	搜尋專案檔案
+Starts it and reads its tools, without adding it.	啟動並讀取其工具清單，但不新增此外掛。
+Test a plugin	測試外掛
+It answered, with no tools.	已收到回應，但沒有提供工具。
+It answered with {n} tools: {names}.	已收到回應，共 {n} 個工具：{names}。
+The plugin's test failed.	外掛測試失敗。
+This run used {tokens}, {cost}.	本次執行使用了 {tokens}，花費 {cost}。
+This run used {tokens}. Its cost isn't known: not every turn reported its own.	本次執行使用了 {tokens}。費用未知：並非每一輪都有回報費用。
+This run's builder didn't report how many tokens it used.	本次執行的建置助手未回報 Token 使用量。
+Take a sound out of an Unreal game	從 Unreal 遊戲中擷取音效
+Hold to the floor	維持最低標準
+{program} (or its path on {host})	{program}（或其在 {host} 上的路徑）
+Chat AI	聊天 AI
+Use for chat	用於聊天
+Builder for a new run: {name}	新執行的建置助手：{name}
+No builder available for a new run.	沒有可用於新執行的建置助手。
+Builds aren't counted while this record can't be read.	在無法讀取此記錄期間，不會統計建置使用量。
+Set it aside and count again	移至一旁並重新統計
+Moves usage.json aside as usage.unreadable.json in the project folder and starts a new record. Builds from now on are counted; earlier ones aren't included.	將專案資料夾中的 usage.json 重新命名為 usage.unreadable.json 並建立新記錄。之後的建置會納入統計；先前的不會計入。
+Count the usage again	重新統計使用量
+Set aside as usage.unreadable.json. Builds are counted again from now.	已移存為 usage.unreadable.json。從現在起會重新統計建置使用量。
+Couldn't set the usage record aside.	無法移存使用量記錄。
+at least {n}	至少 {n}
+Counted again since an unreadable usage record was set aside (usage.unreadable.json): earlier builds aren't included.	自從將無法讀取的使用量記錄移存（usage.unreadable.json）後重新統計：先前的建置未計入。
+Count a project's usage again	重新統計專案的使用量
+A newer version of Ghidra is available.	有較新版本的 Ghidra 可用。
+Needs a newer Java	需要較新版本的 Java
+Install incomplete	安裝不完整
+Unsupported version	不支援的版本
+Get Ghidra {version}	取得 Ghidra {version}
+Ghidra's install is incomplete.	Ghidra 的安裝不完整。
+An older Ghidra is installed and still works. Craft Anything can bring Ghidra {version} and the Java runtime it needs (about {mb} MB) in beside it, in its own folder. Nothing else on your computer changes.	已安裝舊版 Ghidra 且仍可正常運作。Craft Anything 可將 Ghidra {version} 及其所需的 Java 執行環境（約 {mb} MB）獨立下載至專屬資料夾，不會更動你電腦上的其他設定。
+Your reply to ‘{question}’ is saved, but its delivery isn't confirmed: {reply}	你對「{question}」的回覆已儲存，但尚未確認是否送達：{reply}
+Retry these words while the question is still waiting. If it has ended, keep them for your next message.	如果問題仍在等待回覆，請重新傳送這些內容；若已結束，可留待下一則訊息使用。
+Delivery status couldn't be confirmed: {reason}	無法確認送達狀態：{reason}
+Send the answer	傳送回答
+Read the conversation	讀取對話
+Reading the conversation	正在讀取對話
+Sending your answer…	正在傳送你的回答…
+UI scale	介面縮放比例
+UI scale percentage	介面縮放百分比
+Reset UI scale	重設介面縮放比例
+{name} can't be attached: a message takes videos up to 100 MB.	無法附加 {name}：單則訊息僅接受最大 100 MB 的影片。
+Attach pictures or videos	附加圖片或影片
+Pictures and videos	圖片與影片
+Videos	影片
+Attach pictures or videos (or drop them here; paste pictures)	附加圖片或影片（或拖曳至此；可貼上圖片）
+The builder gets videos as files, not as pictures of their frames.	建置助手會以檔案形式接收影片，而非逐格截圖。
+(1 video attached)	（已附加 1 部影片）
+({n} videos attached)	（已附加 {n} 部影片）
+(1 picture and 1 video attached)	（已附加 1 張圖片與 1 部影片）
+({n} pictures and 1 video attached)	（已附加 {n} 張圖片與 1 部影片）
+(1 picture and {n} videos attached)	（已附加 1 張圖片與 {n} 部影片）
+({p} pictures and {v} videos attached)	（已附加 {p} 張圖片與 {v} 部影片）
+Copy this entry	複製此項目
+Longer than shown here: Copy takes all of it.	實際內容比此處顯示的更長：複製會取得完整內容。
+Nothing here with these filters.	在目前的篩選條件下沒有任何項目。
+Nothing recorded yet	尚未有任何記錄
+Show the Raw tab	顯示「原始」分頁
+What an AI is sent and sends back shows here as it happens: messages, tool calls with their JSON, tool results and summaries. Secrets are hidden. It stays on this computer.	AI 收發的內容會即時顯示於此：包含訊息、工具呼叫及其 JSON、工具結果與摘要。密鑰會自動隱藏，資料僅保留在這台電腦上。
+cut to fit	已截斷以符合上限
+failed	失敗
+showing the newest {n}	顯示最新的 {n} 筆
+streaming	串流中
+succeeded	成功
+{n} entries, {kb} KB kept	已保留 {n} 筆項目，共 {kb} KB
+{n} older ones let go	已釋出 {n} 筆較舊項目
+Free models have their own daily request limits and can be busy.	免費模型有各自的每日請求上限，且可能較為忙碌。
+This model can't call tools, so builds ask it in plain text, which works less well.	此模型無法呼叫工具，因此建置時只能以純文字溝通，效果較差。
+Its context window is only {tokens} tokens, so long builds may not fit.	其上下文視窗僅有 {tokens} 個 Token，較長的建置過程可能超出容量。
+{n} models found, {free} free	找到 {n} 個模型，其中 {free} 個免費
+free	免費
+no tools	無工具呼叫
+Coding agents	程式設計代理
+Many sign in with your own subscription, so no key is needed.	多數可使用你自己的訂閱帳號登入，無需 API 金鑰。
+An API key, billed per use, or a model server such as llama.cpp.	按用量計費的 API 金鑰，或本機模型伺服器（如 llama.cpp）。
+Nothing can build yet: install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once (many sign in with your own subscription, so no API key is needed), or add an API key below.	目前還無法建置：請安裝 Claude Code、Codex 或 Gemini CLI 等程式設計代理並登入一次（多數支援使用你自己的訂閱帳號，無需 API 金鑰），或在下方新增 API 金鑰。
+Install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once, then press Look again. Many sign in with your own subscription, so no API key is needed. Or add any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	請安裝 Claude Code、Codex 或 Gemini CLI 等程式設計代理並登入一次，然後按「重新尋找」。多數支援使用你自己的訂閱帳號，無需 API 金鑰。也可以新增支援 OpenAI API 的引擎（如 llama.cpp）或填入雲端服務的 API 金鑰。
+Building needs a coding agent on this computer (Claude Code, Codex or Gemini CLI: install one and sign in to it once in its own window). Many sign in with your own subscription, so no API key is needed. Or add an AI with an API key. Craft Anything never sees your account.	建置需要這台電腦上的程式設計代理（Claude Code、Codex 或 Gemini CLI：請安裝其中一個並在它的視窗中登入一次）。多數支援使用你自己的訂閱帳號，無需 API 金鑰；或者新增使用 API 金鑰的 AI。Craft Anything 絕不會看到你的帳號。
+Nothing found yet. We look for coding agents (Claude Code, Codex, Gemini CLI: many need no API key once you sign in), API keys and local model servers (llama.cpp, LM Studio). One on another port or computer can be added on the Custom endpoint tab.	尚未找到任何項目。系統會尋找程式設計代理（Claude Code、Codex、Gemini CLI：多數登入後無需 API 金鑰）、API 金鑰與本機模型伺服器（llama.cpp、LM Studio）。若位於其他連接埠或電腦，可在「自訂端點」分頁中新增。
+Subscription sign-in	訂閱帳號登入
+Your own server	自建伺服器
+The app's own sign-in	應用程式內建登入
+Uses your plan's limits; requests aren't billed to an API key.	使用你的訂閱方案額度；請求不會計費至 API 金鑰。
+Each request is billed to the key's account.	每次請求皆會向該金鑰所屬帳號計費。
+Runs on a server you control; no account is billed.	在你自行控制的伺服器上執行；不會向任何帳號計費。
+Uses whatever the app is signed in with: a plan or a key. Check it to find out which.	依該應用程式目前的登入方式決定（訂閱方案或 API 金鑰）。請檢查其設定以確認。
+Account: {account}	帳號：{account}
+Saved findings by kind	依類型分類的已儲存發現
+No saved findings yet	尚未儲存任何發現
+What tools find is saved here; nothing runs again to show it.	工具找到的結果會儲存在這裡；顯示時不會重新執行工具。
+Ask about this	詢問此項目
+Attached: {what}	已附加：{what}
+Remove the attachment	移除附件
+Extracted by	擷取方式
+No separate AI	不另外指定 AI
+The builder takes what it needs itself.	由建置助手自行取得所需內容。
+After the study, this AI takes the game's own files out for the builder. For everything you make, like Extracts in Settings → AI.	研究完成後，此 AI 會為建置助手擷取遊戲本身的檔案。此設定適用於所有專案，等同於設定 → AI 中的「擷取內容」。
+unknown version	未知版本
+the folder set in Settings → Engines	設定 → 引擎中指定的資料夾
+the engine store	引擎存放區
+a standard install folder	標準安裝資料夾
+an unpacked copy	解壓縮副本
+Ghidra {version}: {path}, from {source}.	Ghidra {version}：{path}，來源為{source}。
+{agent} hasn't reported its plan's usage limits, so they can't be shown.	{agent} 尚未回報其方案的使用上限，因此無法顯示。
+Reported by {agent} {ago} ago.	由 {agent} 於 {ago} 前回報。
+5-hour limit	5 小時上限
+Weekly limit	每週上限
+Weekly limit (Opus)	每週上限（Opus）
+Weekly limit (Sonnet)	每週上限（Sonnet）
+Extra usage	額外用量
+Limit ({id})	上限（{id}）
+Used up	已用盡
+{n}% used	已使用 {n}%
+Near the limit	接近上限
+Within the limit	未達上限
+{used}, resets in {when}	{used}，將於 {when} 後重設
+{used} before it reset	重設前為 {used}
+Some searches didn't finish, so something may be missing: {searches}.	部分搜尋未能完成，結果可能不完整：{searches}。
+coding agents other than OpenCode	OpenCode 以外的程式設計代理
+the server at {address}	位於 {address} 的伺服器
+Show AI requests	顯示 AI 請求
+{backend} · {n} req/min	{backend} · 每分鐘 {n} 次請求
+AI without a name	未命名的 AI
+AI requests	AI 請求
+Requests from this window to API backends. Other apps and other Craft Anything processes aren't included.	從此視窗發送至 API 後端的請求。不包含其他應用程式與其他 Craft Anything 處理程序。
+request spacing: at most {n} per minute	請求間隔：每分鐘最多 {n} 次
+No request is finished yet.	尚無已完成的請求。
+Model reply	模型回覆
+Summary	摘要
+Model list	模型清單
+Context size lookup	上下文容量查詢
+Connection test	連線測試
+retry	重試
+{n} s	{n} 秒
+unknown	未知
+none	無
+Held {held} · first data {data} · first text {text} · total {total}	等候 {held} · 首筆資料 {data} · 首段文字 {text} · 總計 {total}
+Success	成功
+Stopped	已停止
+HTTP 429: the service refused the request. The cause can be your request rate or high demand.	HTTP 429：服務拒絕了請求。原因可能是請求頻率過高或服務負載過大。
+{result} (HTTP {status})	{result}（HTTP {status}）
+Error	錯誤
+Tokens: {input} in, {output} out	Token：輸入 {input}，輸出 {output}
+Retry time from the service: {n} s	服務建議的重試時間：{n} 秒
+held {n} s	等候 {n} 秒
+429, retry in {n} s	429，{n} 秒後重試
+retry in {n} s	{n} 秒後重試
+no reply {n} s	{n} 秒無回應
+{backend}: HTTP 429. Craft Anything will send the request again.	{backend}：HTTP 429。Craft Anything 將自動重新傳送請求。
+{backend}: Craft Anything will send the request again.	{backend}：Craft Anything 將自動重新傳送請求。
+{backend}: new HTTP 429 refusal of the request sent at {time}	{backend}：於 {time} 發送的請求再次收到 HTTP 429 拒絕
+Resize the list	調整清單大小
+Resize the side panel	調整側邊欄大小
+Resize the console	調整主控台大小
+Waiting for your answer: {what}	等待你的回答：{what}
+Automatic (recommended)	自動（建議）
+Takes effect the next time Craft Anything starts. Change this only if the window flickers, stays blank or keeps the processor busy while idle.	將於下次啟動 Craft Anything 時生效。僅在視窗閃爍、一片空白或閒置時處理器持續忙碌時才需要變更此設定。
+{renderer} couldn't open the window, so it draws as Automatic would until you choose another one and start Craft Anything again.	{renderer} 無法開啟視窗，因此在你選擇其他選項並重新啟動 Craft Anything 之前，將暫以「自動」方式繪製。
+Your choice of {renderer} was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open.	本次啟動已略過你選擇的 {renderer}：Craft Anything 無法在設定旁儲存記錄檔，而系統需要該檔案以防視窗無法開啟。
+The window couldn't open with {renderer}, the renderer chosen in Settings, so Craft Anything draws it as Automatic would until you choose another one in Settings › General and start Craft Anything again.	無法使用在設定中選擇的算繪器 {renderer} 開啟視窗，因此在你前往設定 › 一般選擇其他選項並重新啟動 Craft Anything 之前，將暫以「自動」方式繪製。
+Your choice of {renderer} in Settings was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open. The window draws as Automatic would until that note can be saved.	本次啟動已略過你在設定中選擇的 {renderer}：Craft Anything 無法在設定旁儲存記錄檔，而系統需要該檔案以防視窗無法開啟。在成功儲存該記錄檔之前，視窗將以「自動」方式繪製。
+Set a project's build spending limit	設定專案的建置花費上限
+Build limits	建置上限
+Craft Anything doesn't run {builder}'s commands or set their time limit, so this limit doesn't reach them. A command that runs long is named in the build's feed.	Craft Anything 不會代為執行 {builder} 的命令，也無法設定其逾時上限，因此此限制不適用於這些命令。執行時間過長的命令會顯示在建置動態中。
+From Settings ({time})	沿用設定（{time}）
+No limit	無上限
+Set a project's command time limit	設定專案的命令執行時間上限
+Stop at a limit	達到上限時停止
+What API keys were billed isn't known: the usage record can't be read.	無法得知 API 金鑰的計費金額：使用量記錄無法讀取。
+{n} h	{n} 小時
+{n} min	{n} 分鐘
+{time}, from Settings	{time}，沿用設定
+Billed to API keys so far: {amount}	目前已計費至 API 金鑰：{amount}
+If {builder} uses an API key, the spending it reports counts against this limit. It is checked between the builder's turns, so one turn may go over the limit; Claude Code also stops itself at what is left. Builds on a plan don't count.	若 {builder} 使用 API 金鑰，其回報的花費會計入此上限。檢查會在建置助手的輪次之間進行，因此單一輪次可能會超出上限；Claude Code 也會在剩餘額度用盡時自行停止。使用訂閱方案的建置不計入此上限。
+{builder} runs on another computer over SSH, where Craft Anything doesn't check whether it uses an API key, so this limit doesn't hold its builds.	{builder} 透過 SSH 在另一台電腦上執行，Craft Anything 不會檢查它是否使用 API 金鑰，因此此上限不適用於它的建置。
+Saving the last change…	正在儲存最後一項變更…
+{builder} isn't billed to an API key, so its builds don't count against this limit.	{builder} 不會向 API 金鑰計費，因此其建置不計入此上限。
+{builder} runs on a server of your own, so its builds aren't billed and don't count against this limit.	{builder} 在你自己的伺服器上執行，因此其建置不會計費，也不計入此上限。
+A build {builder} is already running keeps the limit it started with; a change here applies from the next build.	{builder} 正在進行的建置會沿用啟動時的上限；此處的變更將從下一次建置開始套用。
+Show the card	顯示卡片
+Craft Anything counts only builds it bills to an API key itself, so {builder}'s builds aren't counted against a spending limit.	Craft Anything 僅計算由自身透過 API 金鑰計費的建置，因此 {builder} 的建置不會計入花費上限。
+{builder}'s builds count only when it uses an API key. Its spending is then checked between its turns, so one turn may go over the limit.	{builder} 的建置僅在使用 API 金鑰時才會計入。花費會在各輪次之間檢查，因此單一輪次可能會超出上限。
+This answer's cost isn't in the project's usage:	此回答的費用未計入專案使用量：
+Craft Anything {new} is available (you have {now}).	Craft Anything {new} 已推出（目前版本為 {now}）。
+Get it	立即取得
+Later	稍後再說
+Check quietly	靜默檢查
+When the app opens, check quietly for a newer Craft Anything and say so on Home. The check uses the ArtCraft release catalog or GitHub. These servers can see your public IP address and other connection metadata. No answer is fine.	開啟應用程式時，會在背景靜默檢查是否有新版 Craft Anything，並在首頁提示。檢查會連線至 ArtCraft 版本目錄或 GitHub，這些伺服器可能會看到你的公開 IP 位址與其他連線中繼資料。也可以略過不答。
+Craft Anything doesn't set the time limit of {builder}'s own commands, so this limit reaches only the ones it runs through Craft Anything. A command that runs long is named in the build's feed.	Craft Anything 不會設定 {builder} 自身命令的執行時間上限，因此此限制僅適用於透過 Craft Anything 執行的命令。執行時間過長的命令會顯示在建置動態中。
+LM Studio is installed, but its local server isn't running. Start the server in LM Studio, load a model, then press Detect.	已安裝 LM Studio，但其本機伺服器尚未啟動。請在 LM Studio 中啟動伺服器、載入模型，然後按「偵測」。
+Model servers on this computer, such as llama.cpp, LM Studio or Ollama, are found only while they run. One on another port or computer can be added on the Custom endpoint tab.	此電腦上的模型伺服器（如 llama.cpp、LM Studio 或 Ollama）僅在執行中才會被偵測到。位於其他連接埠或電腦的伺服器可在「自訂端點」分頁中新增。

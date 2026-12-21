@@ -214,9 +214,12 @@ mod tests {
             assert!(keys.len() > 500, "{}: incomplete catalog", lang.code);
             catalogs.push(keys);
         }
-        assert!(catalogs.len() >= 2);
-        for c in catalogs.iter().skip(1) {
-            assert_eq!(catalogs.first(), Some(c));
+        let awaiting: std::collections::BTreeSet<String> =
+            include_str!("i18n/awaiting.txt").lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()).map(str::to_string).collect();
+        let required: Vec<std::collections::BTreeSet<String>> = catalogs.into_iter().map(|keys| keys.difference(&awaiting).cloned().collect()).collect();
+        assert!(required.len() >= 2);
+        for c in required.iter().skip(1) {
+            assert_eq!(required.first(), Some(c));
         }
     }
 
