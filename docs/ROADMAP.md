@@ -3456,6 +3456,8 @@ Owner: open · Status: in progress
 - [x] Keep quoted Flutter marker strings as weak hints without identifying an unrelated native
       program as Flutter or directing the reader to its supposed Dart code (#2738).
       — claimed: Afloat16, branch bugfix/r3.12-flutter-marker-triage
+- [x] Mark capped native-layout sources as partial and preserve source limits and coverage when browsing saved or inline evidence, without changing retained-page cursors (#2740).
+      — claimed: Afloat16, branch bugfix/r3.12-native-layout-evidence-caps
 - [x] Read Python 3.14 marshal TYPE_SLICE (`:`) as a non-sequence value (`Value::Other`) instead of a 3-element sequence, so slice constants are no longer mistaken for tuples.
       — claimed: Chr0mium24, branch bugfix/r3.12-python-3-14-slices-type-slice-are-exposed-as
 - [ ] Read released Python 3.15 bytecode and its marshal frozen-dictionary constants,
