@@ -968,6 +968,8 @@ fn core_archive_extract(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
     let mut members: Vec<(String, Member<'_>)> = Vec::new();
     let mut contradictions = Vec::new();
     let listing_truncated;
+    // Bytes unpacked into memory so far: members that would push it past max_bytes are skipped before they are read.
+    let mut collected = 0u64;
     match kind {
         "asar" => {
             let a = asar::parse(&bytes, p.max_files.saturating_mul(2)).map_err(|e| ToolError::new(ErrorCode::GarbledOutput, e.to_string()))?;
@@ -982,8 +984,14 @@ fn core_archive_extract(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
                         Ok(c) => {
                             let src = c.iter().fold(side, |acc, x| acc.join(x));
                             match std::fs::symlink_metadata(&src) {
-                                Ok(m) if m.is_file() && m.len() <= p.max_bytes => match std::fs::read(&src) {
-                                    Ok(b) => members.push((e.path.clone(), Member::Owned(b))),
+                                Ok(m) if m.is_file() && collected.saturating_add(m.len()) > p.max_bytes => {
+                                    members.push((e.path.clone(), Member::Skip("file count or size limit reached".into())));
+                                }
+                                Ok(m) if m.is_file() => match std::fs::read(&src) {
+                                    Ok(b) => {
+                                        collected = collected.saturating_add(b.len() as u64);
+                                        members.push((e.path.clone(), Member::Owned(b)));
+                                    }
                                     Err(err) => members.push((e.path.clone(), Member::Skip(err.to_string()))),
                                 },
                                 _ => members.push((e.path.clone(), Member::Skip("unpacked file not found beside the archive".into()))),
@@ -1015,13 +1023,30 @@ fn core_archive_extract(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
                     members.push((e.name.clone(), Member::Skip(format!("{kind} member is not a regular file"))));
                     continue;
                 }
-                match zip::read_entry(&bytes, e, p.max_bytes) {
-                    Ok(d) => members.push((e.name.clone(), Member::Owned(d))),
+                // A name that could never be written is skipped before it is unpacked, so it doesn't use up the budget.
+                if let Err(r) = safe_components(&e.name) {
+                    members.push((e.name.clone(), Member::Skip(r.into())));
+                    continue;
+                }
+                // Skipped without being unpacked or CRC-checked; the remaining budget also caps a member whose declared size is a lie.
+                let room = p.max_bytes.saturating_sub(collected);
+                if e.uncompressed_size > room {
+                    members.push((e.name.clone(), Member::Skip("file count or size limit reached".into())));
+                    continue;
+                }
+                match zip::read_entry(&bytes, e, room) {
+                    Ok(d) => {
+                        collected = collected.saturating_add(d.len() as u64);
+                        members.push((e.name.clone(), Member::Owned(d)));
+                    }
                     Err(err @ zip::ZipError::CrcMismatch { .. }) => {
                         contradictions.push(json!({"path": e.name, "reason": err.to_string()}));
                         let m = if p.if_tampered == IntegrityPolicy::Continue {
-                            match zip::read_entry_unverified(&bytes, e, p.max_bytes) {
-                                Ok(d) => Member::Owned(d),
+                            match zip::read_entry_unverified(&bytes, e, room) {
+                                Ok(d) => {
+                                    collected = collected.saturating_add(d.len() as u64);
+                                    Member::Owned(d)
+                                }
                                 Err(read_err) => Member::Skip(read_err.to_string()),
                             }
                         } else {
@@ -1522,6 +1547,41 @@ mod tests {
         assert_eq!(r["contradictions"].as_array().unwrap().len(), 1);
         let out = std::path::PathBuf::from(r["output_directory"].as_str().unwrap());
         assert_eq!(std::fs::read(out.join("a.txt")).unwrap(), b"jello");
+    }
+
+    #[test]
+    fn extract_skips_members_past_max_bytes_without_unpacking_them() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut z = fx::zip_stored(&[("a.txt", b"hello"), ("b.txt", b"world")]);
+        // Corrupt b.txt so its CRC would fail if it were unpacked.
+        let pos = z.windows(5).position(|w| w == b"world").unwrap();
+        z[pos] = b'j';
+        let p = dir.path().join("limit.zip");
+        std::fs::write(&p, &z).unwrap();
+        let e = Engine::new(crate::testing::session());
+        let ok = call(&e, "core_archive_extract", json!({"path": p, "max_bytes": 5})).unwrap();
+        let r = &ok["result"];
+        assert_eq!(r["files_written"], 1, "{r}");
+        assert!(r["contradictions"].as_array().unwrap().is_empty(), "{r}");
+        let sk = r["skipped"].as_array().unwrap();
+        assert_eq!(sk.len(), 1, "{r}");
+        assert_eq!(sk[0]["path"], "b.txt");
+        assert!(sk[0]["reason"].as_str().unwrap().contains("limit"));
+        std::fs::remove_dir_all(r["output_directory"].as_str().unwrap()).unwrap();
+    }
+
+    #[test]
+    fn extract_refused_names_do_not_use_up_max_bytes() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("names.zip");
+        std::fs::write(&p, fx::zip_stored(&[("../evil.txt", b"xxxxx"), ("ok.txt", b"hello")])).unwrap();
+        let e = Engine::new(crate::testing::session());
+        let ok = call(&e, "core_archive_extract", json!({"path": p, "max_bytes": 5})).unwrap();
+        let r = &ok["result"];
+        let out = PathBuf::from(r["output_directory"].as_str().unwrap());
+        let written = std::fs::read(out.join("ok.txt"));
+        std::fs::remove_dir_all(&out).unwrap();
+        assert_eq!(written.unwrap(), b"hello", "{r}");
     }
 
     #[test]
