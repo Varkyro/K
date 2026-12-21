@@ -543,6 +543,12 @@ struct Analysed {
     code_sha256: Option<String>,
 }
 
+/// One Kotlin source and its token-scan facts (see `craft_anything_kotlin`).
+struct KotlinAnalysed {
+    path: String,
+    facts: craft_anything_kotlin::KotlinFacts,
+}
+
 /// Build the application graph.
 pub fn analyze_application(input: &AppInput, opts: &AppOptions, cancelled: &dyn Fn() -> bool) -> Result<AppGraph, Cancelled> {
     let file_set: BTreeSet<String> = input.files.iter().map(|f| f.path.clone()).chain(input.listing.iter().map(|(p, _)| p.clone())).collect();
@@ -590,6 +596,7 @@ pub fn analyze_application(input: &AppInput, opts: &AppOptions, cancelled: &dyn 
 
     // ---- analyse every source ----
     let mut analysed: Vec<Analysed> = Vec::new();
+    let mut kotlin_analysed: Vec<KotlinAnalysed> = Vec::new();
     for (i, f) in input.files.iter().enumerate() {
         if i % 8 == 0 && cancelled() {
             return Err(Cancelled);
@@ -597,7 +604,11 @@ pub fn analyze_application(input: &AppInput, opts: &AppOptions, cancelled: &dyn 
         if in_node_modules(&f.path) {
             continue;
         }
-        if is_script(&f.path) {
+        if crate::kotlin_source::is_kotlin(&f.path) {
+            let text = String::from_utf8_lossy(&f.bytes);
+            let facts = craft_anything_kotlin::analyze(&f.path, &text, &craft_anything_kotlin::Limits::default());
+            kotlin_analysed.push(KotlinAnalysed { path: f.path.clone(), facts });
+        } else if is_script(&f.path) {
             let text = String::from_utf8_lossy(&f.bytes);
             let a = js::analyze(&f.path, &text, &opts.limits);
             analysed.push(Analysed { path: f.path.clone(), facts: a.facts, bundle: a.bundle, html: None, host: None, code_sha256: None });
@@ -636,6 +647,10 @@ pub fn analyze_application(input: &AppInput, opts: &AppOptions, cancelled: &dyn 
     for a in &analysed {
         let kind = if a.html.is_some() { "html" } else { "module" };
         let id = b.node(module_id(&a.path), kind, a.path.clone(), Some(&a.path), None, Value::Null);
+        b.edge(pkg_node.as_deref(), id.as_deref(), "contains");
+    }
+    for k in &kotlin_analysed {
+        let id = b.node(module_id(&k.path), "module", k.path.clone(), Some(&k.path), None, Value::Null);
         b.edge(pkg_node.as_deref(), id.as_deref(), "contains");
     }
 
@@ -1067,6 +1082,120 @@ pub fn analyze_application(input: &AppInput, opts: &AppOptions, cancelled: &dyn 
         });
     }
 
+    // ---- Kotlin modules into the graph ----
+    if !kotlin_analysed.is_empty() {
+        // Declared type name → the file that declares it (first wins), for import resolution.
+        let mut type_files: HashMap<&str, &str> = HashMap::new();
+        for k in &kotlin_analysed {
+            for d in &k.facts.declarations {
+                type_files.entry(d.name.as_str()).or_insert(k.path.as_str());
+            }
+        }
+        for k in &kotlin_analysed {
+            if cancelled() {
+                return Err(Cancelled);
+            }
+            let m = k.path.as_str();
+            let mid = module_id(m);
+            let role = role_of(m);
+            let facts = &k.facts;
+            // Imports: resolved to a declaring module when the imported name is declared in
+            // the tree, else an external node named by the first two path segments.
+            let mut kimports: Vec<ResolvedImport> = Vec::new();
+            for imp in &facts.imports {
+                let leaf = imp.path.rsplit('.').next().unwrap_or(&imp.path);
+                let resolved = type_files.get(leaf).filter(|p| **p != m).map(|p| p.to_string());
+                let to = match &resolved {
+                    Some(r) => Some(module_id(r)),
+                    None => {
+                        let ext: String = imp.path.split('.').take(2).collect::<Vec<_>>().join(".");
+                        b.node(format!("external:{ext}"), "external", ext, None, None, Value::Null)
+                    }
+                };
+                b.edge(Some(&mid), to.as_deref(), "import");
+                kimports.push(ResolvedImport { kind: "import".into(), specifier: imp.path.clone(), resolved, line: imp.line });
+            }
+            // Functions.
+            let mut fn_ids: HashMap<String, String> = HashMap::new();
+            for func in &facts.functions {
+                if func.name.starts_with('<') {
+                    continue;
+                }
+                let qname = crate::kotlin_source::qualified_name(func);
+                let id = fn_id(m, &qname, func.line);
+                let attrs = json!({
+                    "kind": "declaration", "modifiers": func.modifiers, "annotations": func.annotations, "calls": func.calls,
+                    "strings": func.strings, "end_line": func.end_line, "parent": func.parent, "start": func.start, "end": func.end,
+                });
+                if let Some(id) = b.node(id, "function", qname.clone(), Some(m), Some(func.line), attrs) {
+                    b.edge(Some(&mid), Some(&id), "defines");
+                    fn_ids.entry(qname).or_insert_with(|| id.clone());
+                    fn_ids.entry(func.name.clone()).or_insert(id);
+                }
+            }
+            let fnode = |name: Option<&str>| -> String { name.and_then(|n| fn_ids.get(n).cloned()).unwrap_or_else(|| mid.clone()) };
+            // Calls within the module.
+            for func in &facts.functions {
+                let qname = crate::kotlin_source::qualified_name(func);
+                let Some(from) = fn_ids.get(&qname).cloned() else { continue };
+                for c in &func.calls {
+                    let last = c.rsplit('.').next().unwrap_or(c);
+                    let target = fn_ids.get(c.as_str()).or_else(|| fn_ids.get(last).filter(|_| !c.contains('.')));
+                    if let Some(t) = target.cloned() {
+                        b.edge(Some(&from), Some(&t), "calls");
+                    }
+                }
+            }
+            // Endpoints, storage, effects, native modules: the typed projection.
+            let proj = crate::kotlin_source::project(facts);
+            for e in &proj.endpoints {
+                let label = match &e.method {
+                    Some(mm) => format!("{mm} {}", e.url),
+                    None => e.url.clone(),
+                };
+                let eid = b.node(format!("endpoint:{label}"), "endpoint", label, None, None, json!({"api": e.api, "literal": e.literal}));
+                b.edge(Some(&fnode(e.function.as_deref())), eid.as_deref(), "requests");
+                if g.endpoints.len() < 10_000 {
+                    g.endpoints.push(e.to_json(m, &role));
+                }
+            }
+            for (rows, kind, out) in [(&proj.storage, "storage", &mut g.storage), (&proj.effects, "effect", &mut g.effects)] {
+                for u in rows {
+                    let nid = b.node(format!("{kind}:{}", u.api), kind, u.api.clone(), None, None, Value::Null);
+                    b.edge(Some(&fnode(u.function.as_deref())), nid.as_deref(), "uses");
+                    if out.len() < 10_000 {
+                        out.push(u.to_json(m, &role));
+                    }
+                }
+            }
+            for n in &proj.native_modules {
+                let nid = b.node(format!("native:{n}"), "native-module", n.clone(), None, None, Value::Null);
+                b.edge(Some(&mid), nid.as_deref(), "loads-native");
+                g.native_modules.push(json!({"name": n, "module": m}));
+            }
+            // Module summary.
+            let file = input.files.iter().find(|x| x.path == k.path);
+            g.modules.push(ModuleSummary {
+                path: k.path.clone(),
+                role,
+                kind: "kotlin".into(),
+                bytes: file.map_or(facts.bytes as u64, |x| x.bytes.len() as u64),
+                sha256: file.map(|x| sha256_hex(&x.bytes)).unwrap_or_default(),
+                fingerprint: facts.fingerprint.clone(),
+                parse_mode: None,
+                parse_note: Some("kotlin token scan".into()),
+                imports: kimports,
+                exports: js::ExportShape::default(),
+                bundlers: Vec::new(),
+                chunk_ids: Vec::new(),
+                bundle_modules: Vec::new(),
+                source_map: None,
+                functions: facts.functions.iter().map(crate::kotlin_source::qualified_name).filter(|n| !n.contains('<')).take(500).collect(),
+                strings: facts.string_values.iter().take(300).cloned().collect(),
+            });
+        }
+    }
+
     // Renderer calls into the bridge: `api.exportNotes(...)` → member node.
     for a in &analysed {
         let m = a.path.as_str();
@@ -1206,6 +1335,12 @@ pub fn analyze_application(input: &AppInput, opts: &AppOptions, cancelled: &dyn 
             truncated_kinds.extend(a.facts.truncated.iter().cloned());
         }
     }
+    for k in &kotlin_analysed {
+        if !k.facts.truncated.is_empty() {
+            truncated_modules += 1;
+            truncated_kinds.extend(k.facts.truncated.iter().cloned());
+        }
+    }
     if !truncated_kinds.is_empty() {
         g.limitations.push((
             "facts_truncated".into(),
@@ -1226,6 +1361,15 @@ pub fn analyze_application(input: &AppInput, opts: &AppOptions, cancelled: &dyn 
                 "{} graph edges were dropped at the {} edge cap (4 x max_nodes); raise max_nodes to keep them.",
                 b.dropped_edges,
                 b.max_nodes.saturating_mul(4)
+            ),
+        ));
+    }
+    if !kotlin_analysed.is_empty() {
+        g.limitations.push((
+            "kotlin_token_scan".into(),
+            format!(
+                "{} Kotlin source(s) were read by a token scan: package, imports, declarations, functions, calls and strings are facts, but no types are solved, so a call's receiver is the chain as written and code inside string templates is not read.",
+                kotlin_analysed.len()
             ),
         ));
     }

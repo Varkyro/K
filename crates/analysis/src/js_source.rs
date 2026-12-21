@@ -276,7 +276,8 @@ fn language(path: &str) -> &'static str {
         "rs" => "rust",
         "go" => "go",
         "py" => "python",
-        "java" | "kt" => "jvm",
+        "java" => "jvm",
+        "kt" | "kts" => "kotlin",
         "swift" | "m" | "mm" => "apple",
         "c" | "h" | "cc" | "cpp" | "hpp" => "c-family",
         "md" => "markdown",
@@ -311,6 +312,14 @@ pub fn build_source_graph(
             f.strings = a.facts.strings.iter().take(500).cloned().collect();
             f.fingerprint = a.facts.fingerprint;
             f.parse_mode = Some(a.facts.mode);
+        } else if crate::kotlin_source::is_kotlin(path) {
+            // Kotlin: token-scan facts, the same projection the application graph uses.
+            let text = String::from_utf8_lossy(bytes);
+            let facts = craft_anything_kotlin::analyze(path, &text, &craft_anything_kotlin::Limits::default());
+            f.imports = facts.imports.iter().take(500).map(|i| i.path.clone()).collect();
+            f.functions = facts.functions.iter().map(crate::kotlin_source::qualified_name).filter(|n| !n.contains('<')).take(500).collect();
+            f.strings = facts.string_values.iter().take(500).cloned().collect();
+            f.fingerprint = facts.fingerprint;
         }
         g.files.push(f);
     }

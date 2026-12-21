@@ -21,6 +21,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("craft-anything-formats", 0),
     ("craft-anything-disasm", 1),
     ("craft-anything-js", 1),
+    ("craft-anything-kotlin", 1),
     ("craft-anything-analysis", 2),
     ("craft-anything-platform", 2),
     ("craft-anything-engines", 3),
@@ -32,7 +33,8 @@ const LAYERS: &[(&str, u8)] = &[
 ];
 
 /// Crates that must build for wasm32-unknown-unknown (static analysis in the browser).
-const WASM_CRATES: &[&str] = &["craft-anything-evidence", "craft-anything-formats", "craft-anything-disasm", "craft-anything-js", "craft-anything-analysis"];
+const WASM_CRATES: &[&str] =
+    &["craft-anything-evidence", "craft-anything-formats", "craft-anything-disasm", "craft-anything-js", "craft-anything-kotlin", "craft-anything-analysis"];
 
 /// UI toolkits only the UI layer may use.
 const UI_ONLY: &[&str] = &["egui", "eframe", "winit", "rfd", "egui_extras", "egui_kittest"];

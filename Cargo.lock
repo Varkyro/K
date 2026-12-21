@@ -1446,6 +1446,7 @@ dependencies = [
  "craft-anything-evidence",
  "craft-anything-formats",
  "craft-anything-js",
+ "craft-anything-kotlin",
  "craft-anything-testkit",
  "serde",
  "serde_json",
@@ -1621,6 +1622,15 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "craft-anything-kotlin"
+version = "0.7.0"
+dependencies = [
+ "hex",
+ "serde",
+ "sha2 0.10.9",
 ]
 
 [[package]]

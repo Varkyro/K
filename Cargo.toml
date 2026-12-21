@@ -20,6 +20,7 @@ craft-anything-evidence = { path = "crates/evidence" }
 craft-anything-formats = { path = "crates/formats" }
 craft-anything-disasm = { path = "crates/disasm" }
 craft-anything-js = { path = "crates/js" }
+craft-anything-kotlin = { path = "crates/kotlin" }
 craft-anything-analysis = { path = "crates/analysis" }
 craft-anything-platform = { path = "crates/platform" }
 craft-anything-engines = { path = "crates/engines" }

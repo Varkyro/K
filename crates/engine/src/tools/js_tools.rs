@@ -143,7 +143,7 @@ fn wanted(path: &str, include_node_modules: bool) -> bool {
         let depth = after.matches('/').count();
         return l.ends_with("/package.json") && (depth == 1 || (after.starts_with('@') && depth == 2));
     }
-    is_script(&l) || l.ends_with(".html") || l.ends_with(".htm") || l.ends_with(".json") || l.ends_with(".map")
+    is_script(&l) || l.ends_with(".html") || l.ends_with(".htm") || l.ends_with(".json") || l.ends_with(".map") || craft_anything_analysis::kotlin_source::is_kotlin(&l)
 }
 
 struct Budget {
