@@ -597,19 +597,157 @@ pub fn json_escape(s: &str) -> String {
     quoted.get(1..quoted.len().saturating_sub(1)).unwrap_or("").to_string()
 }
 
-/// Remove userinfo (`user:pass@`) from a URL and drop query values that obviously hold credentials.
+/// How a query or fragment parameter name is matched against [`CREDENTIAL_PARAMS`], after it is
+/// lower-cased and its `-` turned into `_`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ParamMatch {
+    /// The whole name.
+    Exact,
+    /// The end of the name (`csrf_token`, `x_amz_security_token`).
+    Suffix,
+}
+
+/// Parameter names whose values hold credentials: [`sanitize_url`] keeps the name and replaces
+/// the value. Names are written in their normalised form (lower case, `_` for `-`).
+const CREDENTIAL_PARAMS: &[(&str, ParamMatch)] = &[
+    ("token", ParamMatch::Exact),
+    ("access_token", ParamMatch::Exact),
+    ("id_token", ParamMatch::Exact),
+    ("refresh_token", ParamMatch::Exact),
+    ("code", ParamMatch::Exact),
+    ("code_verifier", ParamMatch::Exact),
+    ("key", ParamMatch::Exact),
+    ("api_key", ParamMatch::Exact),
+    ("apikey", ParamMatch::Exact),
+    ("access_key", ParamMatch::Exact),
+    ("secret", ParamMatch::Exact),
+    ("password", ParamMatch::Exact),
+    ("passwd", ParamMatch::Exact),
+    ("pwd", ParamMatch::Exact),
+    ("pass", ParamMatch::Exact),
+    ("auth", ParamMatch::Exact),
+    ("authorization", ParamMatch::Exact),
+    ("session", ParamMatch::Exact),
+    ("sessionid", ParamMatch::Exact),
+    ("session_id", ParamMatch::Exact),
+    ("sid", ParamMatch::Exact),
+    ("sig", ParamMatch::Exact),
+    ("signature", ParamMatch::Exact),
+    ("jwt", ParamMatch::Exact),
+    ("bearer", ParamMatch::Exact),
+    ("otp", ParamMatch::Exact),
+    ("ticket", ParamMatch::Exact),
+    ("assertion", ParamMatch::Exact),
+    ("samlresponse", ParamMatch::Exact),
+    ("oauth_verifier", ParamMatch::Exact),
+    ("x_amz_credential", ParamMatch::Exact),
+    ("x_goog_credential", ParamMatch::Exact),
+    ("_token", ParamMatch::Suffix),
+    ("_secret", ParamMatch::Suffix),
+    ("_password", ParamMatch::Suffix),
+    ("_signature", ParamMatch::Suffix),
+    ("_apikey", ParamMatch::Suffix),
+    ("_api_key", ParamMatch::Suffix),
+];
+
+/// Longest parameter name [`sanitize_url`] decodes and compares; longer names are not credentials
+/// we know of and are kept as they are.
+const PARAM_NAME_MAX: usize = 128;
+
+/// True when a query or fragment parameter name says its value is a credential. The name is
+/// percent-decoded (ASCII only), lower-cased and `-` read as `_` before it is looked up.
+fn credential_param(name: &str) -> bool {
+    if name.is_empty() || name.len() > PARAM_NAME_MAX {
+        return false;
+    }
+    let bytes = name.as_bytes();
+    let mut norm = String::with_capacity(name.len());
+    let mut i = 0usize;
+    while let Some(&b) = bytes.get(i) {
+        let mut c = b;
+        if b == b'%' {
+            let hex = bytes.get(i + 1..i + 3).and_then(|h| std::str::from_utf8(h).ok()).and_then(|h| u8::from_str_radix(h, 16).ok());
+            if let Some(d) = hex.filter(u8::is_ascii) {
+                c = d;
+                i += 2;
+            }
+        }
+        let c = if c == b'-' { b'_' } else { c.to_ascii_lowercase() };
+        if c.is_ascii() {
+            norm.push(c as char);
+        }
+        i += 1;
+    }
+    let norm = norm.trim_matches(|c: char| c == '[' || c == ']' || c.is_ascii_whitespace());
+    CREDENTIAL_PARAMS.iter().any(|(n, m)| match m {
+        ParamMatch::Exact => norm == *n,
+        ParamMatch::Suffix => norm.len() > n.len() && norm.ends_with(n),
+    })
+}
+
+/// Replace the values of credential parameters in an `a=1&b=2` list, keeping names, order and
+/// separators. Segments without `=` are kept as they are.
+fn redact_params(list: &str) -> String {
+    let mut out = String::with_capacity(list.len());
+    for (i, seg) in list.split('&').enumerate() {
+        if i > 0 {
+            out.push('&');
+        }
+        match seg.split_once('=') {
+            Some((name, value)) if !value.is_empty() && credential_param(name) => {
+                out.push_str(name);
+                out.push('=');
+                out.push_str(REDACTED);
+            }
+            _ => out.push_str(seg),
+        }
+    }
+    out
+}
+
+/// Remove userinfo (`user:pass@`) from a URL and replace the values of query and fragment
+/// parameters that name credentials ([`CREDENTIAL_PARAMS`]) with a fixed marker. Everything else
+/// is kept, so different scripts and pages stay apart. The result is for evidence and display;
+/// navigate and fetch with the original URL.
 pub fn sanitize_url(url: &str) -> String {
     let url = url.trim();
+    let mut url = url.to_string();
     // Strip scheme://userinfo@ → scheme://host…
     if let Some(scheme_end) = url.find("://") {
         let (scheme, rest) = url.split_at(scheme_end + 3);
         let auth_end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
         if let Some(at) = rest.get(..auth_end).and_then(|a| a.rfind('@')) {
             let after = rest.get(at + 1..).unwrap_or("");
-            return format!("{scheme}{after}");
+            url = format!("{scheme}{after}");
         }
     }
-    url.to_string()
+    let (before_fragment, fragment) = match url.split_once('#') {
+        Some((b, f)) => (b, Some(f)),
+        None => (url.as_str(), None),
+    };
+    let mut out = String::with_capacity(url.len());
+    match before_fragment.split_once('?') {
+        Some((path, query)) => {
+            out.push_str(path);
+            out.push('?');
+            out.push_str(&redact_params(query));
+        }
+        None => out.push_str(before_fragment),
+    }
+    if let Some(f) = fragment {
+        out.push('#');
+        // A hash route (`#/cb?token=…`) carries its parameters after its own `?`; an OAuth implicit
+        // flow (`#access_token=…&token_type=…`) puts them in the whole fragment.
+        match f.split_once('?') {
+            Some((route, params)) => {
+                out.push_str(route);
+                out.push('?');
+                out.push_str(&redact_params(params));
+            }
+            None => out.push_str(&redact_params(f)),
+        }
+    }
+    out
 }
 
 /// Header names we keep from a response, by lower-case name. Cookies and credentials are never
@@ -1517,6 +1655,80 @@ mod tests {
         assert_eq!(sanitize_url("https://example.test/@profile"), "https://example.test/@profile");
         assert_eq!(sanitize_url("https://cdn.example.test/icon@2x.png"), "https://cdn.example.test/icon@2x.png");
         assert_eq!(sanitize_url("https://example.test/search?to=reader@example.test"), "https://example.test/search?to=reader@example.test");
+        // Userinfo and a credential parameter together.
+        assert_eq!(sanitize_url("https://u:p@host/cb?token=abc"), "https://host/cb?token=«redacted»");
+    }
+
+    #[test]
+    fn sanitize_url_redacts_credential_query_values() {
+        assert_eq!(sanitize_url("https://host/cb?access_token=SEKRIT1"), "https://host/cb?access_token=«redacted»");
+        for name in [
+            "token",
+            "id_token",
+            "refresh_token",
+            "code",
+            "key",
+            "api_key",
+            "apikey",
+            "secret",
+            "password",
+            "passwd",
+            "pwd",
+            "auth",
+            "session",
+            "sig",
+            "signature",
+        ] {
+            let out = sanitize_url(&format!("https://host/p?{name}=SEKRIT2"));
+            assert_eq!(out, format!("https://host/p?{name}=«redacted»"), "{name}");
+        }
+        // Case, hyphens, a percent-encoded name and known suffixes.
+        assert_eq!(sanitize_url("https://h/?Access_Token=SEKRIT3"), "https://h/?Access_Token=«redacted»");
+        assert_eq!(sanitize_url("https://h/?X-Amz-Signature=SEKRIT4"), "https://h/?X-Amz-Signature=«redacted»");
+        assert_eq!(sanitize_url("https://h/?access%5Ftoken=SEKRIT5"), "https://h/?access%5Ftoken=«redacted»");
+        assert_eq!(sanitize_url("https://h/?csrf_token=SEKRIT6&client_secret=SEKRIT7"), "https://h/?csrf_token=«redacted»&client_secret=«redacted»");
+    }
+
+    #[test]
+    fn sanitize_url_keeps_safe_params_beside_secret_ones() {
+        assert_eq!(
+            sanitize_url("https://host/a.js?v=3&token=SEKRIT8&lang=en&page=2&flag&empty="),
+            "https://host/a.js?v=3&token=«redacted»&lang=en&page=2&flag&empty="
+        );
+        // Names that merely contain a credential word are not credentials.
+        assert_eq!(sanitize_url("https://h/?keyword=rust&monkey=1&passage=3"), "https://h/?keyword=rust&monkey=1&passage=3");
+        // A value with `=` in it is replaced whole.
+        assert_eq!(sanitize_url("https://h/?sig=ab==&x=1"), "https://h/?sig=«redacted»&x=1");
+    }
+
+    #[test]
+    fn sanitize_url_redacts_credential_fragment_values() {
+        // OAuth implicit flow.
+        assert_eq!(
+            sanitize_url("https://app.test/cb#access_token=SEKRIT9&token_type=bearer&expires_in=3600"),
+            "https://app.test/cb#access_token=«redacted»&token_type=bearer&expires_in=3600"
+        );
+        // A hash route with its own query, beside a query secret.
+        assert_eq!(
+            sanitize_url("https://app.test/?code=SEKRIT10#/callback?id_token=SEKRIT11&next=home"),
+            "https://app.test/?code=«redacted»#/callback?id_token=«redacted»&next=home"
+        );
+        // Plain anchors stay as they are.
+        assert_eq!(sanitize_url("https://h/doc#section-2"), "https://h/doc#section-2");
+    }
+
+    #[test]
+    fn sanitize_url_leaves_other_text_alone_and_never_panics() {
+        for s in ["", "not a url", "about:blank", "file:///tmp/app.js", "javascript:void(0)", "inline"] {
+            assert_eq!(sanitize_url(s), s);
+        }
+        // Hostile shapes: separators only, stray percents, non-ASCII, a very long name.
+        let long = format!("https://h/?{}=v", "k".repeat(10_000));
+        for s in ["?", "#", "?&&==#&=&", "https://h/?%=1&%G=2&%e2%82%ac=3#%", "https://h/?tökén=1#ключ=2", "://@?token=x#token=y", long.as_str()] {
+            let out = sanitize_url(s);
+            assert!(!out.contains("=x") && !out.contains("=y"), "{s} -> {out}");
+        }
+        assert_eq!(sanitize_url("://@?token=x#token=y"), "://?token=«redacted»#token=«redacted»");
     }
 
     #[test]

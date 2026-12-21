@@ -16,6 +16,11 @@ fn call(e: &Engine, id: &str, p: Value) -> Result<Value, ToolError> {
 /// A declared secret used to prove redaction; appears in a URL the fake server reports.
 const SECRET: &str = "tok-SECRET-123";
 
+/// Credentials in the page's own address that the caller never declared: an OAuth callback's
+/// query token and an implicit flow's fragment token. They must never reach evidence.
+const PAGE_TOKEN: &str = "page-QUERY-TOKEN-7";
+const FRAGMENT_TOKEN: &str = "page-FRAGMENT-TOKEN-8";
+
 /// Start a fake CDP endpoint. Returns (endpoint url, a flag set true once a WS connection closed).
 fn fake_cdp() -> (String, Arc<AtomicBool>) {
     let (url, ws_seen, _) = fake_cdp_with_dialogs(false);
@@ -85,7 +90,7 @@ fn serve(mut stream: TcpStream, port: u16, ws_seen: Arc<AtomicBool>, dialog_answ
             "id": "PAGE1",
             "type": "page",
             "title": "Test Page",
-            "url": "https://app.test/",
+            "url": format!("https://app.test/cb?access_token={PAGE_TOKEN}&lang=en#id_token={FRAGMENT_TOKEN}"),
             "webSocketDebuggerUrl": format!("ws://127.0.0.1:{port}/devtools/page/PAGE1")
         }]);
         http_json(&mut stream, &list.to_string());
@@ -251,7 +256,7 @@ fn serve_ws(stream: &mut TcpStream, dialog_answered: Arc<AtomicBool>, dialog: bo
                 stream,
                 &json!({"method": "Network.requestWillBeSent", "params": {
                     "requestId": "R1",
-                    "request": {"method": "GET", "url": format!("https://app.test/api/items?auth={SECRET}"),
+                    "request": {"method": "GET", "url": format!("https://app.test/api/items?q={SECRET}"),
                         "headers": {"Authorization": "Bearer abc", "X-Trace": format!("t-{SECRET}")}, "postData": format!("{{\"token\":\"{SECRET}\"}}")},
                     "initiator": {"type": "script"},
                     "type": "XHR"
@@ -402,6 +407,21 @@ fn list_targets_over_http() {
     let targets = v["result"]["targets"].as_array().unwrap();
     assert_eq!(targets.len(), 1);
     assert_eq!(targets[0]["type"], "page");
+}
+
+#[test]
+fn page_address_tokens_never_reach_evidence() {
+    let (url, _) = fake_cdp();
+    let e = Engine::new(crate::testing::session());
+    let list = call(&e, "web_pages_list", json!({"cdp_endpoint": url})).unwrap();
+    let show = call(&e, "web_page_show", json!({"cdp_endpoint": url, "watch_ms": 100})).unwrap();
+    for v in [&list, &show] {
+        let text = v.to_string();
+        assert!(!text.contains(PAGE_TOKEN) && !text.contains(FRAGMENT_TOKEN), "token leaked: {text}");
+    }
+    let shown = list["result"]["targets"][0]["url"].as_str().unwrap();
+    assert_eq!(shown, "https://app.test/cb?access_token=«redacted»&lang=en#id_token=«redacted»");
+    assert!(show["summary"].as_str().unwrap().contains("access_token=«redacted»"), "{}", show["summary"]);
 }
 
 #[test]

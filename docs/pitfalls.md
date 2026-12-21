@@ -1165,6 +1165,13 @@ imports per module and discarded `ModuleFacts.truncated`, so later dependencies 
 role with no limitation. Resolve every retained import, aggregate per-file truncation into one
 named limitation, and make the map partial; test both the old 2,000 boundary and the facts limit.
 
+**A sanitiser that did less than its comment said.** `sanitize_url` was documented as dropping
+query values that hold credentials but only stripped userinfo, so an OAuth callback's
+`?access_token=` or `#access_token=` reached page lists, summaries and captures. Test what a
+sanitiser promises, not only what it was first written for: its doc comment is the test list.
+Redact by a typed table of parameter names and keep the rest, since callers use the result to
+tell scripts apart; navigate and fetch with the original URL.
+
 **Showing settings shows their secrets.** `settings_show` returned the whole settings, plugins'
 `env` values included, which can hold API keys; a tool's output reaches the journal and MCP
 clients. The journal only redacts by field name. When a setting can hold a secret, hide its value
