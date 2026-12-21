@@ -968,6 +968,8 @@ fn core_archive_extract(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
     let mut members: Vec<(String, Member<'_>)> = Vec::new();
     let mut contradictions = Vec::new();
     let listing_truncated;
+    // Bytes already read into memory; each later member may only use what is left of max_bytes.
+    let mut held = 0u64;
     match kind {
         "asar" => {
             let a = asar::parse(&bytes, p.max_files.saturating_mul(2)).map_err(|e| ToolError::new(ErrorCode::GarbledOutput, e.to_string()))?;
@@ -982,10 +984,14 @@ fn core_archive_extract(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
                         Ok(c) => {
                             let src = c.iter().fold(side, |acc, x| acc.join(x));
                             match std::fs::symlink_metadata(&src) {
-                                Ok(m) if m.is_file() && m.len() <= p.max_bytes => match std::fs::read(&src) {
-                                    Ok(b) => members.push((e.path.clone(), Member::Owned(b))),
+                                Ok(m) if m.is_file() && m.len() <= p.max_bytes.saturating_sub(held) => match std::fs::read(&src) {
+                                    Ok(b) => {
+                                        held = held.saturating_add(b.len() as u64);
+                                        members.push((e.path.clone(), Member::Owned(b)));
+                                    }
                                     Err(err) => members.push((e.path.clone(), Member::Skip(err.to_string()))),
                                 },
+                                Ok(m) if m.is_file() => members.push((e.path.clone(), Member::Skip("unpacked file is over the remaining byte limit".into()))),
                                 _ => members.push((e.path.clone(), Member::Skip("unpacked file not found beside the archive".into()))),
                             }
                         }
@@ -1015,13 +1021,20 @@ fn core_archive_extract(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
                     members.push((e.name.clone(), Member::Skip(format!("{kind} member is not a regular file"))));
                     continue;
                 }
-                match zip::read_entry(&bytes, e, p.max_bytes) {
-                    Ok(d) => members.push((e.name.clone(), Member::Owned(d))),
+                let budget = p.max_bytes.saturating_sub(held);
+                match zip::read_entry(&bytes, e, budget) {
+                    Ok(d) => {
+                        held = held.saturating_add(d.len() as u64);
+                        members.push((e.name.clone(), Member::Owned(d)));
+                    }
                     Err(err @ zip::ZipError::CrcMismatch { .. }) => {
                         contradictions.push(json!({"path": e.name, "reason": err.to_string()}));
                         let m = if p.if_tampered == IntegrityPolicy::Continue {
-                            match zip::read_entry_unverified(&bytes, e, p.max_bytes) {
-                                Ok(d) => Member::Owned(d),
+                            match zip::read_entry_unverified(&bytes, e, budget) {
+                                Ok(d) => {
+                                    held = held.saturating_add(d.len() as u64);
+                                    Member::Owned(d)
+                                }
                                 Err(read_err) => Member::Skip(read_err.to_string()),
                             }
                         } else {
@@ -1385,6 +1398,23 @@ mod tests {
         assert!(skipped.iter().any(|s| s["path"] == "ads.txt:hidden"));
         assert!(!ads_exists);
         assert_eq!(x["result"]["files_written"], 1);
+    }
+
+    #[test]
+    fn zip_members_are_not_decompressed_past_the_byte_budget() {
+        let dir = tempfile::tempdir().unwrap();
+        let z = dir.path().join("big.zip");
+        std::fs::write(&z, fx::zip_stored(&[("a.txt", b"123456"), ("b.txt", b"123456"), ("c.txt", b"123456")])).unwrap();
+        let e = Engine::new(crate::testing::session());
+        let x = call(&e, "core_archive_extract", json!({"path": z, "max_bytes": 10})).unwrap();
+        assert_eq!(x["result"]["files_written"], 1);
+        let sk = x["result"]["skipped"].as_array().unwrap();
+        assert_eq!(sk.len(), 2);
+        // Skipped while reading, before the member was held in memory.
+        assert!(sk.iter().all(|s| s["reason"].as_str().unwrap().contains("byte limit")), "{sk:?}");
+        let out = PathBuf::from(x["result"]["output_directory"].as_str().unwrap());
+        assert!(out.join("a.txt").exists());
+        std::fs::remove_dir_all(out).unwrap();
     }
 
     #[test]
