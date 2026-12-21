@@ -57,6 +57,7 @@ const ACTIONS: &[Action] = &[
     // ---- Projects: making something --------------------------------------------------------
     a("start_make",          "start a new project from the Home prompt",       Cli("rebuild <target> <request> --build-with --backend --generate-assets")),
     a("New project › Work on my project", "edit a project the person already has, in place", Cli("rebuild <target> <request> --project-folder --existing")),
+    a("Open repository", "review a browser handoff and choose where to clone", Cli("tool project_repository_clone")),
     a("set_backend_enabled", "turn an AI on or off",                           Cli("ai on <name> / ai off <name>")),
     a("remove_backend",      "remove an AI and its key",                       Cli("ai remove <name>")),
     a("set_agent_program",   "run an agent app from a program it isn't found as", Cli("ai program <name> <path>")),
@@ -180,6 +181,9 @@ const ACTIONS: &[Action] = &[
 /// `CraftApp` methods that aren't person-facing actions: callbacks, polling, drawing, helpers.
 #[rustfmt::skip]
 const PLUMBING: &[(&str, &str)] = &[
+    ("set_repository_link_source", "registers the macOS transport that receives repository links"),
+    ("receive_repository_link", "validates a platform URL and queues it for the confirmation dialog"),
+    ("offer_repository_handoff", "shows a pending repository confirmation when the window is ready"),
     ("approval_set", "shows the project_approvals_set result for set_approval"),
     ("load_asked", "loads kept questions for open_workspace and ask_about_build"),
     ("question_done", "shows the rebuild_question_ask result for ask_about_build"),
@@ -334,13 +338,17 @@ fn pending_tools_do_not_exist_yet() {
 fn named_cli_commands_and_flags_exist() {
     let cli_src = crate_dir().join("../../apps/craft-anything-cli/src");
     let text: String = rust_files(&cli_src).iter().map(|f| std::fs::read_to_string(f).unwrap()).collect::<Vec<_>>().join("\n");
+    let registry = registry();
     let mut missing = Vec::new();
     for act in ACTIONS {
         let Cli(command) = act.headless else { continue };
-        for word in command.split_whitespace().filter(|w| !w.starts_with('<')) {
+        for (index, word) in command.split_whitespace().enumerate().filter(|(_, word)| !word.starts_with('<')) {
             let found = if let Some(flag) = word.strip_prefix("--") {
                 // A clap field (`pub continue_in:`, `out:`) or a flag the CLI reads by hand (`"--allow-run"`).
                 text.contains(&format!(" {}:", flag.replace('-', "_"))) || text.contains(&format!("\"{word}\""))
+            } else if index == 1 && command.starts_with("tool ") {
+                // The generic tool command resolves its argument through the registry.
+                registry.get(word).is_some()
             } else {
                 // A subcommand: an enum variant (`Rebuild(…)`, `Add {`, `List,`).
                 let variant: String = word.split('-').map(|p| p[..1].to_uppercase() + &p[1..]).collect();
