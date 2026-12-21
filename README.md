@@ -272,6 +272,12 @@ run `npm install --ignore-scripts`.
 
 On GitHub, the [latest release](https://github.com/storytold/craft-anything/releases/latest) has every build listed below, and [all releases](https://github.com/storytold/craft-anything/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
 
+**With [Homebrew](https://brew.sh)** on macOS or Linux. The cask is marked as updating itself, so a plain `brew upgrade` skips it; update it with `brew upgrade --cask craft-anything`:
+
+```sh
+brew install --cask craft-anything
+```
+
 ### Windows
 
 | Build | Installer | Portable |
