@@ -862,6 +862,12 @@ navigation vanished from the run's network capture. Only the code that owns a ru
 drains its event queue; steps leave events where they are, and the run keeps them all, tagged
 with the step they arrived in.
 
+**A lexical path check let a planted link carry writes out.** `game_pak_extract` checked each pak
+path for `..` and drives, then made its folders with `create_dir_all`, which follows a link already
+under the output folder, so a hostile pak plus a planted link wrote outside it (#3031). Checking
+the names isn't checking the disk: resolve the root once, make folders one level at a time and
+refuse any part that is a link (`platform::fs::create_new_within`), and test with a real link.
+
 **Exclusive creation left a permission window.** Opening a private temporary file with default
 permissions could let another process retain a readable descriptor before a later chmod. Set
 mode 0600 in the first Unix open for private files. Temporary names must also stay short and

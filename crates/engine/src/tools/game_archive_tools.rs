@@ -15,6 +15,7 @@ use craft_anything_formats::unity_texture;
 use craft_anything_formats::unreal_iostore;
 use craft_anything_formats::unreal_pak::{self, Entry, Footer};
 use craft_anything_formats::{pixels, unreal_texture};
+use craft_anything_platform::fs::{Refused, create_new_within, real_folder};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -1396,16 +1397,15 @@ pub(super) fn new_output(raw: &str) -> Result<PathBuf, ToolError> {
     Ok(out)
 }
 
-/// `rel` (a pak path, `/`-separated) under `root`, or None when a part could climb out or name a drive.
-fn inside(root: &Path, rel: &str) -> Option<PathBuf> {
-    let mut out = root.to_path_buf();
-    for part in rel.split('/') {
-        if part.is_empty() || part == "." || part == ".." || part.contains(['\\', ':']) {
-            return None;
-        }
-        out.push(part);
-    }
-    Some(out)
+/// The parts of `rel` (a pak path, `/`-separated), or None when a part could climb out or name a drive.
+fn plain_parts(rel: &str) -> Option<Vec<&str>> {
+    rel.split('/').map(|part| (!(part.is_empty() || part == "." || part == ".." || part.contains(['\\', ':']))).then_some(part)).collect()
+}
+
+/// Note a refused entry: its line for the examples and its reason's count.
+fn refuse(refused: &mut Vec<String>, reasons: &mut std::collections::BTreeMap<&'static str, usize>, kind: &'static str, line: String) {
+    refused.push(line);
+    *reasons.entry(kind).or_default() += 1;
 }
 
 /// Whether a pak entry can be read here, and whether it's zlib-compressed.
@@ -1521,6 +1521,11 @@ fn encrypted_index(pak: &Pak) -> ToolError {
 fn take_out(pak: &mut Pak, e: &Entry, out: &Path, cancel: &CancelToken) -> Result<(u64, String), ToolError> {
     let zlib = readable(e)?;
     let target = std::fs::OpenOptions::new().write(true).create_new(true).open(out).map_err(|err| ToolError::io(out.display(), err))?;
+    fill(pak, e, zlib, target, out, cancel)
+}
+
+/// Write `e` into `target`, the new, empty file at `out`; a failed copy removes it.
+fn fill(pak: &mut Pak, e: &Entry, zlib: bool, target: std::fs::File, out: &Path, cancel: &CancelToken) -> Result<(u64, String), ToolError> {
     let mut sink = Sink { file: target, hash: Default::default(), written: 0 };
     if let Err(err) = copy_entry(pak, e, zlib, &mut sink, out, cancel) {
         drop(sink);
@@ -1535,8 +1540,8 @@ const MAX_FOLDER_FILES: usize = 5000;
 
 /// Every file under a pak folder into `output`, keeping the layout; files already there are skipped.
 fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, ToolError> {
-    let root = PathBuf::from(&p.output);
-    if !root.is_absolute() {
+    let named = PathBuf::from(&p.output);
+    if !named.is_absolute() {
         return Err(ToolError::invalid("output must be an absolute path"));
     }
     let mut pak = open_pak(ctx, &p.path)?;
@@ -1549,10 +1554,13 @@ fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, Too
         return Err(ToolError::new(ErrorCode::NotFound, format!("There are no files under {prefix} in {}.", pak.name))
             .with_remediation("game_pak_list shows the paths inside; its filter narrows them."));
     }
+    // Resolved once: links under it are refused, so a hostile pak and a planted link can't write elsewhere (#3031).
+    let root = real_folder(&named)?;
     let limit = p.limit.clamp(1, MAX_FOLDER_FILES);
     let cancel = ctx.cancel.clone();
     let (mut taken, mut there, mut bytes, mut looked) = (0usize, 0usize, 0u64, 0usize);
     let mut refused = Vec::new();
+    let mut reasons = std::collections::BTreeMap::<&'static str, usize>::new();
     for e in &under {
         if taken == limit {
             break;
@@ -1560,25 +1568,38 @@ fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, Too
         cancel.check()?;
         looked += 1;
         let file = shown(e);
-        let Some(out) = file.get(prefix.len()..).and_then(|rel| inside(&root, rel)) else {
-            refused.push(format!("{file}: its path would leave the folder"));
+        let Some(parts) = file.get(prefix.len()..).and_then(plain_parts) else {
+            refuse(&mut refused, &mut reasons, "unsafe_name", format!("{file}: its path would leave the folder"));
             continue;
         };
-        if out.exists() {
-            there += 1;
-            continue;
-        }
+        let zlib = match readable(e) {
+            Ok(zlib) => zlib,
+            Err(err) => {
+                refuse(&mut refused, &mut reasons, "unsupported", format!("{file}: {}", err.message));
+                continue;
+            }
+        };
+        let (target, out) = match create_new_within(&root, &parts) {
+            Ok(made) => made,
+            Err(Refused::Exists(_)) => {
+                there += 1;
+                continue;
+            }
+            Err(why) => {
+                refuse(&mut refused, &mut reasons, why.kind(), format!("{file}: {why}"));
+                continue;
+            }
+        };
         if taken % 100 == 0 {
             ctx.report(Some(looked as f32 / under.len() as f32), format!("Taking {file} out of {}", pak.name));
         }
-        let made = out.parent().map_or(Ok(()), std::fs::create_dir_all).map_err(|err| ToolError::io(out.display(), err));
-        match made.and_then(|()| take_out(&mut pak, e, &out, &cancel)) {
+        match fill(&mut pak, e, zlib, target, &out, &cancel) {
             Ok((size, _)) => {
                 taken += 1;
                 bytes += size;
             }
             Err(err) if err.code == ErrorCode::Cancelled => return Err(err),
-            Err(err) => refused.push(format!("{file}: {}", err.message)),
+            Err(err) => refuse(&mut refused, &mut reasons, "copy_failed", format!("{file}: {}", err.message)),
         }
     }
     let left = under.len() - looked;
@@ -1591,7 +1612,7 @@ fn extract_folder(ctx: &mut Ctx<'_>, p: ExtractParams) -> Result<ToolOutput, Too
     );
     let result = json!({
         "folder": prefix, "output": root.display().to_string(), "files": under.len(), "taken": taken, "bytes": bytes,
-        "already_there": there, "refused": refused.len(), "refused_examples": refused.iter().take(20).collect::<Vec<_>>(), "left": left,
+        "already_there": there, "refused": refused.len(), "refused_by_reason": reasons, "refused_examples": refused.iter().take(20).collect::<Vec<_>>(), "left": left,
     });
     let b = builder(ctx, "game_pak_extract", Subject { kind: "archive".into(), sha256: None, name: Some(pak.name.clone()) }, params_json(&p))
         .result(result)
@@ -2416,10 +2437,65 @@ mod tests {
 
     #[test]
     fn a_pak_path_never_leaves_the_folder() {
-        let root = std::path::Path::new("/out");
-        assert_eq!(super::inside(root, "Maps/Level.umap"), Some(root.join("Maps").join("Level.umap")));
+        assert_eq!(super::plain_parts("Maps/Level.umap"), Some(vec!["Maps", "Level.umap"]));
         for bad in ["../x", "Maps/../../x", "C:/x", "a\\..\\b", "", "a//b", "./x"] {
-            assert_eq!(super::inside(root, bad), None, "{bad}");
+            assert_eq!(super::plain_parts(bad), None, "{bad}");
         }
+    }
+
+    /// The folder call with the test pak, into `out`.
+    #[cfg(unix)]
+    fn take_content(out: &std::path::Path) -> serde_json::Value {
+        let e = Engine::new(crate::testing::session());
+        let p = craft_anything_testkit::temp_file("Game-Windows.pak", &pak());
+        e.call("game_pak_extract", json!({"path": p, "file": "game/content/", "output": out}), CallOptions::new(Caller::Mcp)).unwrap().to_json()
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_link_planted_under_the_folder_is_refused_and_counted() {
+        let dir = tempfile::tempdir().unwrap();
+        let outside = tempfile::tempdir().unwrap();
+        let out = dir.path().join("Original");
+        std::fs::create_dir(&out).unwrap();
+        std::os::unix::fs::symlink(outside.path(), out.join("Maps")).unwrap();
+        let v = take_content(&out);
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["refused"].as_u64(), r["refused_by_reason"]["link"].as_u64()), (Some(0), Some(2), Some(2)), "{v}");
+        assert!(r["refused_examples"][0].as_str().unwrap().contains("is a link"), "{v}");
+        assert_eq!(std::fs::read_dir(outside.path()).unwrap().count(), 0, "nothing is written through the link");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_folder_that_is_a_link_is_followed_once_and_contained() {
+        let dir = tempfile::tempdir().unwrap();
+        let real = tempfile::tempdir().unwrap();
+        let outside = tempfile::tempdir().unwrap();
+        let out = dir.path().join("Original");
+        std::os::unix::fs::symlink(real.path(), &out).unwrap();
+        // A link inside the real folder still can't take a file out.
+        std::fs::create_dir(real.path().join("Maps")).unwrap();
+        std::os::unix::fs::symlink(outside.path().join("x"), real.path().join("Maps").join("Level.uexp")).unwrap();
+        let v = take_content(&out);
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["refused_by_reason"]["link"].as_u64()), (Some(1), Some(1)), "{v}");
+        assert_eq!(std::fs::read(real.path().join("Maps").join("Level.umap")).unwrap(), b"level bytes");
+        assert_eq!(r["output"].as_str(), std::fs::canonicalize(real.path()).unwrap().to_str());
+        assert_eq!(std::fs::read_dir(outside.path()).unwrap().count(), 0);
+    }
+
+    #[test]
+    fn a_file_where_a_folder_goes_is_refused_and_the_rest_continue() {
+        let e = Engine::new(crate::testing::session());
+        let p = craft_anything_testkit::temp_file("Game-Windows.pak", &pak());
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("Original");
+        std::fs::create_dir(&out).unwrap();
+        std::fs::write(out.join("Content"), b"a file").unwrap();
+        let v = e.call("game_pak_extract", json!({"path": p, "file": "game/", "output": out}), CallOptions::new(Caller::Mcp)).unwrap().to_json();
+        let r = &v["result"];
+        assert_eq!((r["taken"].as_u64(), r["refused_by_reason"]["not_a_folder"].as_u64()), (Some(0), Some(2)), "{v}");
+        assert_eq!(std::fs::read(out.join("Content")).unwrap(), b"a file");
     }
 }
