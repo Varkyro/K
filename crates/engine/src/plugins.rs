@@ -43,7 +43,7 @@ pub const CALL_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 const MAX_TOOLS: usize = 500;
 
 /// One configured MCP server.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct McpPlugin {
     /// Toolset id and tool-id prefix: lower-case letters, digits and `_`.
     pub id: String,
@@ -164,7 +164,7 @@ impl McpPlugin {
 }
 
 /// `[plugins]` in config.toml.
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(default)]
 pub struct PluginSettings {
     pub mcp: Vec<McpPlugin>,

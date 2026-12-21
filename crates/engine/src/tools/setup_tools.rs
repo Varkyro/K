@@ -218,9 +218,10 @@ pub struct RemovePluginParams {
 }
 
 fn save_settings(ctx: &mut Ctx<'_>, mut next: Settings) -> Result<String, ToolError> {
-    let path = ctx.session.config_dir().join("config.toml");
+    let path = ctx.session.settings_path();
     next.save_to(&path)?;
     ctx.session.settings = next;
+    ctx.session.refresh_settings_stamp();
     Ok(path.display().to_string())
 }
 
@@ -584,11 +585,11 @@ fn engines_install(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolE
     if id == "ghidra" {
         // The session's own file, as every other settings change here: an isolated session must
         // never write the person's real config.toml.
-        let config = ctx.session.config_dir().join("config.toml");
-        let s = &mut ctx.session.settings;
-        if s.ghidra_folder_selects_other(&path) {
-            s.engines.ghidra.install_dir = None;
-            s.save_to(&config)?;
+        let config = ctx.session.settings_path();
+        if ctx.session.settings.ghidra_folder_selects_other(&path) {
+            ctx.session.settings.engines.ghidra.install_dir = None;
+            ctx.session.settings.save_to(&config)?;
+            ctx.session.refresh_settings_stamp();
         }
     }
     Ok(ToolOutput::Value(json!({"installed": id, "path": path.display().to_string()})))
@@ -607,6 +608,43 @@ fn settings_show(ctx: &mut Ctx<'_>, _params: Value) -> Result<ToolOutput, ToolEr
     Ok(ToolOutput::Value(json!({"path": ctx.session.config_dir().join("config.toml").display().to_string(), "settings": settings})))
 }
 
+/// Whether `parts` (a dotted setting key split on `.`) names an optional (not required) field
+/// declared by `Settings`'s JSON Schema, so `with_setting` accepts schema-declared fields that
+/// serialization omits when unset (e.g. `#[serde(skip_serializing_if = ...)]`) while still
+/// rejecting unknown keys and keys inside opaque maps like `ai`.
+fn settings_schema_probe(parts: &[&str]) -> bool {
+    static SCHEMA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    let root = SCHEMA.get_or_init(|| schemars::generate::SchemaSettings::draft2020_12().into_generator().into_root_schema_for::<Settings>().to_value());
+    schema_allows_absent(root, root, parts)
+}
+
+fn schema_allows_absent(root: &Value, node: &Value, parts: &[&str]) -> bool {
+    let Some((first, rest)) = parts.split_first() else { return false };
+    if let Some(props) = node.get("properties").and_then(Value::as_object)
+        && let Some(prop) = props.get(*first)
+    {
+        if rest.is_empty() {
+            let required = node.get("required").and_then(Value::as_array).is_some_and(|req| req.iter().any(|k| k.as_str() == Some(*first)));
+            return !required;
+        }
+        return schema_allows_absent(root, prop, rest);
+    }
+    if let Some(ptr) = node.get("$ref").and_then(Value::as_str).and_then(|r| r.strip_prefix('#'))
+        && let Some(target) = root.pointer(ptr)
+        && schema_allows_absent(root, target, parts)
+    {
+        return true;
+    }
+    for branch_key in ["allOf", "anyOf", "oneOf"] {
+        if let Some(branches) = node.get(branch_key).and_then(Value::as_array)
+            && branches.iter().any(|branch| schema_allows_absent(root, branch, parts))
+        {
+            return true;
+        }
+    }
+    false
+}
+
 /// `settings` with `key` (dotted) set to `value`, checked by reading the result back as
 /// settings. Only keys that exist can be set; `version` belongs to the file format.
 pub fn with_setting(settings: &Settings, key: &str, value: Value) -> Result<Settings, ToolError> {
@@ -616,19 +654,30 @@ pub fn with_setting(settings: &Settings, key: &str, value: Value) -> Result<Sett
     }
     let mut doc = serde_json::to_value(settings).map_err(|e| ToolError::internal(e.to_string()))?;
     let mut pointer = String::new();
+    let mut insert_in: Option<String> = None;
     for (i, part) in parts.iter().enumerate() {
         let Some(obj) = doc.pointer(&pointer).and_then(Value::as_object) else {
             return Err(ToolError::invalid(format!("{} has no settings inside it.", parts.get(..i).unwrap_or_default().join("."))));
         };
+        let next_pointer = format!("{pointer}/{}", part.replace('~', "~0").replace('/', "~1"));
         if !obj.contains_key(*part) {
-            let mut keys: Vec<&str> = obj.keys().map(String::as_str).collect();
-            keys.sort_unstable();
-            return Err(ToolError::invalid(format!("There's no setting {key:?}.")).with_remediation(format!("Keys here: {}.", keys.join(", "))));
+            let is_last = i + 1 == parts.len();
+            if !is_last || !settings_schema_probe(&parts) {
+                let mut keys: Vec<String> = obj.keys().cloned().collect();
+                keys.sort_unstable();
+                return Err(ToolError::invalid(format!("There's no setting {key:?}.")).with_remediation(format!("Keys here: {}.", keys.join(", "))));
+            }
+            insert_in = Some(pointer);
         }
-        pointer.push('/');
-        pointer.push_str(&part.replace('~', "~0").replace('/', "~1"));
+        pointer = next_pointer;
     }
-    if let Some(slot) = doc.pointer_mut(&pointer) {
+    if let Some(parent_pointer) = insert_in {
+        if let Some((last, _)) = parts.split_last()
+            && let Some(parent) = doc.pointer_mut(&parent_pointer).and_then(Value::as_object_mut)
+        {
+            parent.insert((*last).to_string(), value);
+        }
+    } else if let Some(slot) = doc.pointer_mut(&pointer) {
         *slot = value;
     }
     let mut next: Settings = serde_json::from_value(doc)
@@ -643,9 +692,11 @@ pub fn with_setting(settings: &Settings, key: &str, value: Value) -> Result<Sett
 fn settings_set(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, ToolError> {
     let p: SetParams = parse_params(params)?;
     let mut next = with_setting(&ctx.session.settings, &p.key, p.value)?;
-    let path = ctx.session.config_dir().join("config.toml");
+    let path = ctx.session.settings_path();
     next.save_to(&path)?;
+    ctx.session.drop_site_browser_if_chromium_changed(&next);
     ctx.session.settings = next;
+    ctx.session.refresh_settings_stamp();
     Ok(ToolOutput::Value(json!({"set": p.key, "path": path.display().to_string()})))
 }
 
@@ -666,6 +717,116 @@ mod tests {
         assert!(with_setting(&s, "version", json!(9)).is_err());
         assert!(with_setting(&s, "auto_mode.inner", json!(1)).is_err());
         assert!(with_setting(&s, "", json!(1)).is_err());
+    }
+
+    #[test]
+    fn with_setting_accepts_omitted_optional_fields_and_rejects_unknown_keys() {
+        let s = Settings::default();
+        assert_eq!(s.ui_scale, None);
+        assert_eq!(with_setting(&s, "ui_scale", json!(1.7)).unwrap().ui_scale, Some(1.7));
+        assert_eq!(with_setting(&s, "ui_scale", json!(null)).unwrap().ui_scale, None);
+        let mut with_zoom = s.clone();
+        with_zoom.ui_scale = Some(1.5);
+        assert_eq!(with_setting(&with_zoom, "ui_scale", json!(null)).unwrap().ui_scale, None);
+        let bad_type = with_setting(&s, "ui_scale", json!("big")).unwrap_err();
+        assert!(bad_type.message.contains("doesn't fit ui_scale"), "{bad_type:?}");
+        let unknown = with_setting(&s, "ui_scael", json!(1.7)).unwrap_err();
+        assert!(unknown.message.contains("There's no setting"), "{unknown:?}");
+        assert!(unknown.remediation.unwrap_or_default().contains("Keys here:"));
+
+        let opaque_typo = with_setting(&s, "ai.fallback_chian", json!(["Local"])).unwrap_err();
+        assert!(opaque_typo.message.contains("There's no setting"), "{opaque_typo:?}");
+        assert!(opaque_typo.remediation.unwrap_or_default().contains("Keys here:"));
+
+        let mut with_ai = s.clone();
+        with_ai.ai.insert("fallback_chain".into(), toml::Value::Array(vec![toml::Value::String("Local".into())]));
+        let updated = with_setting(&with_ai, "ai.fallback_chain", json!(["Cloud", "Local"])).unwrap();
+        assert_eq!(updated.ai.get("fallback_chain"), Some(&toml::Value::Array(vec![toml::Value::String("Cloud".into()), toml::Value::String("Local".into())])));
+        let ai_typo = with_setting(&with_ai, "ai.fallback_chian", json!(["Local"])).unwrap_err();
+        assert!(ai_typo.message.contains("There's no setting"), "{ai_typo:?}");
+        assert!(ai_typo.remediation.unwrap_or_default().contains("fallback_chain"));
+    }
+
+    #[test]
+    fn settings_set_accepts_ui_scale_omitted_on_disk_with_pending_ui_zoom() {
+        let mut s = crate::testing::session();
+        let path = s.settings_path();
+        s.settings.save_to(&path).unwrap();
+        s.refresh_settings_stamp();
+        assert!(!std::fs::read_to_string(&path).unwrap().contains("ui_scale"));
+
+        let base = s.settings.clone();
+        let mut edited = base.clone();
+        edited.ui_scale = Some(1.5);
+        s.record_ui_edits(&base, &edited);
+
+        let e = Engine::new(s);
+        e.call("settings_set", json!({"key": "ui_scale", "value": 1.7}), CallOptions::new(Caller::Cli)).unwrap();
+        assert_eq!(Settings::load_from(&path).ui_scale, Some(1.7));
+    }
+
+    #[test]
+    fn settings_schema_probe_accepts_every_optional_key_in_settings_schema() {
+        fn collect_optional(root: &Value, node: &Value, prefix: &mut Vec<String>, out: &mut Vec<Vec<String>>) {
+            if let Some(props) = node.get("properties").and_then(Value::as_object) {
+                let required: Vec<&str> =
+                    node.get("required").and_then(Value::as_array).map(|arr| arr.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+                for (key, prop) in props {
+                    prefix.push(key.clone());
+                    if !required.contains(&key.as_str()) {
+                        out.push(prefix.clone());
+                    }
+                    collect_optional(root, prop, prefix, out);
+                    prefix.pop();
+                }
+            }
+            if let Some(ptr) = node.get("$ref").and_then(Value::as_str).and_then(|r| r.strip_prefix('#'))
+                && let Some(target) = root.pointer(ptr)
+            {
+                collect_optional(root, target, prefix, out);
+            }
+            for branch_key in ["allOf", "anyOf", "oneOf"] {
+                if let Some(branches) = node.get(branch_key).and_then(Value::as_array) {
+                    for branch in branches {
+                        collect_optional(root, branch, prefix, out);
+                    }
+                }
+            }
+        }
+
+        let root = schemars::generate::SchemaSettings::draft2020_12().into_generator().into_root_schema_for::<Settings>().to_value();
+        let mut optional_paths = Vec::new();
+        collect_optional(&root, &root, &mut Vec::new(), &mut optional_paths);
+        assert!(!optional_paths.is_empty());
+
+        let dotted: Vec<String> = optional_paths.iter().map(|p| p.join(".")).collect();
+        for expected in
+            ["ui_scale", "plugins.wasm", "engines.ghidra.memory_gb", "engines.tools.chromium", "assets.comfyui.workflow", "build.picture_good_enough"]
+        {
+            assert!(dotted.iter().any(|k| k == expected), "expected optional schema key {expected:?} in {dotted:?}");
+        }
+
+        let default_doc = serde_json::to_value(Settings::default()).unwrap();
+        let mut checked_absent = 0usize;
+        for path in &optional_paths {
+            let parts: Vec<&str> = path.iter().map(String::as_str).collect();
+            assert!(settings_schema_probe(&parts), "probe must accept optional schema key {}", path.join("."));
+            let ptr = format!("/{}", parts.iter().map(|p| p.replace('~', "~0").replace('/', "~1")).collect::<Vec<_>>().join("/"));
+            if default_doc.pointer(&ptr).is_none() && parts.first() != Some(&"version") {
+                checked_absent += 1;
+                // Omitted on default serialization (e.g. skip_serializing_if): `with_setting` must
+                // recognize the key rather than refusing it as unknown.
+                let err = with_setting(&Settings::default(), &path.join("."), json!({"__wrong_type__": true})).unwrap_err();
+                assert!(err.message.contains("doesn't fit"), "expected type check (not unknown key) for {}: {err:?}", path.join("."));
+            }
+        }
+        assert!(checked_absent >= 2, "expected at least ui_scale and plugins.wasm to be absent on default serialization");
+
+        for unknown in
+            [vec!["ui_scael"], vec!["engines", "unknown"], vec!["ai", "fallback_chian"], vec!["not_loaded"], vec!["saved"], vec!["engines", "only_configured"]]
+        {
+            assert!(!settings_schema_probe(&unknown), "probe must reject {unknown:?}");
+        }
     }
 
     /// R5.2: the renderer is chosen without the app, by the word the app's start reads; a word the
