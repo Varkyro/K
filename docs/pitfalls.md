@@ -544,6 +544,12 @@ found; "Built by" then fell back to "Claude Code on github.com-work", an `~/.ssh
 for a second GitHub key, read as a computer to build on. Look programs up and start them with
 `which::search_path` (`Process` and `Launch` do), and leave git servers out of SSH hosts.
 
+**A folder name that stopped meaning one product.** Any file under a folder named `claude.app`
+was taken for the Claude desktop app. Claude Code 2.1.349's macOS installer began keeping each
+version in its own `claude.app` (`versions/bundles/<version>@<hash>/claude.app`) and linking
+`~/.local/bin/claude` there, so every Claude Code install was refused as the desktop app (#3046).
+A check by name needs the surrounding folders too, and a test with the other product's real path.
+
 **Found on Windows, but "isn't on your PATH" when run.** npm installs Gemini CLI, Codex and often
 Claude Code as `gemini.cmd`-style shims; `which` finds them through `PATHEXT`, but Rust starts
 only `.exe` files by bare name, so every build failed (#18). Through `cmd.exe` a prompt with line

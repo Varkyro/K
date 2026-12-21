@@ -410,13 +410,24 @@ fn leads_to_claude_desktop(path: &Path) -> bool {
 /// A file inside the Claude desktop app, which can't build: its older installer names the app
 /// `claude.exe` (`AnthropicClaude\claude.exe`, `AnthropicClaude\app-<version>\claude.exe`), the
 /// Store package keeps it under `WindowsApps\Claude_<version>_<arch>__<publisher>`, and on macOS
-/// it's in `Claude.app`. Only names are compared; nothing is read.
+/// it's in `Claude.app`. Claude Code's own native installer on macOS (2.1.349 and later) also
+/// keeps each version in a `claude.app`, under `versions/bundles/<version>@<hash>/` in its data
+/// folder; that one is Claude Code, not the desktop app (#3046). Only names are compared; nothing
+/// is read.
 pub(crate) fn is_claude_desktop(path: &Path) -> bool {
     path.ancestors().skip(1).take(4).any(|dir| {
         let name = dir.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
         let in_store = dir.parent().and_then(Path::file_name).is_some_and(|p| p.eq_ignore_ascii_case("WindowsApps"));
-        name == "anthropicclaude" || name == "claude.app" || (in_store && name.starts_with("claude_"))
+        name == "anthropicclaude" || (name == "claude.app" && !is_claude_code_bundle(dir)) || (in_store && name.starts_with("claude_"))
     })
+}
+
+/// Whether a `claude.app` folder is one of Claude Code's own version bundles:
+/// `versions/bundles/<version>@<hash>/claude.app`. Only names are compared.
+fn is_claude_code_bundle(app: &Path) -> bool {
+    let named = |dir: Option<&Path>, want: &str| dir.and_then(Path::file_name).is_some_and(|n| n.eq_ignore_ascii_case(want));
+    let bundles = app.parent().and_then(Path::parent);
+    named(bundles, "bundles") && named(bundles.and_then(Path::parent), "versions")
 }
 
 /// The same file in the most recently changed sibling of its missing folder, if there is one.
@@ -1948,11 +1959,23 @@ mod tests {
             r"C:\Users\x\AppData\Local\AnthropicClaude\app-0.10.0\claude.exe",
             r"C:\Program Files\WindowsApps\Claude_4.4212.0.0_x64__pzs8sxrjxfjjc\app\Claude.exe",
             "/Applications/Claude.app/Contents/MacOS/Claude",
+            "/Users/x/Applications/Claude.app/Contents/MacOS/Claude",
+            // A `bundles` folder alone, or a `versions` folder alone, isn't Claude Code's layout.
+            "/Users/x/bundles/1.0@abc/Claude.app/Contents/MacOS/Claude",
+            "/Users/x/versions/1.0@abc/Claude.app/Contents/MacOS/Claude",
         ] {
             let app = PathBuf::from(app.replace('\\', std::path::MAIN_SEPARATOR_STR));
             assert!(is_claude_desktop(&app), "{}", app.display());
         }
-        for cli in [r"C:\Users\x\.local\bin\claude.exe", r"C:\Users\x\AppData\Roaming\npm\claude.cmd", "/Users/x/.claude/local/claude"] {
+        for cli in [
+            r"C:\Users\x\.local\bin\claude.exe",
+            r"C:\Users\x\AppData\Roaming\npm\claude.cmd",
+            "/Users/x/.claude/local/claude",
+            // Claude Code's native installer on macOS since 2.1.349 (#3046), with the full-width
+            // at sign its folder names use.
+            "/Users/x/.local/share/claude/versions/bundles/2.1.352\u{FF20}0123abcd/claude.app/Contents/MacOS/claude",
+            "/Users/x/.local/share/claude/versions/bundles/2.1.352@0123abcd/claude.app/Contents/MacOS/claude",
+        ] {
             let cli = PathBuf::from(cli.replace('\\', std::path::MAIN_SEPARATOR_STR));
             assert!(!is_claude_desktop(&cli), "{}", cli.display());
         }
@@ -2036,6 +2059,41 @@ mod tests {
         #[cfg(unix)]
         std::fs::set_permissions(&other, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
         assert_eq!(find_program_in("codex", path(&[app_dir])), Some(other));
+    }
+
+    /// #3046: Claude Code's native installer on macOS links `~/.local/bin/claude` to a version
+    /// file that links on into `versions/bundles/<version>@<hash>/claude.app/Contents/MacOS/claude`.
+    /// Following the links must find Claude Code, not the desktop app.
+    #[cfg(unix)]
+    #[test]
+    fn claude_codes_own_app_bundle_is_claude_code() {
+        let d = tempfile::tempdir().unwrap();
+        let data = d.path().join("share").join("claude").join("versions");
+        let real = data.join("bundles").join("2.1.352\u{FF20}0123abcd").join("claude.app").join("Contents").join("MacOS").join("claude");
+        std::fs::create_dir_all(real.parent().unwrap()).unwrap();
+        std::fs::write(&real, b"").unwrap();
+        std::fs::set_permissions(&real, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        let version = data.join("2.1.352");
+        std::os::unix::fs::symlink(&real, &version).unwrap();
+        let bin = d.path().join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        let link = bin.join("claude");
+        std::os::unix::fs::symlink(&version, &link).unwrap();
+
+        assert!(!leads_to_claude_desktop(&link), "{}", link.display());
+        assert_eq!(find_program_in("claude", std::env::join_paths([&bin]).ok()), Some(link.clone()));
+        let claude = BackendConfig {
+            name: "Claude Code".into(),
+            kind: crate::BackendKind::AgentCli,
+            model: "claude-code".into(),
+            base_url: None,
+            ssh_host: None,
+            enabled: true,
+        };
+        let path = || std::env::join_paths([&bin]).ok();
+        assert_eq!(program_in_with_desktop(&claude, &BackendOptions::default(), path(), |_| None).unwrap(), "claude", "the name starts Claude Code");
+        let saved = BackendOptions { command: Some(link.display().to_string()), ..Default::default() };
+        assert_eq!(program_in_with_desktop(&claude, &saved, path(), |_| None).unwrap(), link.display().to_string(), "a saved path to it is kept");
     }
 
     /// #1111: when an OpenCode 1.x binary comes first on PATH and an OpenCode 2.x binary is later
