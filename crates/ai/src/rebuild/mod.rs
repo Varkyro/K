@@ -445,7 +445,7 @@ impl RebuildRun {
             notes: notes.clone(),
             feed: feed.clone(),
             assets: false,
-            usage: Some(UsageClock { root: root.clone(), since: Instant::now(), started: false, pending_turns: Vec::new() }),
+            usage: Some(UsageClock { root: root.clone(), since: Instant::now(), started: false, pending_turns: Vec::new(), on_plan: true }),
             self_check: None,
             reset_progress_after_notes: false,
             taken_in_turn: Vec::new(),
@@ -711,6 +711,9 @@ struct UsageClock {
     /// This run has recorded a builder turn, so later turns add to its tally. Until then, the
     /// first turn replaces any tally a failed reset left behind.
     started: bool,
+    /// The builder is a coding agent that runs on a plan. An API key or a local model has none, so
+    /// its turns record no plan: the app would say it hasn't reported limits it never had.
+    on_plan: bool,
     /// Builder turns whose save failed. Their tokens were lost with that save; their reported
     /// prices and whether each was an estimate are kept for the next save that works. One entry
     /// per failed turn, so recovery adds exactly the turns that were lost.
@@ -843,6 +846,7 @@ impl Worker {
         clock.since = Instant::now();
         let unsaved = self.spend.unsaved_billed_usd;
         let root = clock.root.clone();
+        let on_plan = clock.on_plan;
         let save = || {
             ProjectUsage::update(&root, |u| {
                 u.work_ms = u.work_ms.saturating_add(ms);
@@ -862,7 +866,9 @@ impl Worker {
                 }
                 if let Some(AgentEvent::TurnDone { backend, input_tokens, output_tokens, tokens_unknown, cost_usd, cost_is_estimate }) = turn {
                     u.add_run_turn(*input_tokens, *output_tokens, *tokens_unknown, *cost_usd, *cost_is_estimate, first_turn);
-                    u.plan = Some(PlanUsage::record(u.plan.take(), backend, limits, crate::cli_agents::unix_now()));
+                    if on_plan {
+                        u.plan = Some(PlanUsage::record(u.plan.take(), backend, limits, crate::cli_agents::unix_now()));
+                    }
                 } else if clear_unstarted {
                     // A reset that failed before the run must not leave an old line under this run
                     // when it ends without a builder turn.
@@ -1165,6 +1171,10 @@ impl Worker {
         // SSH builds here, so only a coding agent on the other computer skips it.
         if !study::tools_run_remotely(remote, api.is_some()) && stacks::toolchain_in(&ws.app_dir()).is_none() {
             missing_program_stop(&ws.manifest.stack, |p| craft_anything_platform::which(p).is_some(), craft_anything_platform::in_flatpak())?;
+        }
+        // Only a coding agent runs on a plan; the built-in API or local-model loop has none (#3065).
+        if let Some(clock) = self.usage.as_mut() {
+            clock.on_plan = api.is_none();
         }
         self.spend.key_billed = spending::key_billed(&entry.config);
         // A coding agent that says it uses an API key is held to the limit between turns, and

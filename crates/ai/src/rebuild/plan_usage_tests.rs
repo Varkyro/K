@@ -18,7 +18,7 @@ const LIMITED_TURN: &str = concat!(
 fn recorded_turn(ws: &mut Workspace, body: &str) -> ProjectUsage {
     let mut cli = stand_in(ws, body);
     let mut worker = check_worker(ws, false);
-    worker.usage = Some(UsageClock { root: ws.root.clone(), since: Instant::now(), started: false, pending_turns: Vec::new() });
+    worker.usage = Some(UsageClock { root: ws.root.clone(), since: Instant::now(), started: false, pending_turns: Vec::new(), on_plan: true });
     let mut fingerprints = AppFingerprintCache::default();
     worker.builder_turn(ws, &mut cli, "Make the buttons blue", false, None, &mut fingerprints).unwrap();
     ProjectUsage::read(&ws.root).known().unwrap()
@@ -52,4 +52,25 @@ fn a_turn_that_reports_no_limits_says_so() {
     let plan = recorded_turn(&mut ws, &say(worked)).plan.expect("the turn is recorded");
     assert_eq!(plan.agent, "Scripted CLI");
     assert!(plan.windows.is_empty() && plan.reported_at.is_none());
+}
+
+/// A builder on an API key or a local model has no plan, so its turn saves none and the app has
+/// no "hasn't reported its plan's usage limits" line to show for it.
+#[test]
+fn a_turn_of_a_builder_with_no_plan_saves_no_plan() {
+    let (_dir, ws) = project();
+    let mut worker = check_worker(&ws, false);
+    worker.usage = Some(UsageClock { root: ws.root.clone(), since: Instant::now(), started: false, pending_turns: Vec::new(), on_plan: false });
+    let turn = AgentEvent::TurnDone {
+        backend: "Local".into(),
+        input_tokens: 5,
+        output_tokens: 2,
+        tokens_unknown: false,
+        cost_usd: None,
+        cost_is_estimate: false,
+    };
+    worker.record_usage(Some(&turn), &[]);
+    let usage = ProjectUsage::read(&ws.root).known().unwrap();
+    assert!(usage.plan.is_none());
+    assert_eq!(usage.input_tokens, 5, "the turn's tokens are still saved");
 }

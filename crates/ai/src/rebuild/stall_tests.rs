@@ -1398,7 +1398,7 @@ fn an_extractors_saved_costs_replace_its_own_reservations() {
     let mut ws = Workspace::create(dir.path(), "Paid game", "Rebuild it", TargetRef::Local { path: game.path().to_path_buf() }).unwrap();
     ws.set_person(|m| m.build_budget_usd = Some(10.0)).unwrap();
     let mut worker = check_worker(&ws, true);
-    worker.usage = Some(UsageClock { root: ws.root.clone(), since: Instant::now(), started: false, pending_turns: Vec::new() });
+    worker.usage = Some(UsageClock { root: ws.root.clone(), since: Instant::now(), started: false, pending_turns: Vec::new(), on_plan: true });
     worker.gate = Some(ledger::SpendGate::new(&ws.root));
     let own = ledger::SpendGate::new(&ws.root);
     let mut answer = turn(vec![Block::Text { text: "Took them out.".into() }], StopReason::EndTurn).unwrap();
