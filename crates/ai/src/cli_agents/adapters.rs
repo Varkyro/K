@@ -413,10 +413,11 @@ impl AgentAdapter for Plain {
 
 /// Claude Code settings with one PostToolUse hook, run after every tool call: our CLI hands over
 /// the notes waiting in `dir` (`craft-anything-cli builder-notes <dir>`). Paths use forward
-/// slashes and quotes so the hook's shell reads them the same on every platform.
+/// slashes and are shell-quoted (`ssh::shell_quote`), so the hook's shell reads them as plain text: `$(..)`, backticks
+/// and quotes in a project folder name are never run.
 pub fn notes_hook_settings(cli: &str, dir: &std::path::Path) -> String {
-    let fwd = |s: &str| s.replace('\\', "/");
-    let command = format!("\"{}\" builder-notes \"{}\"", fwd(cli), fwd(&dir.display().to_string()));
+    let quote = |s: &str| crate::ssh::shell_quote(&s.replace('\\', "/"));
+    let command = format!("{} builder-notes {}", quote(cli), quote(&dir.display().to_string()));
     json!({"hooks": {"PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": command, "timeout": 10}]}]}}).to_string()
 }
 

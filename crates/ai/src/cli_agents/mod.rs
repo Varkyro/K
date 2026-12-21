@@ -3196,7 +3196,10 @@ mod tests {
         let settings: serde_json::Value = serde_json::from_str(&b[b.iter().position(|x| x == "--settings").unwrap() + 1]).unwrap();
         let hook = &settings["hooks"]["PostToolUse"][0];
         assert_eq!(hook["matcher"], "*");
-        assert_eq!(hook["hooks"][0]["command"], "\"/opt/ca/craft-anything-cli\" builder-notes \"C:/p/inbox/notes\"");
+        assert_eq!(hook["hooks"][0]["command"], "/opt/ca/craft-anything-cli builder-notes C:/p/inbox/notes");
+        let odd = adapters::notes_hook_settings("/opt/ca/cli", Path::new("/p/$(x)`y`\"z'w/notes"));
+        let odd: serde_json::Value = serde_json::from_str(&odd).unwrap();
+        assert_eq!(odd["hooks"]["PostToolUse"][0]["hooks"][0]["command"], r#"/opt/ca/cli builder-notes '/p/$(x)`y`"z'\''w/notes'"#);
         let no_hook = build_args(adapter_for("claude-code").as_ref(), &BackendOptions::default(), "q", "PRE", &local, None, Access::Analyse);
         assert!(!no_hook.contains(&"--settings".to_string()));
         assert!(McpCommand::local_or_remote(true, None, Some(PathBuf::from("/p/inbox"))).notes.is_none(), "a remote builder can't reach this computer's files");
