@@ -1134,8 +1134,9 @@ impl CraftApp {
             self.settings.ai = s.settings.ai.clone();
             // What the session last saved stays its own, so the next save writes only what
             // changed since then over the file (another process may have changed the rest).
-            self.settings.saved = s.settings.saved.clone();
-            s.settings = self.settings.clone();
+            // Only this copy's own edits go in: the session may have re-read config.toml since (a
+            // model pick), and a stale value here mustn't undo another program's.
+            self.settings.push_edits_onto(&mut s.settings);
             drop(s);
             self.settings_dirty = false;
             self.view_dirty = true;
@@ -3049,8 +3050,7 @@ impl eframe::App for CraftApp {
                 session.label("Save settings on exit");
                 // AI changes belong to the session; keep the app's other pending edits.
                 self.settings.ai = session.settings.ai.clone();
-                self.settings.saved = session.settings.saved.clone();
-                session.settings = self.settings.clone();
+                self.settings.push_edits_onto(&mut session.settings);
                 session.settings.clone()
             });
             // Saved after the session is let go: the save may wait (a bounded time) for another

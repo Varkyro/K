@@ -938,6 +938,29 @@ impl Settings {
         }
     }
 
+    /// Push these settings' own edits (what differs from their saved view) into `onto`, the
+    /// session's settings, which keep their saved view. A copy kept apart from the session (the
+    /// app's) uses this to follow the session after something else rewrote it (a model pick
+    /// re-reads config.toml), so the next save writes only this copy's edits, not its older
+    /// values for the rest. Afterwards both hold the result, and this copy's saved view is what it
+    /// pushed: its next edits count from there, not from an older read.
+    pub fn push_edits_onto(&mut self, onto: &mut Settings) {
+        let mut next = self.clone();
+        if let (Some(base), Ok(mut table), Ok(mine)) = (&self.saved.0, toml::Table::try_from(&*onto), toml::Table::try_from(&*self)) {
+            apply_changes(&mut table, base, &mine);
+            if let Ok(mut merged) = table.try_into::<Settings>() {
+                merged.engines.only_configured = self.engines.only_configured;
+                merged.not_loaded = self.not_loaded.clone();
+                next = merged;
+            }
+        }
+        let pushed = SavedView::of(&next);
+        next.saved = onto.saved.clone();
+        *self = next.clone();
+        self.saved = pushed;
+        *onto = next;
+    }
+
     pub fn engine_store_dir(&self) -> PathBuf {
         self.engines.store_dir.clone().unwrap_or_else(|| config_dir().join("engines"))
     }
@@ -1331,6 +1354,32 @@ default = "Claude Code"
         let newer = session.saved.clone();
         session.saved_by(&before, &snapshot);
         assert!(session.saved.same(&newer));
+    }
+
+    /// The app's copy follows the session after a model pick re-read config.toml: only the app's
+    /// own edits are written, not its older value of a setting another program changed since,
+    /// even one the app itself changed and saved before.
+    #[test]
+    fn edits_pushed_onto_the_session_keep_what_another_program_saved() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("config.toml");
+        Settings::default().save_to(&path).unwrap();
+        let mut app = Settings::load_from(&path);
+        let mut session = app.clone();
+        app.theme = "studio".into();
+        app.push_edits_onto(&mut session);
+        session.save_to(&path).unwrap();
+        let mut other = Settings::load_from(&path);
+        other.theme = "studio-light".into();
+        other.save_to(&path).unwrap();
+        // The session re-reads the file (as a model pick does); the app's copy still has its older theme.
+        session = Settings::load_from(&path);
+        app.language = "de".into();
+        app.push_edits_onto(&mut session);
+        assert_eq!((app.theme.as_str(), app.language.as_str()), ("studio-light", "de"));
+        session.save_to(&path).unwrap();
+        let saved = Settings::load_from(&path);
+        assert_eq!((saved.theme.as_str(), saved.language.as_str()), ("studio-light", "de"));
     }
 
     /// A save waits for another process's save only so long, then says so and writes nothing.
