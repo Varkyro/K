@@ -250,7 +250,7 @@ pub fn looks_secret(t: &str) -> bool {
         || (t.starts_with("npm_") && t.len() >= 20)
 }
 
-fn is_secret_header(name: &str) -> bool {
+pub(crate) fn is_secret_header(name: &str) -> bool {
     let l = name.to_ascii_lowercase();
     CREDENTIAL_HEADERS.contains(&l.as_str())
         || ["cookie", "auth", "token", "secret", "password", "credential", "csrf", "xsrf", "session", "signature", "api-key", "apikey", "-key"]

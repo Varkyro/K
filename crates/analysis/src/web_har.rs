@@ -2,8 +2,9 @@
 //! grouped by path template, with privacy built in.
 //!
 //! What is never kept: cookie values, `Authorization`/`Proxy-Authorization`/API-key style header
-//! values, URL user-info, credential-looking query values, and any body value — JSON bodies are
-//! reduced to their outline (keys and types). Secrets the caller names are redacted wherever
+//! values, `Bearer`/`Basic` or token-shaped header values under any header name, URL user-info,
+//! credential-looking query values, and any body value – JSON bodies are reduced to their outline
+//! (keys and types). Secrets the caller names are redacted wherever
 //! they appear in kept text, in raw, percent-encoded and JSON-escaped spellings; a sensitive value
 //! used as a JSON property name drops that property.
 
@@ -457,6 +458,13 @@ fn body_outline(
     json!({"kind": if mime_l.is_empty() { "unknown".to_string() } else { red.text(&format!("{pointer}/mime"), &mime_l) }, "bytes": bytes})
 }
 
+/// A header value that is a credential by its form, whatever the header is called: a `Bearer`/`Basic` scheme or a known token shape.
+fn holds_credential(v: &str) -> bool {
+    let v = v.trim();
+    let scheme = v.split_once(char::is_whitespace).map(|(s, rest)| (s.to_ascii_lowercase(), rest.trim()));
+    matches!(scheme, Some((s, rest)) if (s == "bearer" || s == "basic") && !rest.is_empty()) || v.split_whitespace().any(crate::standin::looks_secret)
+}
+
 fn headers_view(h: &[(String, String)], pointer: &str, red: &mut Redactor) -> Vec<Value> {
     h.iter()
         .take(200)
@@ -468,7 +476,7 @@ fn headers_view(h: &[(String, String)], pointer: &str, red: &mut Redactor) -> Ve
             }
             let l = n.to_ascii_lowercase();
             let p = format!("{pointer}/{i}/value");
-            if CREDENTIAL_HEADERS.contains(&l.as_str()) {
+            if crate::standin::is_secret_header(n) || holds_credential(v) {
                 red.log.push(json!({"pointer": p, "reason": "auth-header"}));
                 Some(json!({"name": n, "value": null, "redacted": "auth-header"}))
             } else if matches!(l.as_str(), "referer" | "origin" | "location") {
@@ -841,6 +849,24 @@ mod tests {
         assert_eq!(outline["properties"]["id"], "integer");
         assert!(outline["properties"].get("hunter2").is_none(), "sensitive property name dropped");
         assert_eq!(v["entries"][1]["response_body"]["outline"]["properties"]["error"], "string");
+    }
+
+    #[test]
+    fn custom_credential_headers_are_redacted() {
+        let har = r#"{"log":{"version":"1.2","creator":{"name":"t","version":"1"},"entries":[
+          {"startedDateTime":"2026-01-01T00:00:00Z","time":1,
+           "request":{"method":"GET","url":"https://api.example.test/x","headers":[
+             {"name":"X-Auth","value":"Bearer abc123"},{"name":"X-Proxy","value":"basic dXNlcjpwdw=="},
+             {"name":"X-Upstream","value":"Bearer abc123"},{"name":"X-Api-Token","value":"plain"},{"name":"X-Forward","value":"ghp_abcdefghijklmnop"},
+             {"name":"X-Trace","value":"trace-1"}]},
+           "response":{"status":200,"headers":[],"content":{"size":0,"mimeType":""}},"timings":{}}]}}"#;
+        let v = inspect_har(har.as_bytes(), &HarOptions { limit: 50, max_entries: 1000, ..Default::default() }).unwrap();
+        let headers = &v["entries"][0]["request_headers"];
+        for i in 0..5 {
+            assert_eq!(headers[i]["value"], Value::Null, "header {i} kept");
+            assert_eq!(headers[i]["redacted"], "auth-header");
+        }
+        assert_eq!(headers[5]["value"], "trace-1");
     }
 
     #[test]

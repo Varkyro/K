@@ -282,7 +282,8 @@ fn overlapping_and_adjacent_secrets_never_leak_suffixes_in_har_or_standin() {
     ];
 
     let har_out = inspect_har(&har, &HarOptions { hidden_values: hidden.clone(), limit: 10, max_entries: 100, ..Default::default() }).unwrap();
-    assert_eq!(har_out["entries"][0]["request_headers"][0]["value"], "[redacted]");
+    // A `Bearer` value is a credential under any header name, so it is dropped whole.
+    assert_eq!(har_out["entries"][0]["request_headers"][0]["value"], serde_json::Value::Null);
     assert_eq!(har_out["entries"][0]["request_headers"][1]["value"], "[redacted]");
     assert_eq!(har_out["entries"][0]["request_headers"][2]["value"], "前[redacted]后");
     let mut har_strings = BTreeSet::new();
