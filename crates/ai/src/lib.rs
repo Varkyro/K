@@ -1232,11 +1232,11 @@ impl AiHub {
             if b.config.kind == BackendKind::OpenaiCompatible {
                 // A local server holds no key; a hosted one is only ready once its key is somewhere.
                 if openai::is_opencode_go(base) || providers::of_base(base).is_some() {
-                    return self.keys.resolve(name, b.config.kind).is_some() || go_env_key(base).is_some() || providers::env_key(base).is_some();
+                    return self.keys.resolve_for(name, b.config.kind, Some(base)).is_some() || go_env_key(base).is_some() || providers::env_key(base).is_some();
                 }
                 return true;
             }
-            !b.config.kind.needs_key() || self.keys.resolve(name, b.config.kind).is_some()
+            !b.config.kind.needs_key() || self.keys.resolve_for(name, b.config.kind, b.config.base_url.as_deref()).is_some()
         })
     }
 
@@ -1330,10 +1330,11 @@ impl AiHub {
     /// a saved AI's name with another address would send that key there.
     fn key_for(&self, e: &BackendEntry, explicit: Option<String>, stored: bool) -> Result<String, ToolError> {
         let base = e.config.base_url.as_deref().unwrap_or("");
+        let own_base = e.config.base_url.as_deref();
         explicit
             .map(|k| k.trim().to_string())
             .filter(|k| !k.is_empty())
-            .or_else(|| if stored { self.keys.resolve(&e.config.name, e.config.kind) } else { kind_env_key(e.config.kind, e.config.base_url.as_deref()) })
+            .or_else(|| if stored { self.keys.resolve_for(&e.config.name, e.config.kind, own_base) } else { kind_env_key(e.config.kind, own_base) })
             .or_else(|| go_env_key(base).or_else(|| providers::env_key(base)))
             .ok_or_else(|| {
                 let var = if openai::is_opencode_go(base) {
@@ -1744,7 +1745,7 @@ impl AiHub {
         let (tx, rx) = std::sync::mpsc::channel();
         for (i, e) in entries.iter().enumerate() {
             let e = e.clone();
-            let key = self.keys.resolve(&e.config.name, e.config.kind);
+            let key = self.keys.resolve_for(&e.config.name, e.config.kind, e.config.base_url.as_deref());
             let tx = tx.clone();
             let _ = std::thread::Builder::new().name("ai-reach".into()).spawn(move || {
                 let _ = tx.send((i, reach(&e, key)));

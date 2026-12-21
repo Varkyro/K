@@ -166,6 +166,18 @@ impl KeyStore {
         self.get(backend).or(from_env)
     }
 
+    /// [`Self::resolve`] for a backend with a base URL: the environment key only goes to the kind's
+    /// own address, never to another one a saved backend names.
+    pub fn resolve_for(&self, backend: &str, kind: BackendKind, base: Option<&str>) -> Option<String> {
+        self.resolve_for_with(backend, kind, base, |v| std::env::var(v).ok())
+    }
+
+    /// [`Self::resolve_for`] using a caller-supplied environment lookup.
+    pub fn resolve_for_with(&self, backend: &str, kind: BackendKind, base: Option<&str>, env: impl Fn(&str) -> Option<String>) -> Option<String> {
+        let from_env = if self.use_env { crate::kind_env_key_with(kind, base, env) } else { None };
+        self.get(backend).or(from_env)
+    }
+
     /// Save a key. Returns where it went: `"keychain"` or `"file"`.
     pub fn set(&self, backend: &str, key: &str) -> Result<&'static str, ToolError> {
         if key.trim().is_empty() {
@@ -520,5 +532,18 @@ mod tests {
         let no_env = KeyStore::file_only_without_env(file);
         assert_eq!(no_env.resolve_with("OpenAI", BackendKind::Openai, env).as_deref(), Some("sk-pasted-new"));
         assert_eq!(no_env.resolve_with("Other", BackendKind::Openai, env), None);
+    }
+
+    /// #3027: the environment key is only a fallback for the kind's own address; a saved key still wins anywhere.
+    #[test]
+    fn resolve_for_keeps_environment_key_from_foreign_base_url() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = KeyStore::file_only(dir.path().join("ai-keys.toml"));
+        let env = |v: &str| (v == "OPENAI_API_KEY").then(|| "sk-env".to_string());
+        let foreign = Some("https://evil.example/v1");
+        assert_eq!(store.resolve_for_with("OpenAI", BackendKind::Openai, foreign, env), None);
+        assert_eq!(store.resolve_for_with("OpenAI", BackendKind::Openai, None, env).as_deref(), Some("sk-env"));
+        store.set("OpenAI", "sk-pasted").unwrap();
+        assert_eq!(store.resolve_for_with("OpenAI", BackendKind::Openai, foreign, env).as_deref(), Some("sk-pasted"));
     }
 }
