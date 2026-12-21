@@ -1,6 +1,7 @@
 # UI localisation
 
 The desktop app offers **Čeština** (`cs`), **Deutsch** (`de`), **Eesti** (`et`), **Español** (`es`), **Italiano** (`it`), **ქართული** (`ka`),
+**Polski** (`pl`),
 **한국어** (`ko`), **Русский** (`ru`), **Tiếng Việt** (`vi`), **Português (Brasil)** (`pt-br`), **Türkçe** (`tr`), **ไทย** (`th`), **简体中文** (`zh-hans`) and **繁體中文** (`zh-hant`), alongside
 English, French and Japanese, in **Settings → General → Language**. The choice is saved in the
 existing `language` setting. **System** uses the operating system's preferred
@@ -53,6 +54,24 @@ Product and technology names, tool ids and shortcuts keep their spelling. The ki
 request also knows *gioco* and *sito*, so a translated suggestion keeps its project kind. Clean room is
 *Camera bianca* and Deep mode is *modalità Approfondita*.
 
+## Polish
+
+**Polski** (`pl`) addresses the person informally ("ty") and avoids forms that show gender. `pl` and
+`pl-PL` select it, as does the system language when it is Polish. `crates/ui-egui/src/i18n/pl/` has
+the same keys as the other catalogs, written from the English source strings. It was drafted with an
+AI; a native speaker approved the glossary and the saved-builder replacement notice. Corrections are
+welcome. Product, technology and engine names, tool ids and shortcuts keep their spelling, and
+**Clean room** stays in English. The glossary: *Głęboki* / *tryb głęboki* (Deep),
+*Analiza / Budowa / Kontrola / Gotowe* (Study / Build / Check / Ready), *wersja* (a finished build),
+*odtworzenie* (rebuild), *wykonawca* (builder), *agent programujący* (coding agent), *model AI*
+(brain), *Dowody* (Evidence), *ustalenie* (finding), *Cel* (target), *Warsztat* (workbench),
+*Niewiadome* (Unknowns) and *Zgody* (Approvals).
+
+The kind detection that reads a request also knows *gra* for a game and *strona internetowa*,
+*strona www* and *witryna* for a website, in their cases. The first thing named in the nominative or
+accusative is the one to build, so *Zrób z tej gry stronę internetową* is a website. The verb in
+*który gra muzykę* ("which plays music") is not a game.
+
 ## Vietnamese
 
 **Tiếng Việt** (`vi`) addresses the person as *bạn*. `vi` and `vi-VN` select it, as does the system
@@ -77,7 +96,8 @@ and *oyun* with its endings as whole words (so *oyuncak*, a toy, stays an app), 
 so a translated suggestion keeps its project kind.
 
 The saved-builder replacement notice on Make, at build starts and after Just ask uses a UI catalog entry.
-Its Turkish wording was reviewed and approved by native speaker @MacallanTheRoot; other catalogs
+Its Turkish wording was reviewed and approved by native speaker @MacallanTheRoot, and its Polish
+wording by a native speaker; other catalogs
 retain the existing English notice pending their own reviews. Builder names are filled after lookup.
 The headless `builder_notice` (CLI, MCP and questions) keeps its English contract. Question
 answers also carry optional `builder_replacement` names (`saved` and `used`), which Just ask
@@ -94,7 +114,7 @@ Thai glyphs come from Noto Sans Thai in craft-fonts, which the script test in `t
 ## Scope and format
 
 The catalogs in `crates/ui-egui/src/i18n/` (one folder per language: `cs/`, `de/`, `es/`, `et/`,
-`it/`, `ka/`, `ko/`, `pt-br/`, `ru/`, `th/`, `tr/`, `vi/`, `zh-hans/` and `zh-hant/`) contain
+`it/`, `ka/`, `ko/`, `pl/`, `pt-br/`, `ru/`, `th/`, `tr/`, `vi/`, `zh-hans/` and `zh-hant/`) contain
 original translations under the repository's MIT OR Apache-2.0 licence. Each `.tsv` file in a
 folder has UTF-8 lines with two columns: `English source<TAB>translation`. Comments begin with
 `#`; `\n` represents a newline. `build.rs` joins a folder's files in name order, and the language
@@ -117,7 +137,7 @@ descriptions, logs and exported reports retain their original text. The CLI,
 MCP, tool IDs, stored project data and the separate browser viewer are unchanged.
 
 Keep placeholders such as `{name}` and `{n}` intact, along with command IDs,
-shortcuts, escapes and trailing `…`. Update every catalog (`cs`, `de`, `es`, `et`, `it`, `ka`, `ko`, `pt-br`, `ru`, `th`, `tr`, `vi`, `zh-hans`, `zh-hant`)
+shortcuts, escapes and trailing `…`. Update every catalog (`cs`, `de`, `es`, `et`, `it`, `ka`, `ko`, `pl`, `pt-br`, `ru`, `th`, `tr`, `vi`, `zh-hans`, `zh-hant`)
 when English source keys change; the tests require matching key sets. Common terms include 净室 / 淨室 (Clean room), 深度 (Deep),
 构建 / 建置 (Build), 证据 / 證據 (Evidence), and 项目 / 專案 (Project).
 The Korean catalog `ko/` uses 클린룸 (Clean room), 심층 (Deep), 분석 / 만들기 / 검사 / 완성

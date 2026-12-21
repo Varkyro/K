@@ -1,0 +1,1547 @@
+# pl: original Polish UI translations. Licensed MIT OR Apache-2.0.
+# UTF-8: English source<TAB>translation. Keep placeholders and escapes intact.
+Default (its own settings)	Domyślne (własne ustawienia)
+OpenCode default	Domyślny w OpenCode
+Model default	Domyślne dla modelu
+Thinking depth	Głębokość rozumowania
+OpenCode model	Model w OpenCode
+Remote program	Program zdalny
+Reload models	Wczytaj modele ponownie
+Apply	Zastosuj
+No chat models are visible in {agent}. Check its setup, then reload.	W {agent} nie widać żadnych modeli czatu. Sprawdź jego konfigurację i wczytaj ponownie.
+The saved model is no longer visible. Choose another model or the {agent} default.	Zapisany model nie jest już widoczny. Wybierz inny model lub domyślny w {agent}.
+OpenCode has no visible chat models. Connect a provider in OpenCode, then reload.	W OpenCode nie widać żadnych modeli czatu. Połącz dostawcę w OpenCode i wczytaj ponownie.
+The saved model is no longer visible. Choose another model or the OpenCode default.	Zapisany model nie jest już widoczny. Wybierz inny model lub domyślny w OpenCode.
+The saved thinking depth is unavailable for this model. Choose its default or an offered depth.	Zapisana głębokość rozumowania jest niedostępna dla tego modelu. Wybierz domyślną lub jedną z oferowanych.
+List an agent's models	Wyświetl modele agenta
+Choose an agent's model and thinking	Wybierz model i głębokość rozumowania agenta
+ GB	 GB
+ and {n} more	 i jeszcze {n}
+ {ascii}	 {ascii}
+ · ${c:.2}	 · ${c:.2}
+ · ssh {h}	 · ssh {h}
+(1 picture attached)	(załączono 1 obraz)
+({n} pictures attached)	(załączone obrazy: {n})
+, ${c:.4}	, ${c:.4}
+.NET application graph	Graf aplikacji .NET
+.NET apps	Aplikacje .NET
+.NET assembly overview	Przegląd zestawu .NET
+.NET native calls	Wywołania natywne .NET
+.NET types and methods	Typy i metody .NET
+/btw {}	/btw {}
+0x… or number	0x… lub liczba
+A .NET program (C#, F# or VB)	Program .NET (C#, F# lub VB)
+A DOS program	Program dla systemu DOS
+A Java program	Program w Javie
+A Linux (or Unix) program	Program dla systemu Linux (lub Unix)
+A Mac or iPhone program	Program na Maca lub iPhone'a
+A SQLite database (how an app stores its data)	Baza danych SQLite (tak aplikacja przechowuje swoje dane)
+A WebAssembly module (code that runs in a browser)	Moduł WebAssembly (kod działający w przeglądarce)
+A Windows program	Program dla systemu Windows
+A ZIP archive	Archiwum ZIP
+A bundle of ready-made code that many programs share.	Pakiet gotowego kodu, z którego korzysta wiele programów.
+A coding agent such as Claude Code builds it, and an AI answers your questions in plain words. Change this any time in Settings → AI.	Buduje to agent programujący, np. Claude Code, a na Twoje pytania prostym językiem odpowiada AI. Możesz to zmienić w każdej chwili w sekcji Ustawienia → AI.
+A command's output shows here when it finishes.	Wynik polecenia pojawi się tutaj po jego zakończeniu.
+A copy to try something else from here.	Kopia, w której można od tego miejsca spróbować czegoś innego.
+A file of machine code that a computer can run directly, like an .exe or an app.	Plik z kodem maszynowym, który komputer może uruchomić bezpośrednio, np. .exe lub aplikacja.
+A file that a computer can run as a program.	Plik, który komputer może uruchomić jako program.
+A file that links packed web code back to the original, readable source files.	Plik łączący spakowany kod strony z oryginalnymi, czytelnymi plikami źródłowymi.
+A file we don't recognise yet	Plik, którego jeszcze nie rozpoznajemy
+A first look at a file you're unsure about, without running it.	Pierwsze spojrzenie na plik, co do którego nie masz pewności, bez uruchamiania go.
+A folder	Folder
+A folder has no bytes of its own	Folder nie ma własnych bajtów
+A free reverse-engineering tool from the NSA. Deep mode uses it for extra detail; Clean room mode never does.	Bezpłatne narzędzie NSA do inżynierii wstecznej. Tryb głęboki używa go, by pokazać więcej szczegółów; tryb Clean room nigdy go nie używa.
+A frozen copy (recommended)	Zamrożona kopia (zalecane)
+A frozen copy takes {size}. That's a lot of space: a light copy takes {light}.	Zamrożona kopia zajmie {size}. To dużo miejsca: lekka kopia zajmie {light}.
+A frozen copy takes {size}; a light copy takes {light}.	Zamrożona kopia zajmie {size}, a lekka {light}.
+A game	Gra
+A game's files	Pliki gry
+A light copy	Lekka kopia
+A locked room for running a program so it can't touch the rest of your computer.	Zamknięte środowisko do uruchamiania programu, z którego nie może on sięgnąć do reszty komputera.
+A map of which functions call which other functions.	Mapa pokazująca, która funkcja wywołuje którą.
+A name the program's author gave to a function or variable that survived in the file.	Nazwa nadana funkcji lub zmiennej przez autora programu, która zachowała się w pliku.
+A named piece of a program that does one job, like "add two numbers" or "save the file".	Nazwana część programu, która wykonuje jedno zadanie, np. „dodaj dwie liczby” lub „zapisz plik”.
+A number that says where something is in a program's memory, like a house number.	Liczba mówiąca, gdzie coś znajduje się w pamięci programu, jak numer domu.
+A piece of text stored inside a program, like a message, a web address or a file name.	Fragment tekstu zapisany w programie, np. komunikat, adres strony lub nazwa pliku.
+A program, an app bundle, an APK, a JavaScript bundle, a folder… or drop it on the window.	Program, pakiet aplikacji, APK, pakiet JavaScript, folder… albo upuść go na okno.
+A recording of network traffic	Zapis ruchu sieciowego
+A region of a program as it sits in memory while running.	Obszar programu w takiej postaci, w jakiej leży w pamięci podczas działania.
+A region of a program file with one purpose: code, text, pictures, settings.	Obszar pliku programu o jednym przeznaczeniu: kod, tekst, obrazy, ustawienia.
+A rule of thumb. Usually right, sometimes wrong, so we label the result as a best guess.	Reguła orientacyjna. Zwykle trafna, czasem błędna, dlatego wynik oznaczamy jako przypuszczenie.
+A saved, checkable record of something we found, with how sure we are and where we found it.	Zapisana i sprawdzalna informacja o tym, co znaleźliśmy, gdzie i z jaką pewnością.
+A script or web page	Skrypt lub strona internetowa
+A set of commands a program offers to other programs.	Zestaw poleceń, które program udostępnia innym programom.
+A simple snake game	Prosta gra w węża
+A small download (under 200 MB). Free, no account needed.	Mały plik do pobrania (poniżej 200 MB). Za darmo, bez konta.
+A small file that lists what an app is called, what it needs and what it's allowed to do.	Mały plik z nazwą aplikacji, jej wymaganiami i tym, co jej wolno.
+A smart contract (EVM bytecode)	Inteligentny kontrakt (kod bajtowy EVM)
+A way of writing bytes as two-character codes (00 to FF). The rawest view of a file.	Sposób zapisu bajtów jako dwuznakowych kodów (od 00 do FF). Najbardziej surowy widok pliku.
+A way to build desktop apps out of web pages. The app is basically a website with its own browser.	Sposób tworzenia aplikacji na komputer ze stron internetowych. Taka aplikacja to w zasadzie strona z własną przeglądarką.
+A website	Strona internetowa
+A website for my bakery	Strona internetowa mojej piekarni
+AI	AI
+AI cost	Koszt AI
+AI cost (estimate)	Koszt AI (szacunek)
+AI cost (part estimate)	Koszt AI (częściowo szacunek)
+AI model file	Plik modelu AI
+AI name	Nazwa AI
+AI use this session	Użycie AI w tej sesji
+API boundary	Granica API
+API key	Klucz API
+API key (stored in your system keychain)	Klucz API (w systemowym magazynie kluczy)
+API key, if it needs one	Klucz API, jeśli jest wymagany
+About 10 GB. Free for personal use with a Unity account.	Ok. 10 GB. Bezpłatnie do użytku osobistego z kontem Unity.
+About 60 GB, an Epic Games account, and Visual Studio's C++ tools.	Ok. 60 GB, konto Epic Games i narzędzia C++ z Visual Studio.
+Add	Dodaj
+Add Visual Studio's C++ tools	Dodaj narzędzia C++ z Visual Studio
+Add a brain	Dodaj model AI
+Add a fal.ai key	Dodaj klucz fal.ai
+Add a folder…	Dodaj folder…
+Add a plugin	Dodaj wtyczkę
+Add an AI brain and I'll read this evidence for you, answer follow-up questions and point at the proof.	Dodaj model AI, a przeczytam dla Ciebie te dowody, odpowiem na dalsze pytania i wskażę, co je potwierdza.
+Add an AI by its address	Dodaj AI, podając adres
+Add another	Dodaj kolejny
+Add it again, to choose another account's folder for it.	Dodaj ponownie, aby wybrać dla niego folder innego konta.
+Add more info. The builder reads it at its next step.	Dodaj więcej informacji. Wykonawca przeczyta je w następnym kroku.
+Add pictures	Dodaj obrazy
+Add pictures of the original	Dodaj obrazy oryginału
+Add pictures of the original (optional: screenshots help it look right)	Dodaj obrazy oryginału (opcjonalnie: zrzuty ekranu pomagają odtworzyć wygląd)
+Add to a running build	Dodaj do trwającej budowy
+Added	Dodano
+Added {n} picture(s). The builder uses them from your next change.	Dodane obrazy: {n}. Wykonawca użyje ich od następnej zmiany.
+Address to file offset	Przelicz adres na przesunięcie w pliku
+Adds its decompiler to Deep mode. Craft Anything can download and set it up for you.	Dodaje swój dekompilator do trybu głębokiego. Craft Anything może go pobrać i skonfigurować.
+Advanced	Zaawansowany
+After installing one, look for it again.	Po zainstalowaniu poszukaj ponownie.
+Agent	Agent
+Allow generated assets	Zezwól na generowane zasoby
+Allow once	Zezwól raz
+Allowed for this project	Dozwolone w tym projekcie
+Allowed for this project.	Dozwolone w tym projekcie.
+Allowed in	Dozwolone w
+Allowed once	Dozwolone raz
+Allowed once.	Dozwolone raz.
+Also list projects from	Pokazuj też projekty z
+Always for this project	Zawsze w tym projekcie
+An Android app	Aplikacja na Androida
+An Android app package: the file you install on a phone.	Pakiet aplikacji na Androida: plik, który instaluje się na telefonie.
+An Apple settings file (plist)	Plik ustawień Apple (plist)
+An app	Aplikacja
+An app or a file	Aplikacja lub plik
+Analyse a JavaScript app	Analizuj aplikację JavaScript
+Analyse a page's JavaScript	Analizuj JavaScript strony
+Android app code (DEX)	Kod aplikacji na Androida (DEX)
+Android app components	Składniki aplikacji na Androida
+Android app package	Pakiet aplikacji na Androida
+Android apps	Aplikacje na Androida
+Android class	Klasa Androida
+Android method bytecode	Kod bajtowy metody Androida
+Android resources	Zasoby Androida
+Annotate function	Opisz funkcję
+Another build is working, so this one waits its turn.	Trwa inna budowa, więc ta czeka na swoją kolej.
+Answer a project's question	Odpowiedz na pytanie projektu
+Answer any of them in a message below.	Odpowiedz na dowolne z nich w wiadomości poniżej.
+Answered by {name}	Odpowiada {name}
+Answers come from {brain}. To build, set up a coding agent in Settings → AI.	Odpowiada {brain}. Aby budować, skonfiguruj agenta programującego w sekcji Ustawienia → AI.
+App	Aplikacja
+App details on device	Szczegóły aplikacji na urządzeniu
+Apple apps	Aplikacje Apple
+Apply model options	Zastosuj opcje modelu
+Approve an agent action	Zatwierdź działanie agenta
+Apps and games: keep refining until they look this alike to your pictures. Off, the likeness is only reported.	Aplikacje i gry: poprawiaj, aż będą w takim stopniu podobne do Twoich obrazów. Po wyłączeniu podobieństwo jest tylko podawane.
+Architectures	Architektury
+Archive	Archiwum
+Archives	Archiwa
+Ask a question	Zadaj pytanie
+Ask about a build	Zapytaj o wersję
+Ask about the build	Zapytaj o tę wersję
+Ask about the build, e.g. "where are the latest files?" Nothing changes and no build starts.	Zapytaj o wersję, np. „gdzie są najnowsze pliki?” Nic się nie zmieni i budowa się nie rozpocznie.
+Ask about this game	Zapytaj o tę grę
+Ask anything, e.g. "What does this program do?"	Zapytaj o cokolwiek, np. „Co robi ten program?”
+Ask before running anything	Pytaj przed każdym uruchomieniem
+Ask each time	Pytaj za każdym razem
+Ask first	Najpierw zapytaj
+Ask for a change	Poproś o zmianę
+Ask for a change, e.g. "bigger buttons" or "add a dark mode"	Poproś o zmianę, np. „większe przyciski” lub „dodaj tryb ciemny”
+Ask for a change, e.g. "make it faster" or "add a high-score table"	Poproś o zmianę, np. „przyspiesz to” lub „dodaj tabelę wyników”
+Ask for a change, e.g. "make the header blue" or "add a contact form"	Poproś o zmianę, np. „zmień nagłówek na niebieski” lub „dodaj formularz kontaktowy”
+Ask in your own words. Every answer shows how sure we are, and the proof.	Pytaj własnymi słowami. Każda odpowiedź pokazuje stopień pewności i dowody.
+Ask me	Pytaj mnie
+Ask the agent about this	Zapytaj o to agenta
+Ask the agent about this target. It cites evidence for every claim.	Zapytaj agenta o ten cel. Każde stwierdzenie popiera dowodami.
+Ask the agent…	Zapytaj agenta…
+Ask the person	Zapytaj użytkownika
+Ask: "How does the % key work?"	Zapytaj: „Jak działa klawisz %?”
+Ask: "Is it safe to run?"	Zapytaj: „Czy można to bezpiecznie uruchomić?”
+Ask: "What does it send over the internet?"	Zapytaj: „Co to wysyła przez internet?”
+Asking for its models…	Pobieranie listy modeli…
+Asset catalog	Katalog zasobów
+At most this many rounds of fixes after the first build.	Najwyżej tyle rund poprawek po pierwszej budowie.
+Attach pictures	Załącz obrazy
+Attach pictures (or drop or paste them here)	Załącz obrazy (możesz też je tu upuścić lub wkleić)
+Auto mode	Tryb automatyczny
+Automatic	Automatycznie
+Automatic ({name})	Automatycznie ({name})
+Back	Wstecz
+Best guess	Przypuszczenie
+Best guess: a reasonable reading, but not proven.	Przypuszczenie: rozsądna interpretacja, ale bez potwierdzenia.
+Binary layout	Układ pliku binarnego
+Blocked	Zablokowane
+Bookmark	Zakładka
+Budget for a new project	Budżet nowego projektu
+Bug report	Zgłoszenie błędu
+Build	Budowa
+Build a rebuild ledger	Utwórz rejestr odtworzenia
+Build a stand-in backend	Zbuduj zastępczy backend
+Build with	Buduj za pomocą
+Build with this	Buduj za pomocą tego
+Build with {name}	Buduj za pomocą {name}
+Build with {name} instead	Buduj zamiast tego za pomocą {name}
+Build without it	Buduj bez tego
+Builder's questions:	Pytania wykonawcy:
+Building	Trwa budowa
+Building needs a coding agent such as Claude Code, or an AI with an API key.	Do budowania potrzebny jest agent programujący, np. Claude Code, lub AI z kluczem API.
+Builds	Budowa
+Builds and answers may use it again.	Budowa i odpowiedzi mogą znów korzystać z tego AI.
+Builds at once	Jednoczesne budowy
+Builds keep going without stopping to ask you before an action. The builder still never deletes outside its project, changes system settings or publishes anything, and stays within each project's asset budget.	Budowa trwa bez pytania Cię o zgodę przed działaniem. Wykonawca nadal nigdy nie usuwa niczego poza projektem, nie zmienia ustawień systemu, niczego nie publikuje i mieści się w budżecie na zasoby każdego projektu.
+Builds use this one. Click to choose automatically again.	Ten model buduje projekty. Kliknij, aby wrócić do wyboru automatycznego.
+Built by	Wykonawca
+Built with	Zbudowano za pomocą
+Built with {stack}, as you asked, so no game engine is needed.	Zbudowano za pomocą {stack}, zgodnie z prośbą, więc silnik gry nie jest potrzebny.
+Call graph	Graf wywołań
+Call path	Ścieżka wywołań
+Call the build done	Uznaj wersję za gotową
+Called done. A new message carries on from here.	Uznano za gotowe. Nowa wiadomość wznowi pracę od tego miejsca.
+Cancel	Anuluj
+Cancel: don't use this folder	Anuluj: nie używaj tego folderu
+Capture a website for rebuilding	Przechwyć stronę do odtworzenia
+Capture inventories	Zestawienia przechwyceń
+Capture menus, dialogs and tabs	Przechwyć menu, okna dialogowe i karty
+Change	Zmień
+Change a setting	Zmień ustawienie
+Change an AI's model	Zmień model AI
+Change how hard an AI thinks	Zmień intensywność rozumowania AI
+Change it	Wprowadź zmianę
+Change…	Zmień…
+Check	Kontrola
+Check .NET native calls	Sprawdź wywołania natywne .NET
+Check a rebuild claim	Sprawdź stwierdzenie o odtworzeniu
+Check a scripted web session	Sprawdź oskryptowaną sesję internetową
+Check an answer	Sprawdź odpowiedź
+Check decompiled C#	Sprawdź zdekompilowany C#
+Check my build	Sprawdź moją wersję
+Check the JEB connection	Sprawdź połączenie z JEB
+Check the asset keys	Sprawdź klucze do zasobów
+Check the setup	Sprawdź konfigurację
+Check {n}	Kontrola {n}
+Check {n}: about {s}% like the original	Kontrola {n}: podobieństwo do oryginału ok. {s}%
+Checked against Godot's official checksums before it's used.	Przed użyciem plik jest porównywany z oficjalnymi sumami kontrolnymi Godota.
+Checking	Trwa kontrola
+Choose a file	Wybierz plik
+Choose a folder…	Wybierz folder…
+Choose a function, string or section to see it here.	Wybierz funkcję, ciąg znaków lub sekcję, aby zobaczyć je tutaj.
+Choose an AI's job	Wybierz zadanie AI
+Choose the folder Ghidra is installed in.	Wybierz folder, w którym zainstalowano program Ghidra.
+Choose what the builder's questions get	Wybierz, co dzieje się z pytaniami wykonawcy
+Choose what to recreate, say what you want, then press Start.	Wybierz, co odtworzyć, napisz, czego chcesz, i naciśnij „Start”.
+Choose…	Wybierz…
+Classes	Klasy
+Claude Code folder (CLAUDE_CONFIG_DIR)	Folder Claude Code (CLAUDE_CONFIG_DIR)
+Clean room	Clean room
+Clean room / Deep	Clean room / Głęboki
+Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Craft Anything has.	Tryb Clean room nigdy nie czyta kodu, plików ani źródła strony oryginału. Tryb głęboki czyta je wszystkimi narzędziami Craft Anything.
+Clean room never reads the original's code, files or page source: it works from what you can see. Deep reads them with every tool, and with Ghidra when it's installed. Every finding records which was used.	Tryb Clean room nigdy nie czyta kodu, plików ani źródła strony oryginału: korzysta z tego, co widać. Tryb głęboki czyta je wszystkimi narzędziami, także programem Ghidra, jeśli jest zainstalowany. Przy każdym ustaleniu zapisuje się, którego trybu użyto.
+Clean room on	Tryb Clean room włączony
+Clean room or Deep	Clean room lub Głęboki
+Clean room: nothing inside the original is read. We work from what you can see: pictures, the page as a visitor sees it, and watching it run.	Clean room: nic z wnętrza oryginału nie jest czytane. Korzystamy z tego, co widać: obrazów, strony takiej, jaką widzi odwiedzający, i obserwacji działania.
+Clear finished	Wyczyść zakończone
+Close	Zamknij
+Close a Frida session	Zamknij sesję Frida
+Close a GDB session	Zamknij sesję GDB
+Close a Rizin debug session	Zamknij sesję debugowania Rizin
+Close a pinned build	Zamknij przypiętą wersję
+Close it	Zamknij to
+Close it first.	Najpierw to zamknij.
+Close the website	Zamknij stronę
+Code reconstructed from a program that looks like the C language. Close to what the program does, but not its original source.	Kod odtworzony z programu, podobny do języka C. Bliski temu, co robi program, ale nie jest jego oryginalnym źródłem.
+Code signature	Podpis kodu
+Coding agent app	Aplikacja agenta programującego
+Command palette (Ctrl/⌘ K)	Paleta poleceń (Ctrl/⌘ K)
+Commands:	Polecenia:
+Compare WebAssembly interfaces	Porównaj interfejsy WebAssembly
+Compare module exports	Porównaj eksporty modułów
+Compare two .NET builds	Porównaj dwie kompilacje .NET
+Compare two app versions	Porównaj dwie wersje aplikacji
+Compare two artifacts	Porównaj dwa artefakty
+Compare two evidence bundles	Porównaj dwa pakiety dowodów
+Compare two functions	Porównaj dwie funkcje
+Compare two page captures	Porównaj dwa przechwycenia strony
+Compare two runs	Porównaj dwa uruchomienia
+Compare two screenshots	Porównaj dwa zrzuty ekranu
+Comparing and rebuilding	Porównywanie i odtwarzanie
+Compiled Python file	Skompilowany plik Pythona
+Connect	Połącz
+Connect agent apps	Połącz aplikacje agentów
+Connect to a browser	Połącz z przeglądarką
+Connect {name}	Połącz: {name}
+Connected devices	Podłączone urządzenia
+Connected phone	Podłączony telefon
+Context window	Okno kontekstu
+Continue	Kontynuuj
+Contradicted	Podważone
+Control-flow graph: a map of every path a function can take, like a flowchart.	Graf przepływu sterowania: mapa wszystkich ścieżek, którymi może pójść funkcja, jak schemat blokowy.
+Copies share the files it saves beside itself.	Kopie współdzielą pliki, które aplikacja zapisuje obok siebie.
+Copy a file off the phone	Skopiuj plik z telefonu
+Copy a file to the phone	Skopiuj plik na telefon
+Copy an app off the phone	Skopiuj aplikację z telefonu
+Copy the command	Kopiuj polecenie
+Copy the evidence id	Kopiuj identyfikator dowodu
+Couldn't add the pictures:	Nie udało się dodać obrazów:
+Couldn't answer:	Nie udało się odpowiedzieć:
+Couldn't attach the pictures:	Nie udało się załączyć obrazów:
+Couldn't look through that folder.	Nie udało się przejrzeć tego folderu.
+Couldn't open it.	Nie udało się otworzyć.
+Couldn't open the folder.	Nie udało się otworzyć folderu.
+Couldn't open {}: {}	Nie udało się otworzyć {}: {}
+Couldn't save your settings.	Nie udało się zapisać ustawień.
+Couldn't start a worker thread: {e}	Nie udało się uruchomić wątku roboczego: {e}
+Couldn't start it.	Nie udało się uruchomić.
+Coverage unknown	Zakres nieznany
+Craft Anything	Craft Anything
+Craft Anything can't build with {engine}, so Unity is the closest match.	Craft Anything nie potrafi budować w {engine}, więc najbliższym odpowiednikiem jest Unity.
+Craft Anything or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	Craft Anything lub komputer zakończył działanie w trakcie pracy. Wszystko, co powstało, jest zachowane; „Kontynuuj” wznawia pracę od tego miejsca.
+Craft Anything reads its code and files with every tool it has. For your private use.	Craft Anything czyta kod i pliki wszystkimi dostępnymi narzędziami. Do Twojego prywatnego użytku.
+Craft Anything reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Craft Anything czyta kod, pliki i źródło strony oryginału wszystkimi dostępnymi narzędziami, także programem Ghidra, jeśli jest zainstalowany.
+Craft Anything report.md	Raport Craft Anything.md
+Craft Anything's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	Zapisy Craft Anything, kontrole i wszystko, co zbudowano w app/, zostaną usunięte. Twoje własne pliki w folderze pozostaną bez zmian.
+Crash dump	Zrzut awaryjny
+Create the project	Utwórz projekt
+Critical	Krytyczne
+Cross-reference: a place in the program that uses or calls the thing you're looking at.	Odwołanie: miejsce w programie, które używa oglądanego elementu lub go wywołuje.
+Cross-references	Odwołania
+Cross-references: the places in the program that use or call the thing you're looking at.	Odwołania: miejsca w programie, które używają oglądanego elementu lub go wywołują.
+Current document	Bieżący dokument
+Cursor address	Adres kursora
+Cursor function	Funkcja pod kursorem
+Custom	Własne
+Cutter command	Polecenie Cutter
+DOS load image	Obraz ładowania DOS
+Databases	Bazy danych
+Decide yourself	Zdecyduj samodzielnie
+Decode a radio recording	Dekoduj nagranie radiowe
+Decompile	Dekompiluj
+Decompile Java with Vineflower	Dekompiluj Javę za pomocą Vineflower
+Decompile many	Dekompiluj wiele
+Decompile with JEB	Dekompiluj za pomocą JEB
+Deep	Głęboki
+Deep mode now decompiles with Ghidra. The first look at a large program can take several minutes.	Tryb głęboki dekompiluje teraz programem Ghidra. Pierwsza analiza dużego programu może potrwać kilka minut.
+Deep mode on	Tryb głęboki włączony
+Deep: we read its code, files and page source with every tool we have, and with Ghidra when it's installed. Click to switch.	Głęboki: czytamy kod, pliki i źródło strony wszystkimi narzędziami, także programem Ghidra, jeśli jest zainstalowany. Kliknij, aby przełączyć.
+Default	Domyślne
+Delete a project	Usuń projekt
+Delete it	Usuń
+Delete the project	Usuń projekt
+Delete {name}?	Usunąć {name}?
+Deleted.	Usunięto.
+Deleted. Your own files are still in the folder.	Usunięto. Twoje własne pliki nadal są w folderze.
+Delete…	Usuń…
+Deliberately scrambled to make it hard to read, without changing what it does.	Celowo zagmatwany, aby trudno było go czytać, bez zmiany działania.
+Demangle Swift symbols	Odkoduj symbole Swift
+Details	Szczegóły
+Details about the selected item appear here.	Tutaj pojawiają się szczegóły wybranego elementu.
+Detect	Wykryj
+Device details	Szczegóły urządzenia
+Device features	Funkcje urządzenia
+Device folder	Folder urządzenia
+Device log	Dziennik urządzenia
+Disassemble sBPF code	Dezasembluj kod sBPF
+Disassembly	Dezasemblacja
+Disconnect agent apps	Odłącz aplikacje agentów
+Dismiss	Odrzuć
+Dispatch metadata	Metadane wywołań
+Display info	Informacje o ekranie
+Do you have permission?	Czy masz pozwolenie?
+Does it talk to the internet?	Czy łączy się z internetem?
+Does it track me?	Czy mnie śledzi?
+Don't allow	Nie zezwalaj
+Don't ask again (you can change this in Settings)	Nie pytaj ponownie (możesz to zmienić w Ustawieniach)
+Done	Gotowe
+Download	Pobierz
+Download Godot {v}	Pobierz Godota {v}
+Download Unity Hub	Pobierz Unity Hub
+Download and use Ghidra	Pobierz program Ghidra i używaj go
+Download it from unity.com and install it.	Pobierz z unity.com i zainstaluj.
+Download it from unrealengine.com and install it.	Pobierz z unrealengine.com i zainstaluj.
+Download the Epic Games Launcher	Pobierz Epic Games Launcher
+Downloads keep going in the background.	Pobieranie trwa dalej w tle.
+Drive an app's screen	Steruj ekranem aplikacji
+Drop a calculator app (or any small program) on the window.	Upuść na okno kalkulator (lub dowolny mały program).
+Drop a file or app anywhere in this window.	Upuść plik lub aplikację w dowolnym miejscu tego okna.
+Drop the file on the window. We only read it; nothing runs.	Upuść plik na okno. Tylko go czytamy, nic się nie uruchamia.
+Drop to attach	Upuść, aby załączyć
+Drop to open it	Upuść, aby otworzyć
+Duplicate	Duplikuj
+Duplicate a project	Duplikuj projekt
+Duplicate the project	Duplikuj projekt
+Each answer says how sure we are: Seen it, Worked it out or Best guess.	Każda odpowiedź podaje stopień pewności: Zaobserwowane, Wywnioskowane lub Przypuszczenie.
+Edit a project file	Edytuj plik projektu
+Edit them in place	Edytuj je bezpośrednio
+Effort:	Intensywność:
+Electron and JavaScript	Electron i JavaScript
+Electron fuses	Przełączniki fuse Electrona
+Engines	Silniki
+Engines and settings	Silniki i ustawienia
+Enter a full web address, like example.com or https://example.com/page.	Wpisz pełny adres strony, np. example.com lub https://example.com/page.
+Enter to send · Shift+Enter for a new line	Enter wysyła · Shift+Enter wstawia nowy wiersz
+Epic's own installer. It only opens if Epic's signature checks out.	Instalator od Epic. Otworzy się tylko, jeśli podpis Epic jest poprawny.
+Essentials	Podstawy
+Every build of this project.	Wszystkie wersje tego projektu.
+Every finding is saved here with how sure we are.	Każde ustalenie jest tu zapisywane wraz ze stopniem pewności.
+Every tool as well: a workbench with functions, bytes, references and evidence.	Także wszystkie narzędzia: warsztat z funkcjami, bajtami, odwołaniami i dowodami.
+Everything found so far, as a Markdown file.	Wszystkie dotychczasowe ustalenia w pliku Markdown.
+Everything so far is kept. Continue picks up where it stopped.	Wszystko, co powstało, jest zachowane. „Kontynuuj” wznawia pracę od tego miejsca.
+Evidence	Dowody
+Evidence ledger	Rejestr dowodów
+Evidence so far	Dotychczasowe dowody
+Explain a function	Wyjaśnij funkcję
+Explain like I'm new	Wyjaśnij jak początkującemu
+Export a report	Eksportuj raport
+Export a report (Markdown)	Eksportuj raport (Markdown)
+Export captured scripts	Eksportuj przechwycone skrypty
+Export evidence	Eksportuj dowody
+Export report	Eksportuj raport
+Export the observed API as OpenAPI	Eksportuj zaobserwowane API jako OpenAPI
+Extended	Rozszerzone
+Extract an archive	Wypakuj archiwum
+Extract firmware	Wypakuj firmware
+Extract with this	Wyodrębniaj tym modelem
+Extracts	Wyodrębnia
+File formats	Formaty plików
+Files packed inside a file	Pliki spakowane wewnątrz pliku
+Filter	Filtr
+Filter by name	Filtruj według nazwy
+Filter the files	Filtruj pliki
+Filter…	Filtruj…
+Find Android classes	Znajdź klasy Androida
+Find Java classes	Znajdź klasy Javy
+Find a call path	Znajdź ścieżkę wywołań
+Find a game's files	Znajdź pliki gry
+Find an app	Znajdź aplikację
+Find in-page MCP tools	Znajdź narzędzia MCP na stronie
+Find it automatically	Znajdź automatycznie
+Find out how any software works, then craft your own.	Dowiedz się, jak działa dowolne oprogramowanie, i stwórz własne.
+Find the original source line	Znajdź oryginalny wiersz źródła
+Firmware regions	Regiony firmware'u
+Fold the sidebar	Zwiń pasek boczny
+Folders of projects, and projects started in a folder you picked. Removing one only takes it off the list.	Foldery z projektami oraz projekty rozpoczęte w wybranym przez Ciebie folderze. Usunięcie pozycji zdejmuje ją tylko z listy.
+Follow the installer that opened. Come back here when it's done.	Postępuj zgodnie z instrukcjami instalatora, który się otworzył. Po zakończeniu wróć tutaj.
+Follow the steps on rustup.rs, then come back here.	Wykonaj kroki podane na rustup.rs i wróć tutaj.
+For everything you make, like the switch in the title bar.	Dla wszystkiego, co tworzysz, tak jak przełącznik na pasku tytułu.
+For example: a website for my bakery	Na przykład: strona internetowa mojej piekarni
+For example: recreate this website	Na przykład: odtwórz tę stronę internetową
+For example: the same app, but simpler	Na przykład: ta sama aplikacja, ale prostsza
+For example: the same game, with a high-score table	Na przykład: ta sama gra z tabelą wyników
+Force-stop an app	Wymuś zatrzymanie aplikacji
+Forget the key	Zapomnij klucz
+Found on this computer	Znaleziono na tym komputerze
+Found {} AI option(s) on this computer	Opcje AI znalezione na tym komputerze: {}
+Frida devices	Urządzenia Frida
+Frida instrumentation	Instrumentacja Frida
+Frida processes	Procesy Frida
+Frida session status	Stan sesji Frida
+From	Na podstawie
+Frozen copy	Zamrożona kopia
+Function address	Adres funkcji
+Function assembly	Kod asemblera funkcji
+Function dossier	Dossier funkcji
+Function info	Informacje o funkcji
+Function instructions	Instrukcje funkcji
+Function references	Odwołania do funkcji
+Functions	Funkcje
+GDB command	Polecenie GDB
+GDB session status	Stan sesji GDB
+Game assets	Zasoby gry
+Game engines	Silniki gier
+Game files	Pliki gry
+General	Ogólne
+Generate a 3D model	Wygeneruj model 3D
+Generate a picture	Wygeneruj obraz
+Generate custom pictures and models	Generuj własne obrazy i modele
+Generated art (games)	Generowana grafika (gry)
+Generated assets	Generowane zasoby
+Generated pictures and 3D models are made with fal.ai.	Generowane obrazy i modele 3D powstają w fal.ai.
+Get Ghidra	Pobierz program Ghidra
+Get Ghidra for Deep mode	Pobierz program Ghidra do trybu głębokiego
+Get Unity Hub	Pobierz Unity Hub
+Get a key at {name}	Uzyskaj klucz w {name}
+Get the Epic Games Launcher	Pobierz Epic Games Launcher
+Get {name}	Pobierz {name}
+Getting Ghidra	Pobieranie programu Ghidra
+Getting Godot	Pobieranie Godota
+Getting Unity Hub	Pobieranie Unity Hub
+Getting the Epic Games Launcher	Pobieranie Epic Games Launcher
+Ghidra	Ghidra
+Ghidra folder	Folder programu Ghidra
+Ghidra is ready	Ghidra jest gotowa
+Ghidra is ready. Deep mode uses it from now on.	Ghidra jest gotowa. Tryb głęboki będzie jej odtąd używać.
+Ghidra isn't installed, so the built-in decompiler stands in. Get it in Settings → Engines.	Ghidra nie jest zainstalowana, więc zastępuje ją wbudowany dekompilator. Pobierz ją w sekcji Ustawienia → Silniki.
+Ghidra isn't on this computer yet, so the built-in decompiler stands in.	Na tym komputerze nie ma jeszcze programu Ghidra, więc zastępuje go wbudowany dekompilator.
+Ghidra will use half of this computer's memory (up to {gb} GB).	Ghidra użyje połowy pamięci tego komputera (do {gb} GB).
+Ghidra will use up to {gb} GB of memory.	Ghidra użyje do {gb} GB pamięci.
+Ghidra, a free reverse-engineering tool from the NSA, gives Deep mode richer decompiled code and types.	Ghidra, bezpłatne narzędzie NSA do inżynierii wstecznej, daje trybowi głębokiemu pełniejszy zdekompilowany kod i typy.
+Go home	Przejdź do ekranu głównego
+Go program details	Szczegóły programu Go
+Go to address	Przejdź do adresu
+Go to offset (0x…)	Przejdź do przesunięcia (0x…)
+Go to the project	Przejdź do projektu
+Good enough	Wystarczy
+Got it	Rozumiem
+Graph	Graf
+Half of this computer's memory, up to {gb} GB.	Połowa pamięci tego komputera, do {gb} GB.
+Here's a first look:	Oto pierwszy przegląd:
+Here's what I found on that page:	Oto, co udało się znaleźć na tej stronie:
+Hex	Hex
+Hide pinned builds	Ukryj przypięte wersje
+Hide the answer	Ukryj odpowiedź
+Hide the console	Ukryj konsolę
+High	Wysokie
+Home	Ekran główny
+How alike a rebuild must look to the original before refining stops.	Jak bardzo odtworzenie musi przypominać oryginał, zanim poprawki się zakończą.
+How closely may Craft Anything look at it?	Jak dokładnie Craft Anything może się temu przyjrzeć?
+How complete is the rebuild	Jak kompletne jest odtworzenie
+How do I open an app?	Jak otworzyć aplikację?
+How do the window and the page talk to each other?	Jak okno i strona komunikują się ze sobą?
+How does the % key work?	Jak działa klawisz %?
+How is this app built?	Jak zbudowano tę aplikację?
+How is this app put together?	Z czego składa się ta aplikacja?
+How many projects may build at the same time. More wait their turn.	Ile projektów może być budowanych jednocześnie. Pozostałe czekają na swoją kolej.
+How should the builder use them?	Jak wykonawca ma ich użyć?
+I have Ghidra	Mam program Ghidra
+I have permission	Mam pozwolenie
+I want to make things work together	Chcę, żeby różne rzeczy ze sobą współpracowały
+I'm checking whether it's safe	Sprawdzam, czy to bezpieczne
+I'm keeping old software alive	Utrzymuję przy życiu stare oprogramowanie
+I'm learning how things work	Uczę się, jak różne rzeczy działają
+I'm new to this	To dla mnie nowość
+ILSpy decompile	Dekompilacja ILSpy
+Ideas:	Pomysły:
+Identify a Flutter build	Rozpoznaj kompilację Fluttera
+Import a source folder	Importuj folder źródłowy
+Import evidence	Importuj dowody
+Imports / Exports	Importy / Eksporty
+In Deep mode this one takes a game's own files out after the study. Click to stop.	W trybie głębokim ten model po analizie wyodrębnia pliki samej gry. Kliknij, aby to wyłączyć.
+In Unity Hub: sign in (or make a free account) and accept the free Personal licence. Then open Installs, press Install Editor and choose the recommended version. About 10 GB.	W Unity Hub: zaloguj się (lub załóż darmowe konto) i zaakceptuj bezpłatną licencję Personal. Następnie otwórz Installs, naciśnij Install Editor i wybierz zalecaną wersję. Ok. 10 GB.
+In the launcher: sign in, open Unreal Engine, then Library, and press + next to Engine Versions to install one. About 60 GB.	W launcherze: zaloguj się, otwórz Unreal Engine, potem Library i naciśnij + obok Engine Versions, aby zainstalować wersję. Ok. 60 GB.
+In use	W użyciu
+Inside	Zawartość:
+Inspect a Dart AOT snapshot	Zbadaj migawkę Dart AOT
+Inspect a network recording	Zbadaj zapis ruchu sieciowego
+Inspect a web page	Zbadaj stronę internetową
+Inspect an Electron page	Zbadaj stronę Electrona
+Inspect data	Zbadaj dane
+Inspect instruction	Zbadaj instrukcję
+Inspector	Inspektor
+Install Rust	Zainstaluj Rust
+Install Unity Hub	Zainstaluj Unity Hub
+Install Visual Studio Community (free) and tick "Game development with C++".	Zainstaluj Visual Studio Community (bezpłatne) i zaznacz „Game development with C++”.
+Install Xcode	Zainstaluj Xcode
+Install an app	Zainstaluj aplikację
+Install an engine	Zainstaluj silnik
+Install the launcher	Zainstaluj launcher
+Installed	Zainstalowano
+Installed apps	Zainstalowane aplikacje
+Inter-process communication: how two parts of an app (or two apps) send messages to each other.	Komunikacja międzyprocesowa: sposób, w jaki dwie części aplikacji (lub dwie aplikacje) wysyłają do siebie komunikaty.
+Interface Builder documents	Dokumenty Interface Builder
+Interrupted	Przerwano
+Inventory an archive or app bundle	Spisz zawartość archiwum lub pakietu aplikacji
+Investigating	Trwa badanie
+Investigation so far	Dotychczasowe badanie
+Is Apktool available?	Czy Apktool jest dostępny?
+Is adb available?	Czy adb jest dostępne?
+Is an asset key set up?	Czy skonfigurowano klucz do zasobów?
+Is anything in here a program?	Czy jest tu jakiś program?
+Is anything sensitive saved in plain text?	Czy coś poufnego zapisano zwykłym tekstem?
+Is it safe to look inside programs?	Czy zaglądanie do programów jest bezpieczne?
+Is it safe to run?	Czy można to bezpiecznie uruchomić?
+Is there any readable text inside?	Czy w środku jest czytelny tekst?
+Is this file safe to open?	Czy ten plik można bezpiecznie otworzyć?
+It closed straight away.	Program od razu się zamknął.
+It closed straight away. It said:	Program od razu się zamknął. Komunikat:
+It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	Nie ma go jeszcze na tym komputerze. Craft Anything może pobrać program Ghidra {version} i potrzebne mu środowisko Java (ok. {mb} MB), porównać oba z sumami kontrolnymi wydawców i skonfigurować je we własnym folderze. Nic innego na komputerze się nie zmieni.
+It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	Nie ma go jeszcze na tym komputerze. Zainstaluj program Ghidra {version} ze strony wydania, a potem wybierz jego folder.
+It's already open.	To już jest otwarte.
+It's already open. Right-click it to open another copy.	To już jest otwarte. Kliknij prawym przyciskiem, aby otworzyć kolejną kopię.
+It's done	To już gotowe
+It's mine, or I'm allowed to look	To moje lub wolno mi do tego zajrzeć
+Its copy is deleted, with anything it saved there. The project itself stays as it is.	Kopia zostanie usunięta wraz ze wszystkim, co w niej zapisano. Sam projekt pozostanie bez zmian.
+Its folder is deleted with everything in it: what was built, the checks and the conversation.	Folder zostanie usunięty z całą zawartością: tym, co zbudowano, kontrolami i rozmową.
+Its own code	Własny kod
+Its own sign-in, settings and conversations: another folder is another account. Empty: its usual folder.	Własne logowanie, ustawienia i rozmowy: inny folder to inne konto. Puste: zwykły folder.
+Java archive overview	Przegląd archiwum Javy
+Java class	Klasa Javy
+Java method bytecode and pseudo-Java	Kod bajtowy metody Javy i pseudo-Java
+Java program code (one class)	Kod programu w Javie (jedna klasa)
+Java programs	Programy w Javie
+Java runtime	Środowisko Java
+Jobs	Zadania
+Jobs ({n_jobs})	Zadania ({n_jobs})
+Jobs ({n})	Zadania ({n})
+Just a question: nothing was changed. Answered by	Tylko pytanie: nic nie zmieniono. Odpowiada
+Just ask	Tylko zapytaj
+Just look inside	Tylko zajrzyj do środka
+Work on my project	Pracuj nad moim projektem
+Work on a project you already have	Pracuj nad istniejącym projektem
+Pick its folder, say what you want, then press Start.	Wybierz jego folder, napisz, czego chcesz, i naciśnij „Start”.
+Where is your project?	Gdzie jest Twój projekt?
+Choose your project's folder…	Wybierz folder projektu…
+For example: add a dark mode	Na przykład: dodaj tryb ciemny
+Pick your project's folder first.	Najpierw wybierz folder projektu.
+Pick your project's folder	Wybierz folder projektu
+That folder is empty. Pick the folder your project's files are in.	Ten folder jest pusty. Wybierz folder, w którym są pliki projektu.
+Keep going without asking	Działaj dalej bez pytania
+Keep it	Zachowaj
+Keep it in the sidebar to open any time, whatever later builds change.	Zachowaj na pasku bocznym, aby otwierać w dowolnej chwili, niezależnie od późniejszych zmian.
+Keep the build as it is and stop offering to carry on.	Zachowaj wersję bez zmian i nie proponuj już kontynuacji.
+Keep this version in the sidebar to open any time.	Zachowaj tę wersję na pasku bocznym, aby otwierać ją w dowolnej chwili.
+Keeps this version exactly as it is now. Later builds can't change or break it, and anything it saves stays with the copy.	Zachowuje tę wersję dokładnie w obecnym stanie. Późniejsze budowy nie mogą jej zmienić ani zepsuć, a wszystko, co ta wersja zapisze, zostaje w kopii.
+Key saved	Klucz zapisany
+Keyed archive	Archiwum z kluczami
+Kind	Rodzaj
+Language	Język
+Last: {what}	Ostatnio: {what}
+Launch an app	Uruchom aplikację
+Leave a few GB for the rest of your computer.	Zostaw kilka GB dla reszty komputera.
+Leave a path empty to use the managed install. We never need environment variables.	Zostaw ścieżkę pustą, aby użyć zarządzanej instalacji. Zmienne środowiskowe nigdy nie są potrzebne.
+Leave empty to use the one Craft Anything sets up.	Zostaw puste, aby użyć wersji skonfigurowanej przez Craft Anything.
+Let a project generate assets	Pozwól projektowi generować zasoby
+Let's go	Zaczynamy
+Lets the builder make realistic 3D models and textures for games, {model} a model, with a {budget} budget per project.	Pozwala wykonawcy tworzyć realistyczne modele 3D i tekstury do gier, {model} za model, przy budżecie {budget} na projekt.
+Library resolution	Rozpoznawanie bibliotek
+Light copy: shares big files with the project	Lekka kopia: duże pliki wspólne z projektem
+Likeness	Podobieństwo
+Line up code and behaviour	Zestaw kod z zachowaniem
+Line up source with the bundle	Zestaw źródło z pakietem
+List Electron pages	Wyświetl strony Electrona
+List JEB units	Wyświetl jednostki JEB
+List JS runtime targets	Wyświetl cele środowiska JS
+List a Unity assets file	Wyświetl zawartość pliku zasobów Unity
+List a Unity bundle	Wyświetl zawartość pakietu Unity
+List a game's archives	Wyświetl archiwa gry
+List a node's event listeners	Wyświetl procedury obsługi zdarzeń węzła
+List an AI's models	Wyświetl modele AI
+List an Unreal IoStore container	Wyświetl zawartość kontenera Unreal IoStore
+List an Unreal pak	Wyświetl zawartość pliku Unreal pak
+List bookmarks	Wyświetl zakładki
+List browser pages	Wyświetl strony w przeglądarce
+List documents	Wyświetl dokumenty
+List engines	Wyświetl silniki
+List functions	Wyświetl funkcje
+List names	Wyświetl nazwy
+List open targets	Wyświetl otwarte cele
+List pinned builds	Wyświetl przypięte wersje
+List plugins	Wyświetl wtyczki
+List project files	Wyświetl pliki projektu
+List projects	Wyświetl projekty
+List questions about a build	Wyświetl pytania o wersję
+List radio decoders	Wyświetl dekodery radiowe
+List segments	Wyświetl segmenty
+List shared Cutter sessions	Wyświetl współdzielone sesje Cutter
+List strings	Wyświetl ciągi znaków
+Live: the project's latest build	Na żywo: najnowsza wersja projektu
+Load a picture	Wczytaj obraz
+Load a screenshot	Wczytaj zrzut ekranu
+Load model options	Wczytaj opcje modelu
+Loading…	Wczytywanie…
+Log	Dziennik
+Look again	Poszukaj ponownie
+Look at a game	Przyjrzyj się grze
+Look at a website	Przyjrzyj się stronie
+Look at the game	Przyjrzyj się grze
+Look for AI on this computer	Poszukaj AI na tym komputerze
+Look for game engines	Poszukaj silników gier
+Look for projects again	Poszukaj projektów ponownie
+Looked at everything	Przejrzano wszystko
+Looked at part of it	Przejrzano część
+Looked at {a} of {b}	Przejrzano {a} z {b}
+Looking for AI on this computer…	Szukanie AI na tym komputerze…
+Looking for game engines on this computer…	Szukanie silników gier na tym komputerze…
+Looking for the game's files…	Szukanie plików gry…
+Looking inside needs Deep mode	Zajrzenie do środka wymaga trybu głębokiego
+Looking inside software you own or are allowed to examine is normal and often protected (learning, compatibility, security). Saying why helps you keep to it; it stays on this computer.	Zaglądanie do oprogramowania, które masz na własność lub które wolno Ci badać, to nic niezwykłego i często jest chronione prawem (nauka, zgodność, bezpieczeństwo). Podanie powodu pomaga się tego trzymać; zostaje on na tym komputerze.
+Looking on this computer…	Szukanie na tym komputerze…
+Low	Niskie
+Mach-O structure	Struktura Mach-O
+Made a copy: {name}	Utworzono kopię: {name}
+Made with fal.ai and paid from your account: {model} a 3D model, {picture} a picture. Off, the game is built without them.	Powstają w fal.ai i są opłacane z Twojego konta: {model} za model 3D, {picture} za obraz. Po wyłączeniu gra powstaje bez nich.
+Made with {engine}	Utworzono w {engine}
+Made without looking inside the original.	Powstało bez zaglądania do wnętrza oryginału.
+Make a game that plays like this	Stwórz grę, w którą gra się tak samo
+Make a simpler version of this game	Stwórz prostszą wersję tej gry
+Make my own version	Stwórz moją własną wersję
+Make my own version of this app	Stwórz moją własną wersję tej aplikacji
+Making my own thing talk to something else.	Chcę, żeby moje dzieło komunikowało się z czymś innym.
+Many source files packed into one big file so an app or web page loads faster.	Wiele plików źródłowych spakowanych w jeden duży, aby aplikacja lub strona ładowała się szybciej.
+Map a HarmonyOS app	Zmapuj aplikację HarmonyOS
+Map a page's module graph	Zmapuj graf modułów strony
+Map an Android app	Zmapuj aplikację na Androida
+Map an Apple app	Zmapuj aplikację Apple
+Markdown	Markdown
+Match functions between two builds	Dopasuj funkcje między dwiema kompilacjami
+Match my pictures	Dopasuj do moich obrazów
+Match static code to what ran	Dopasuj kod statyczny do wykonanego
+Maximise	Maksymalizuj
+May I run "{title}"?	Czy mogę uruchomić „{title}”?
+May I {action}?	Czy mogę wykonać: {action}?
+Measure which code ran	Zmierz, który kod się wykonał
+Medium	Średnie
+Memory for Ghidra	Pamięć dla programu Ghidra
+Minimise	Minimalizuj
+Mode	Tryb
+Text bigger or smaller: Ctrl/⌘ + and Ctrl/⌘ −. Ctrl/⌘ 0 resets it.	Większy lub mniejszy tekst: Ctrl/⌘ + i Ctrl/⌘ −. Ctrl/⌘ 0 przywraca rozmiar domyślny.
+Model	Model
+Model options	Opcje modelu
+Model: {model}	Model: {model}
+Modules	Moduły
+More detail	Więcej szczegółów
+More makes a big program's first look faster.	Większa wartość przyspiesza pierwszą analizę dużego programu.
+More memory makes Ghidra's first look at a big program faster; leave some for the rest of the computer. Used from the next time Ghidra starts.	Więcej pamięci przyspiesza pierwszą analizę dużego programu przez program Ghidra; zostaw trochę dla reszty komputera. Obowiązuje od następnego uruchomienia programu Ghidra.
+Name (optional)	Nazwa (opcjonalnie)
+Name an address	Nazwij adres
+Name at address	Nazwa pod adresem
+Name many addresses	Nazwij wiele adresów
+Names the program's author gave to functions or variables that survived in the file.	Nazwy nadane funkcjom lub zmiennym przez autora programu, które zachowały się w pliku.
+Needs a fal.ai key. Until then the game is built without them.	Wymaga klucza fal.ai. Do tego czasu gra powstaje bez nich.
+Needs you	Czeka na Ciebie
+Network	Sieć
+New	Nowy
+New project	Nowy projekt
+New projects go in	Folder nowych projektów
+Next address	Następny adres
+No AI (built-in engines only)	Bez AI (tylko wbudowane silniki)
+No AI brain is set up, so answers come straight from the built-in engines. Add one any time for plain-words explanations.	Nie skonfigurowano modelu AI, więc odpowiedzi pochodzą prosto z wbudowanych silników. Możesz go dodać w każdej chwili, aby otrzymywać wyjaśnienia prostym językiem.
+No AI for now	Na razie bez AI
+No AI is set up yet. The built-in engines still work; an AI adds plain-words answers.	Nie skonfigurowano jeszcze AI. Wbudowane silniki i tak działają; AI dodaje odpowiedzi prostym językiem.
+No Unreal or Unity archives were found. Pick the folder the game is installed in.	Nie znaleziono archiwów Unreal ani Unity. Wybierz folder, w którym zainstalowano grę.
+No coding agent was found on this computer yet.	Nie znaleziono jeszcze agenta programującego na tym komputerze.
+No evidence yet	Brak dowodów
+No game files here	Brak plików gry
+No jobs yet. Long tasks show their progress here, and you can cancel them.	Brak zadań. Tutaj widać postęp długich zadań i można je anulować.
+No matches	Brak dopasowań
+No open questions	Brak otwartych pytań
+No plugins yet.	Brak wtyczek.
+No result yet	Brak wyniku
+No targets	Brak celów
+No tool named {tool}	Brak narzędzia o nazwie {tool}
+None	Brak
+None yet. Screenshots help it look right.	Jeszcze żadnych. Zrzuty ekranu pomagają odtworzyć wygląd.
+Not allowed	Niedozwolone
+Not allowed.	Niedozwolone.
+Not available yet	Jeszcze niedostępne
+Not compared yet: {what}	Jeszcze nie porównano: {what}
+Not installed	Nie zainstalowano
+Not now	Nie teraz
+Nothing allowed yet.	Na razie na nic nie zezwolono.
+Nothing found	Nic nie znaleziono
+Nothing inside it is read.	Nic z wnętrza nie jest czytane.
+Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.	Nic z wnętrza nie jest czytane; Craft Anything korzysta z tego, co widać. Twoja wersja dostanie własną grafikę.
+Nothing inside the original is read: not its code, files or page source. Craft Anything works from what you can see: pictures, the page as a visitor sees it, and watching it run.	Nic z wnętrza oryginału nie jest czytane: ani kod, ani pliki, ani źródło strony. Craft Anything korzysta z tego, co widać: obrazów, strony takiej, jaką widzi odwiedzający, i obserwacji działania.
+Nothing made yet. What you make shows up here.	Nic tu jeszcze nie ma. Tutaj pojawi się to, co stworzysz.
+Nothing matches the filter.	Nic nie pasuje do filtra.
+Nothing matches.	Nic nie pasuje.
+Nothing new for {time}. Long steps can be quiet; if it stays like this, press Pause.	Nic nowego od {time}. Długie kroki mogą przebiegać w ciszy; jeśli to się przedłuża, naciśnij „Wstrzymaj”.
+Nothing open	Nic nie jest otwarte
+Nothing open yet	Nic jeszcze nie otwarto
+Nothing selected	Nic nie wybrano
+Nothing to show	Nie ma czego pokazać
+Nothing uses it until it's on again; it keeps its key.	Do ponownego włączenia nic z tego nie korzysta; klucz pozostaje zapisany.
+Now	Teraz
+Now: {what} ({time})	Teraz: {what} ({time})
+Objective-C classes	Klasy Objective-C
+Objective-C protocols	Protokoły Objective-C
+Observe a JS runtime	Obserwuj środowisko JS
+Of this, {cost} was charged to an API key.	Z tego {cost} obciążyło klucz API.
+Off	Wył.
+Ollama or LM Studio on another computer, or any service that speaks the OpenAI API.	Ollama lub LM Studio na innym komputerze albo dowolna usługa zgodna z OpenAI API.
+On	Wł.
+One line, in plain words. It stays on this computer and is never sent anywhere.	Jedno zdanie, prostymi słowami. Zostaje na tym komputerze i nigdzie nie jest wysyłane.
+One-shot instrumentation	Jednorazowa instrumentacja
+Only for Ghidra. Empty = managed.	Tylko dla programu Ghidra. Puste = zarządzane.
+Only its name changes; its folder stays where it is.	Zmienia się tylko nazwa; folder zostaje na swoim miejscu.
+Only take pictures out of games you made, or whose owner allows it. A game's art is usually protected by copyright and by the game's licence.	Wyodrębniaj obrazy tylko z gier własnych lub za zgodą właściciela. Grafikę gry zwykle chronią prawa autorskie i licencja gry.
+Only the pin goes; the project and its app stay as they are.	Znika tylko przypięcie; projekt i jego aplikacja pozostają bez zmian.
+Open	Otwórz
+Open "Show me the proof" to see the exact code we found, and how sure we are.	Otwórz „Pokaż dowód”, aby zobaczyć dokładny znaleziony kod i stopień pewności.
+Open Ghidra's release page	Otwórz stronę wydania programu Ghidra
+Open Unity Hub	Otwórz Unity Hub
+Open a calculator app and find the code behind one button.	Otwórz kalkulator i znajdź kod jednego przycisku.
+Open a file in JEB	Otwórz plik w JEB
+Open a file or drop one here.	Otwórz plik lub upuść go tutaj.
+Open a file…	Otwórz plik…
+Open a folder or app bundle	Otwórz folder lub pakiet aplikacji
+Open a folder or app bundle…	Otwórz folder lub pakiet aplikacji…
+Open a folder…	Otwórz folder…
+Open a pinned build	Otwórz przypiętą wersję
+Open a project's folder	Otwórz folder projektu
+Open a website	Otwórz stronę internetową
+Open an app or file	Otwórz aplikację lub plik
+Open an engine's app	Otwórz aplikację silnika
+Open another copy	Otwórz kolejną kopię
+Open another target	Otwórz kolejny cel
+Open files, folders or apps; you can have several open at once.	Otwieraj pliki, foldery i aplikacje; możesz mieć otwarte kilka naraz.
+Open folder	Otwórz folder
+Open in the workbench	Otwórz w warsztacie
+Open it	Otwórz to
+Open log	Otwórz dziennik
+Open one of the files inside it to see its bytes.	Otwórz jeden z plików w środku, aby zobaczyć jego bajty.
+Open questions	Otwarte pytania
+Open something	Otwórz coś
+Open something first: drop a file or app here, or choose "Just look inside" on New project. Then I can look inside it.	Najpierw coś otwórz: upuść tutaj plik lub aplikację albo wybierz „Tylko zajrzyj do środka” w Nowym projekcie. Wtedy zajrzę do środka.
+Open something to start	Otwórz coś, aby zacząć
+Open the Epic Games Launcher	Otwórz Epic Games Launcher
+Open the app	Otwórz aplikację
+Open the app you're curious about.	Otwórz aplikację, która Cię ciekawi.
+Open the download page	Otwórz stronę pobierania
+Open the folder	Otwórz folder
+Open the installer app	Otwórz instalator
+Open the website	Otwórz stronę
+Open {name}	Otwórz {name}
+Opened {name}	Otwarto {name}
+Opened {name}. Taking a first look…	Otwarto {name}. Trwa pierwszy przegląd…
+Opened {}	Otwarto {}
+Opening {name}…	Otwieranie {name}…
+Open…	Otwórz…
+Or type your answer…	Albo wpisz odpowiedź…
+Original	Oryginał
+Other pages of a website studied and compared besides the one you gave.	Inne strony witryny, które analizujemy i porównujemy oprócz podanej.
+Overview	Przegląd
+Packet capture overview	Przegląd przechwyconych pakietów
+Packet fields	Pola pakietu
+Page through evidence	Przeglądaj dowody
+Part of the app got stuck, so it was stopped and the rest carried on. Your work is kept.	Część aplikacji się zawiesiła, więc ją zatrzymano, a reszta działa dalej. Twoja praca jest zachowana.
+Part of the app is stuck. Restarting clears it, and your work is kept.	Część aplikacji się zawiesiła. Ponowne uruchomienie to naprawi, a Twoja praca jest zachowana.
+Part of this screen hit a bug and was skipped. Your work is safe.	W części tego ekranu wystąpił błąd i została pominięta. Twoja praca jest bezpieczna.
+Paste pictures	Wklej obrazy
+Paste your API key (kept in your system keychain)	Wklej klucz API (trafi do systemowego magazynu kluczy)
+Paste your {name} key	Wklej klucz {name}
+Path	Ścieżka
+Pause	Wstrzymaj
+Pausing…	Wstrzymywanie…
+Pause the build first, then delete the project.	Najpierw wstrzymaj budowę, a potem usuń projekt.
+Pause the build first.	Najpierw wstrzymaj budowę.
+Paused	Wstrzymano
+Paused.	Wstrzymano.
+Pick a folder with projects in it	Wybierz folder z projektami
+Pick a game's folder	Wybierz folder gry
+Pick another folder…	Wybierz inny folder…
+Pick another game	Wybierz inną grę
+Pick something on the left	Wybierz coś po lewej
+Pick the app or game folder	Wybierz folder aplikacji lub gry
+Pick the app, game or file to rebuild	Wybierz aplikację, grę lub plik do odtworzenia
+Pick the folder for this project	Wybierz folder tego projektu
+Pick the game's folder	Wybierz folder gry
+Picture a program's window	Zrób zrzut okna programu
+Picture model	Model obrazów
+Pictures	Obrazy
+Pictures can't be saved from IoStore containers yet; you can see what's inside.	Z kontenerów IoStore nie można jeszcze zapisywać obrazów; można zobaczyć, co zawierają.
+Pictures of the original	Obrazy oryginału
+Pieces of text stored inside a program, like messages, web addresses or file names.	Fragmenty tekstu zapisane w programie, np. komunikaty, adresy stron lub nazwy plików.
+Pin a build	Przypnij wersję
+Pin a project's build	Przypnij wersję projektu
+Pin it	Przypnij
+Pin name	Nazwa przypięcia
+Pin removed.	Usunięto przypięcie.
+Pin this build	Przypnij tę wersję
+Pinned	Przypięte
+Pinned builds	Przypięte wersje
+Pinned: {name}. Open it from the sidebar any time.	Przypięto: {name}. Możesz ją w każdej chwili otworzyć z paska bocznego.
+Plain words, big buttons, and I'll explain everything.	Proste słowa, duże przyciski i wyjaśnienie wszystkiego.
+Plain words, short sentences, and every technical word explained.	Proste słowa, krótkie zdania i wyjaśnienie każdego terminu technicznego.
+Plan	Plan
+Plan connecting agent apps	Zaplanuj połączenie aplikacji agentów
+Play a project's result	Uruchom wynik projektu
+Play the game	Zagraj
+Plugin added. Read its tools to start using them.	Dodano wtyczkę. Wczytaj jej narzędzia, aby zacząć ich używać.
+Plugin arguments	Argumenty wtyczki
+Plugin command or address	Polecenie lub adres wtyczki
+Plugin id	Identyfikator wtyczki
+Plugin removed.	Usunięto wtyczkę.
+Plugins	Wtyczki
+Plugins add tools Craft Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	Wtyczki dodają narzędzia, które Craft Anything udostępnia jak własne: serwery MCP (polecenie lub adres; po dodaniu wczytaj ich narzędzia) lub komponenty WebAssembly (plik .wasm bez dostępu do Twoich plików i sieci).
+Plugins added here always ask before each call.	Dodane tutaj wtyczki zawsze pytają przed każdym wywołaniem.
+Plugins read. Their new tools are offered from the next start.	Wczytano wtyczki. Nowe narzędzia będą dostępne od następnego uruchomienia.
+Preserving software that's no longer supported.	Zachowuję oprogramowanie, które nie jest już wspierane.
+Preview a project's website	Podgląd strony projektu
+Preview the website	Podgląd strony
+Previous address	Poprzedni adres
+Program: found automatically	Program: znaleziony automatycznie
+Program: {path}	Program: {path}
+Programs (native code)	Programy (kod natywny)
+Progress	Postęp
+Project details	Szczegóły projektu
+Project name	Nazwa projektu
+Projects	Projekty
+Projects and builds	Projekty i budowa
+Property list	Lista właściwości
+Pseudo-C	Pseudo-C
+Purpose	Cel użycia
+Raise the asset budget	Zwiększ budżet na zasoby
+Raise the budget by {amount}	Zwiększ budżet o {amount}
+Raw machine code	Surowy kod maszynowy
+Read AI settings	Odczytaj ustawienia AI
+Read a Unity game's IL2CPP metadata	Odczytaj metadane IL2CPP gry Unity
+Read a game's files	Odczytaj pliki gry
+Read a project file	Odczytaj plik projektu
+Read a setting	Odczytaj ustawienie
+Read a text file	Odczytaj plik tekstowy
+Read an app's screen	Odczytaj ekran aplikacji
+Read bytes	Odczytaj bajty
+Read comment	Odczytaj komentarz
+Read inline comment	Odczytaj komentarz w wierszu
+Read its tools	Wczytaj jej narzędzia
+Read pinned builds	Odczytaj przypięte wersje
+Read projects	Odczytaj projekty
+Read the journal	Odczytaj dziennik prac
+Read the plugin's tools	Wczytaj narzędzia wtyczki
+Read the project	Odczytaj projekt
+Reading what's inside…	Odczytywanie zawartości…
+Ready	Gotowe
+Ready: {what} is on this computer.	Gotowe: {what} jest na tym komputerze.
+Reasoning	Rozumowanie
+Rebuild status	Stan odtwarzania
+Record a finding	Zapisz ustalenie
+Record a hypothesis	Zapisz hipotezę
+Record an open question	Zapisz otwarte pytanie
+Recover readable sources	Odzyskaj czytelne źródła
+Recreate it with darker colours	Odtwórz w ciemniejszych kolorach
+Recreate just its main feature	Odtwórz tylko główną funkcję
+Recreate this website	Odtwórz tę stronę internetową
+Recreated games are built with the original's own engine when it's here (Unity, Unreal or Godot), else Unity, and Rust as the last resort.	Odtwarzane gry powstają w silniku oryginału, jeśli jest zainstalowany (Unity, Unreal lub Godot), w przeciwnym razie w Unity, a w ostateczności w Ruście.
+References to a name	Odwołania do nazwy
+Refining rounds	Rundy poprawek
+Refresh plugins	Odśwież wtyczki
+Regions of a program file, each with one purpose: code, text, pictures, settings.	Obszary pliku programu, każdy o jednym przeznaczeniu: kod, tekst, obrazy, ustawienia.
+Reload	Wczytaj ponownie
+Remember permission	Zapamiętaj pozwolenie
+Remove	Usuń
+Remove a pin	Usuń przypięcie
+Remove a pinned build	Usuń przypiętą wersję
+Remove a plugin	Usuń wtyczkę
+Remove an AI	Usuń AI
+Remove an app	Usuń aplikację
+Remove an asset key	Usuń klucz do zasobów
+Remove bookmark	Usuń zakładkę
+Remove it	Usuń to
+Remove it and its key	Usuń wraz z kluczem
+Remove {name}	Usuń {name}
+Remove {name}?	Usunąć {name}?
+Remove…	Usuń…
+Rename	Zmień nazwę
+Rename a pinned build	Zmień nazwę przypiętej wersji
+Rename a project	Zmień nazwę projektu
+Rename the pin	Zmień nazwę przypięcia
+Rename the project	Zmień nazwę projektu
+Rename…	Zmień nazwę…
+Reset	Resetuj
+Resolve a call	Ustal cel wywołania
+Resolved	Rozstrzygnięte
+Resources	Zasoby
+Restart	Uruchom ponownie
+Restore	Przywróć
+Result	Wynik
+Resume a Frida session	Wznów sesję Frida
+Rizin command	Polecenie Rizin
+Rizin debug command	Polecenie debugowania Rizin
+Rizin debug session status	Stan sesji debugowania Rizin
+Rough guide:	Orientacyjnie:
+Run	Uruchom
+Run a Frida script	Uruchom skrypt Frida
+Run a build command	Uruchom polecenie budowania
+Run a scripted Electron session	Uruchom oskryptowaną sesję Electrona
+Run a scripted web session	Uruchom oskryptowaną sesję internetową
+Run a tool from the command palette (Ctrl/⌘ K), or pick a finding in the Evidence panel.	Uruchom narzędzie z palety poleceń (Ctrl/⌘ K) lub wybierz ustalenie w panelu Dowody.
+Run and watch a program	Uruchom program i obserwuj go
+Run to study	Uruchamiaj do analizy
+Running	Działa
+Running processes	Działające procesy
+Running programs	Działające programy
+Running {id}	Uruchamianie {id}
+Runs its tools without asking	Uruchamia swoje narzędzia bez pytania
+Runs the first-run steps next time.	Przy następnym uruchomieniu pokaże pierwsze kroki.
+Rust program details	Szczegóły programu w Ruście
+SHA-256	SHA-256
+SQLite database contents	Zawartość bazy danych SQLite
+Safety	Bezpieczeństwo
+Save	Zapisz
+Save a picture	Zapisz obraz
+Save a report	Zapisz raport
+Save an asset key	Zapisz klucz do zasobów
+Save picture	Zapisz obraz
+Save settings	Zapisz ustawienia
+Save the key	Zapisz klucz
+Save the picture	Zapisz obraz
+Save the report	Zapisz raport
+Saved	Zapisano
+Saved in	Miejsce zapisu:
+Saves space: copies the program and code, and shares dependencies and media with the project. A shared file rewritten in place changes here too.	Oszczędza miejsce: kopiuje program i kod, a zależności i multimedia współdzieli z projektem. Wspólny plik zmieniony bezpośrednio zmieni się także tutaj.
+Say what you want	Napisz, czego chcesz
+Say what you want first.	Najpierw napisz, czego chcesz.
+This applies once you choose something to recreate above.	Zacznie obowiązywać, gdy wybierzesz powyżej, co odtworzyć.
+Say what you want to make, or drop an app or file on the window to look inside it. Everything runs in Clean room mode unless you switch on Deep.	Napisz, co chcesz stworzyć, albo upuść na okno aplikację lub plik, aby zajrzeć do środka. Wszystko działa w trybie Clean room, dopóki nie włączysz trybu głębokiego.
+Screenshot	Zrzut ekranu
+Screenshot a page	Zrób zrzut strony
+Screenshots of how it should look. The builder opens each one and matches it.	Zrzuty ekranu pokazujące, jak ma to wyglądać. Wykonawca otwiera każdy i odwzorowuje go.
+Search for bytes	Szukaj bajtów
+Search functions	Szukaj funkcji
+Search strings	Szukaj ciągów znaków
+Sections	Sekcje
+Security research on software I'm allowed to examine.	Badania bezpieczeństwa oprogramowania, które wolno mi sprawdzać.
+See how a page is built: its layout, styles, scripts and the requests it makes.	Zobacz, jak zbudowana jest strona: jej układ, style, skrypty i wysyłane żądania.
+See how a program works: what it does, what it talks to, what's inside.	Zobacz, jak działa program: co robi, z czym się łączy i co ma w środku.
+See what a game packs and save its pictures as PNG files. Only for games you made, or whose owner lets you.	Zobacz, co zawiera gra, i zapisz jej obrazy jako pliki PNG. Tylko dla gier własnych lub za zgodą właściciela.
+See what a game packs, and save its pictures as PNG files.	Zobacz, co zawiera gra, i zapisz jej obrazy jako pliki PNG.
+See what a stand-in was asked	Zobacz, o co pytano zastępczy backend
+See which servers an app talks to, and what it says.	Zobacz, z jakimi serwerami łączy się aplikacja i co im wysyła.
+Seen it	Zaobserwowane
+Seen it: read directly from the file, page or capture.	Zaobserwowane: odczytane wprost z pliku, strony lub przechwyconych danych.
+Selected	Wybrane
+Selection	Zaznaczenie
+Send	Wyślij
+Send (Enter)	Wyślij (Enter)
+Send now	Wyślij teraz
+Server address	Adres serwera
+Session status	Stan sesji
+Set a project's asset budget	Ustaw budżet projektu na zasoby
+Set an AI's folder	Ustaw folder AI
+Set an AI's program	Ustaw program AI
+Set model options	Ustaw opcje modelu
+Set one up	Skonfiguruj
+Set up a brain…	Skonfiguruj model AI…
+Set up a builder	Skonfiguruj wykonawcę
+Settings	Ustawienia
+Show a build's activity	Pokaż przebieg budowy
+Show a project	Pokaż projekt
+Show folder	Pokaż folder
+Show me everything	Pokaż mi wszystko
+Show me the proof	Pokaż dowód
+Show model options	Pokaż opcje modelu
+Show pinned builds	Pokaż przypięte wersje
+Show settings	Pokaż ustawienia
+Show the answer	Pokaż odpowiedź
+Show the console	Pokaż konsolę
+Show the folder	Pokaż folder
+Show the ones that are met	Pokaż spełnione
+Show the sidebar	Pokaż pasek boczny
+Show the welcome again	Pokaż ponownie ekran powitalny
+Sign in and add the Unity Editor	Zaloguj się i dodaj Unity Editor
+Sign in and install Unreal Engine	Zaloguj się i zainstaluj Unreal Engine
+Simple	Prosty
+Simple: say what you want and it's handled for you. Advanced: every tool, the evidence and the logs.	Prosty: napisz, czego chcesz, a resztą zajmie się program. Zaawansowany: wszystkie narzędzia, dowody i dzienniki.
+Since Craft Anything opened.	Od otwarcia Craft Anything.
+Size	Rozmiar
+Skip setup	Pomiń konfigurację
+Smart contract interface	Interfejs inteligentnego kontraktu
+Software I made, bought, or have permission to examine.	Oprogramowanie własne, kupione lub takie, które wolno mi badać.
+Solana program (sBPF)	Program Solana (sBPF)
+Some plugins couldn't be read:	Nie udało się wczytać niektórych wtyczek:
+Something a program borrows from the operating system or a library, like "open a file".	Coś, co program pożycza od systemu operacyjnego lub biblioteki, np. „otwórz plik”.
+Something a program or library offers for other programs to use.	Coś, co program lub biblioteka udostępnia innym programom.
+Source	Źródło
+Standard	Standardowe
+Start	Start
+Start a Frida session	Rozpocznij sesję Frida
+Start a GDB session	Rozpocznij sesję GDB
+Start a Rizin debug session	Rozpocznij sesję debugowania Rizin
+Start a rebuild	Rozpocznij odtwarzanie
+Start a stand-in backend	Uruchom zastępczy backend
+Start an activity	Uruchom aktywność
+Start building	Zacznij budować
+Start from them	Zacznij od nich
+Start it	Uruchom to
+Start with Simple mode; you can set up AI later in Settings.	Zacznij w trybie prostym; AI możesz skonfigurować później w Ustawieniach.
+Starting…	Uruchamianie…
+Starting… it opens in its own window.	Uruchamianie… otworzy się w osobnym oknie.
+Still working. Bigger jobs can take a few minutes.	Praca trwa. Większe zadania mogą zająć kilka minut.
+Stop	Zatrzymaj
+Stop a pinned build	Zatrzymaj przypiętą wersję
+Stop a rebuild	Zatrzymaj odtwarzanie
+Stop a stand-in backend	Zatrzymaj zastępczy backend
+Stop generated assets	Wyłącz generowane zasoby
+Stop listing {folder}	Nie pokazuj już {folder}
+Stopped here	Zatrzymano tutaj
+Stops the current step and sends your notes straight away.	Zatrzymuje bieżący krok i od razu wysyła Twoje uwagi.
+Strings	Ciągi znaków
+Studio	Studio
+Studio (dark)	Studio (ciemny)
+Studio Light	Studio Light
+Study	Analiza
+Study apps by running them	Analizuj aplikacje przez ich uruchamianie
+Studying	Trwa analiza
+Studying software to understand it.	Analizuję oprogramowanie, aby je zrozumieć.
+Summarise what changed	Podsumuj zmiany
+Swift types	Typy Swift
+Switch Beginner / Experienced	Przełącz Początkujący / Doświadczony
+Switch Clean room / Deep	Przełącz Clean room / Głęboki
+Switch light / dark theme	Przełącz motyw jasny / ciemny
+Switch target	Przełącz cel
+System	Systemowy
+System services	Usługi systemowe
+Take a texture out of an Unreal game	Wyodrębnij teksturę z gry Unreal
+Take an asset out of a Unity game	Wyodrębnij zasób z gry Unity
+Take back a note	Wycofaj uwagę
+Take back: puts it in the box again	Wycofaj: tekst wróci do pola
+Take files out of an Unreal pak	Wyodrębnij pliki z Unreal pak
+Take out packed files	Wyodrębnij spakowane pliki
+Target	Cel
+Targets	Cele
+That folder already has {names}, where Craft Anything keeps its own files. Pick another folder, or move those out first.	W tym folderze jest już {names}, czyli miejsce, w którym Craft Anything trzyma własne pliki. Wybierz inny folder lub najpierw to przenieś.
+That folder is already a project, so it's open now.	Ten folder jest już projektem, więc został otwarty.
+The Rust toolchain (rustup.rs).	Narzędzia Rust (rustup.rs).
+The builder answers its own questions and says what it chose ("I decided: …"), so you can change it.	Wykonawca sam odpowiada na swoje pytania i podaje, co wybrał („I decided: …”), więc możesz to zmienić.
+The builder makes the game's 3D models and textures from descriptions of original designs, paid from your fal.ai account. Models are low-poly so the game runs fast. A textured model costs {model} and a picture {picture}. Each project has a {budget} budget, and you're asked before it goes over. The key is kept in your system keychain.	Wykonawca tworzy modele 3D i tekstury gry na podstawie opisów oryginalnych projektów, opłacane z Twojego konta fal.ai. Modele mają mało wielokątów, dzięki czemu gra działa szybko. Model z teksturą kosztuje {model}, a obraz {picture}. Każdy projekt ma budżet {budget}; przed jego przekroczeniem pojawi się pytanie. Klucz jest przechowywany w systemowym magazynie kluczy.
+The builder reads them (code, notes, pictures) and builds the app in a new app folder beside them. Your files stay as they are.	Wykonawca je czyta (kod, notatki, obrazy) i buduje aplikację w nowym folderze app obok nich. Twoje pliki pozostają bez zmian.
+The builder will decide its questions and tell you what it chose.	Wykonawca sam rozstrzygnie swoje pytania i powie, co wybrał.
+The builder works on these files directly and keeps what works. Craft Anything adds a few records of its own beside them.	Wykonawca pracuje bezpośrednio na tych plikach i zachowuje to, co działa. Craft Anything dodaje obok nich kilka własnych zapisów.
+The builder's questions	Pytania wykonawcy
+The builder's questions come to you as cards, and it waits for your answer.	Pytania wykonawcy pojawiają się jako karty, a on czeka na Twoją odpowiedź.
+The builder's questions will come to you.	Pytania wykonawcy będą trafiać do Ciebie.
+The built-in engines still show you everything they find.	Wbudowane silniki nadal pokazują wszystko, co znajdą.
+The clipboard can't be read:	Nie można odczytać schowka:
+The code	Kod
+The code format Android apps use.	Format kodu używany przez aplikacje na Androida.
+The coding agent's estimate at API prices, not your bill. A subscription isn't charged this.	Szacunek agenta programującego według cen API, a nie Twój rachunek. Subskrypcja nie jest tym obciążana.
+The download keeps going in the background.	Pobieranie trwa dalej w tle.
+The first instruction a program runs when it starts.	Pierwsza instrukcja, którą program wykonuje po uruchomieniu.
+The full toolset, evidence and logs.	Pełny zestaw narzędzi, dowody i dzienniki.
+The installer is open. Follow its steps, then come back here.	Instalator jest otwarty. Wykonaj jego kroki, a potem wróć tutaj.
+The lowest-level human-readable form of machine code: one small instruction per line.	Najniższa postać kodu maszynowego czytelna dla człowieka: jedna mała instrukcja w wierszu.
+The names were removed from the program before it was shipped, so we have to work them out.	Nazwy usunięto z programu przed wydaniem, więc musimy je ustalić.
+The packed contents of an Electron app (a website inside a desktop app)	Spakowana zawartość aplikacji Electron (strona internetowa w aplikacji na komputer)
+The pasted picture wasn't attached: another screen was opened meanwhile.	Wklejonego obrazu nie załączono: w międzyczasie otwarto inny ekran.
+The picture on the clipboard is too large.	Obraz w schowku jest za duży.
+The program's machine code written out as one tiny instruction per line.	Kod maszynowy programu zapisany jako jedna drobna instrukcja w wierszu.
+The project's name and round	Nazwa i runda projektu
+The raw result	Surowy wynik
+The smallest unit of data in a file: a number from 0 to 255.	Najmniejsza jednostka danych w pliku: liczba od 0 do 255.
+The smallest units of data in a file: numbers from 0 to 255.	Najmniejsze jednostki danych w pliku: liczby od 0 do 255.
+The {name} view isn't available yet in this build.	Widok {name} nie jest jeszcze dostępny w tej wersji.
+The {} view isn't available yet in this build.	Widok {} nie jest jeszcze dostępny w tej wersji.
+Theme	Motyw
+There's no /{name} command. You can use {commands}.	Nie ma polecenia /{name}. Możesz użyć: {commands}.
+There's no AI brain set up yet, so here's what the built-in engines found:	Nie skonfigurowano jeszcze modelu AI, więc oto, co znalazły wbudowane silniki:
+There's no picture on the clipboard to paste.	W schowku nie ma obrazu do wklejenia.
+They're my app: edit them in place	To moja aplikacja: edytuj pliki bezpośrednio
+Things a program borrows from the operating system or libraries, like "open a file" or "draw a window".	To, co program pożycza od systemu operacyjnego lub bibliotek, np. „otwórz plik” lub „narysuj okno”.
+Things a program or library offers for other programs to use.	To, co program lub biblioteka udostępnia innym programom.
+Things we couldn't establish yet are listed here, with what would settle them.	Tutaj jest lista rzeczy, których jeszcze nie ustaliliśmy, wraz z tym, co by je rozstrzygnęło.
+This answer won't be there after a restart:	Ta odpowiedź zniknie po ponownym uruchomieniu:
+This build stopped part-way	Ta budowa zatrzymała się w trakcie
+This can't be undone.	Tego nie można cofnąć.
+This folder already has files	W tym folderze są już pliki
+This is a big one. You can leave this open and come back later.	To duże zadanie. Możesz zostawić to otwarte i wrócić później.
+This is outside what the builder may do on its own. Nothing happens until you say so.	Wykonawcy nie wolno zrobić tego samodzielnie. Nic się nie stanie bez Twojej zgody.
+This keeps going in the background, and each download is checked against its publisher's checksum before it's used.	To trwa dalej w tle, a każdy pobrany plik jest przed użyciem porównywany z sumą kontrolną wydawcy.
+This project is waiting its turn. Send your message once it starts.	Ten projekt czeka na swoją kolej. Wyślij wiadomość, gdy się rozpocznie.
+This runs code from the target or changes a device. Clicking Run is your OK.	To uruchamia kod celu lub zmienia urządzenie. Kliknięcie „Uruchom” oznacza Twoją zgodę.
+This runs code from the target or changes a device. Nothing runs until you say so.	To uruchamia kod celu lub zmienia urządzenie. Nic się nie uruchomi bez Twojej zgody.
+This tool takes no settings.	To narzędzie nie ma ustawień.
+This updates by itself when it's done.	Po zakończeniu zaktualizuje się automatycznie.
+This view arrives with the next engines. The Hex and Result views work today.	Ten widok pojawi się wraz z kolejnymi silnikami. Widoki Hex i Wynik działają już dziś.
+Those aren't pictures we can use (PNG, JPEG, WebP or GIF, up to 20 MB).	Tych obrazów nie możemy użyć (obsługujemy PNG, JPEG, WebP i GIF do 20 MB).
+Time spent	Czas pracy
+Tip: press Ctrl/⌘ K to run any tool.	Wskazówka: naciśnij Ctrl/⌘ K, aby uruchomić dowolne narzędzie.
+Tokens	Tokeny
+Tools may now run code from what you open without asking. Turn this back on unless you're sure.	Narzędzia mogą teraz bez pytania uruchamiać kod z otwieranych elementów. Włącz to z powrotem, chyba że masz pewność.
+Tools that run code from a target or change a phone always ask first, unless you allowed them for a project.	Narzędzia, które uruchamiają kod celu lub zmieniają telefon, zawsze najpierw pytają, chyba że zezwolisz na nie w projekcie.
+Trace a UI action	Prześledź działanie w interfejsie
+Trace a feature	Prześledź funkcję programu
+Try again	Spróbuj ponownie
+Try asking	Spróbuj zapytać
+Try it out, then ask below for any changes.	Wypróbuj, a potem poproś poniżej o zmiany.
+Turn a program's machine code back into something that reads like source code. It's a reconstruction, not the original.	Zamienia kod maszynowy programu z powrotem w coś, co czyta się jak kod źródłowy. To rekonstrukcja, a nie oryginał.
+Turn off	Wyłącz
+Turn off an AI	Wyłącz AI
+Turn on	Włącz
+Turn on Deep mode	Włącz tryb głęboki
+Turn on an AI	Włącz AI
+Turning a plugin on or off takes effect from the next start.	Włączenie lub wyłączenie wtyczki zadziała od następnego uruchomienia.
+Type a command or tool…	Wpisz polecenie lub narzędzie…
+Type the website's address:	Wpisz adres strony:
+Type your question after /btw.	Wpisz pytanie po /btw.
+Unity assets	Zasoby Unity
+Unity bundle	Pakiet Unity
+Unity's own installer. It only opens if Unity's signature checks out.	Instalator od Unity. Otworzy się tylko, jeśli podpis Unity jest poprawny.
+Unknown	Nieznane
+Unknown: we couldn't establish this yet.	Nieznane: jeszcze nie udało się tego ustalić.
+Unknowns	Niewiadome
+Unload a Frida script	Usuń skrypt Frida z pamięci
+Unreal IoStore	Unreal IoStore
+Unreal builds games with Apple's Xcode, free in the App Store.	Unreal buduje gry za pomocą Xcode od Apple, dostępnego bezpłatnie w App Store.
+Unreal is here, but it also needs Visual Studio's C++ tools.	Unreal jest zainstalowany, ale potrzebuje też narzędzi C++ z Visual Studio.
+Unreal pak	Unreal pak
+Update a finding	Zaktualizuj ustalenie
+Update a hypothesis	Zaktualizuj hipotezę
+Update an open question	Zaktualizuj otwarte pytanie
+Update the checklist	Zaktualizuj listę kontrolną
+Update the plan	Zaktualizuj plan
+Use	Użyj
+Use an API key…	Użyj klucza API…
+Use as a goal	Użyj jako celu
+Use the projects folder	Użyj folderu projektów
+Use this	Użyj tego
+Use {name}	Użyj {name}
+Value flow	Przepływ wartości
+About	Informacje
+Version	Wersja
+Waiting	Oczekuje
+Waiting for another build to finish: this one starts next.	Oczekiwanie na koniec innej budowy: ta będzie następna.
+Waiting for other builds to finish: {n} in line.	Oczekiwanie na koniec innych budów: {n} w kolejce.
+Waiting: the builder reads it at its next step. Up arrow to edit.	W kolejce: wykonawca przeczyta to w następnym kroku. Strzałka w górę edytuje.
+Waiting: the builder reads these at its next step. Up arrow to edit the last.	W kolejce: wykonawca przeczyta je w następnym kroku. Strzałka w górę edytuje ostatnią.
+Want answers in plain words?	Chcesz odpowiedzi prostym językiem?
+Watch a Mac app's calls	Obserwuj wywołania aplikacji na Maca
+Watch a page over time	Obserwuj stronę w czasie
+We didn't find an AI on this computer yet	Nie znaleźliśmy jeszcze AI na tym komputerze
+We list the web addresses and messages we can see inside it. Watching it live needs your OK first.	Wypisujemy adresy stron i komunikaty, które widać w środku. Obserwacja na żywo wymaga najpierw Twojej zgody.
+We only read it; nothing runs. Every answer shows how sure we are.	Tylko to czytamy; nic się nie uruchamia. Każda odpowiedź pokazuje stopień pewności.
+WebAssembly module	Moduł WebAssembly
+WebAssembly: fast compiled code that runs inside web browsers.	WebAssembly: szybki skompilowany kod działający w przeglądarkach internetowych.
+Website address	Adres strony
+Website pages	Strony witryny
+Websites	Strony internetowe
+Welcome	Witaj
+What a new game may spend on generated pictures and 3D models before you're asked. Each project keeps its own.	Ile nowa gra może wydać na generowane obrazy i modele 3D, zanim pojawi się pytanie. Każdy projekt ma własny limit.
+What a program exports	Co program eksportuje
+What a program imports	Co program importuje
+What are its main parts?	Jakie są główne części?
+What brings you here?	Co Cię tu sprowadza?
+What can Craft Anything do?	Co potrafi Craft Anything?
+What data was sent?	Jakie dane wysłano?
+What do you want to look inside?	Do czego chcesz zajrzeć?
+What do you want to make?	Co chcesz stworzyć?
+What do you want to recreate?	Co chcesz odtworzyć?
+What does it need from the page?	Czego potrzebuje od strony?
+What does it send over the internet?	Co wysyła przez internet?
+What does this app do?	Co robi ta aplikacja?
+What does this app store?	Co przechowuje ta aplikacja?
+What does this contract do?	Co robi ten kontrakt?
+What does this module do?	Co robi ten moduł?
+What does this program do?	Co robi ten program?
+What does {what} do?	Co robi {what}?
+What happened in this build	Co wydarzyło się podczas tej budowy
+What is it	Co to jest
+What is this?	Co to jest?
+What it calls	Co wywołuje
+What kind of file is this?	Jaki to rodzaj pliku?
+What permissions does it ask for?	O jakie uprawnienia prosi?
+What pictures and textures are made with.	Czym tworzone są obrazy i tekstury.
+What settings are in here?	Jakie są tu ustawienia?
+What tables are in here?	Jakie są tu tabele?
+What we couldn't check	Czego nie udało się sprawdzić
+What would you like to find out?	Czego chcesz się dowiedzieć?
+What would you like to know about {name}?	Czego chcesz się dowiedzieć o {name}?
+What's at this address	Co jest pod tym adresem
+What's in this folder?	Co jest w tym folderze?
+What's inside this archive?	Co jest w tym archiwum?
+Whatever Settings → AI builds with.	To, co do budowania wybrano w sekcji Ustawienia → AI.
+When a folder you pick has files	Gdy w wybranym folderze są pliki
+When the builder needs a choice made: show it to you and wait, or let it decide and say what it chose. Each project can choose for itself under its prompt box.	Gdy wykonawca potrzebuje decyzji: pokaż ją Tobie i czekaj albo pozwól mu wybrać i powiedzieć, co wybrał. Każdy projekt może mieć własne ustawienie pod polem wiadomości.
+When you rebuild an app or game, start it once to picture its window and compare the rebuild with it. It runs that program.	Przy odtwarzaniu aplikacji lub gry uruchom ją raz, aby zrobić zrzut jej okna i porównać z nim odtworzoną wersję. Powoduje to uruchomienie tego programu.
+Where am I	Gdzie jestem
+Where is Ghidra installed?	Gdzie zainstalowano program Ghidra?
+Where is the program?	Gdzie jest program?
+Where should new projects go?	Gdzie mają trafiać nowe projekty?
+Where we found it	Miejsce znalezienia
+Whether they're the app to edit in place, or material the app starts from beside them.	Czy to aplikacja do bezpośredniej edycji, czy materiały wyjściowe dla aplikacji budowanej obok nich.
+Which AI answers your questions	Które AI odpowiada na Twoje pytania
+Which file is the main program?	Który plik jest głównym programem?
+Which files does it read or write?	Jakie pliki odczytuje lub zapisuje?
+Which function is this in	W której to funkcji
+Which servers does it talk to?	Z jakimi serwerami się łączy?
+Which servers were contacted?	Z jakimi serwerami się połączono?
+Which websites does it load?	Jakie strony wczytuje?
+Who builds what you make	Kto buduje to, co tworzysz
+Who calls it	Kto to wywołuje
+Who can move funds?	Kto może przenosić środki?
+Who signed this Windows program	Kto podpisał ten program dla Windows
+Who uses this Android class?	Kto używa tej klasy Androida?
+Who uses this Java class?	Kto używa tej klasy Javy?
+Why we ask	Dlaczego pytamy
+Window / focus info	Informacje o oknie / fokusie
+Windows resources	Zasoby Windows
+Wireshark tools check	Sprawdzenie narzędzi Wireshark
+Without it, Deep mode uses Craft Anything's own decompiler, which is rougher.	Bez niego tryb głęboki używa własnego, mniej dokładnego dekompilatora Craft Anything.
+Work out a copy's size	Oblicz rozmiar kopii
+Work out what an installed app is built on	Ustal, na czym zbudowano zainstalowaną aplikację
+Workbench	Warsztat
+Worked it out	Wywnioskowane
+Worked it out: computed step by step from things we saw.	Wywnioskowane: ustalone krok po kroku na podstawie obserwacji.
+Worked through {n} steps	Wykonane kroki: {n}
+Working on it	Praca w toku
+Working on your answer	Przygotowywanie odpowiedzi
+Working out how much space a copy takes…	Obliczanie, ile miejsca zajmie kopia…
+Working…	Praca trwa…
+Working… ({n} steps so far)	Praca trwa… (dotychczasowe kroki: {n})
+Write a project file	Zapisz plik projektu
+Write a readable report	Napisz czytelny raport
+Write comment	Zapisz komentarz
+Write inline comment	Zapisz komentarz w wierszu
+Write pseudo-C to a folder	Zapisz pseudo-C do folderu
+Write the brief	Napisz opis zadania
+Write the handoff	Napisz notatkę przekazania
+Wrote {what} to {}	Zapisano {what} w {}
+You answered: {a}	Twoja odpowiedź: {a}
+You chose:	Twój wybór:
+You're all set	Wszystko gotowe
+Your app is ready	Twoja aplikacja jest gotowa
+Your brains	Twoje modele AI
+Your fal.ai key	Twój klucz fal.ai
+Your game is ready	Twoja gra jest gotowa
+Your message wasn't sent: another project was opened while its pictures were copied.	Nie wysłano wiadomości: podczas kopiowania obrazów otwarto inny projekt.
+Your own tool installs (optional)	Własne instalacje narzędzi (opcjonalnie)
+Your project starts as soon as it's done.	Projekt rozpocznie się zaraz po zakończeniu.
+Your version	Twoja wersja
+Your website is ready	Twoja strona jest gotowa
+a new folder in {dir}	nowy folder w {dir}
+a picture	obraz
+about ${n}	ok. ${n}
+address, e.g. http://192.168.1.20:11434/v1	adres, np. http://192.168.1.20:11434/v1
+and {n} more	i jeszcze {n}
+arguments (optional)	argumenty (opcjonalnie)
+call graph	graf wywołań
+clean room	tryb Clean room
+command, https:// address or .wasm file	polecenie, adres https:// lub plik .wasm
+deep mode	tryb głęboki
+entry point	punkt wejścia
+files	plików
+findings	ustaleń
+first run	pierwsze uruchomienie
+found on this computer; set up when you start	znaleziono na tym komputerze; zostanie skonfigurowane po starcie
+from the builder's own memory of the build	z tego, co wykonawca sam pamięta o budowie
+from the project's files	z plików projektu
+id, e.g. docs	identyfikator, np. docs
+is required	jest wymagane
+isn't available yet	nie jest jeszcze dostępne
+job result	wynik zadania
+job {title} panicked: {what}	awaria zadania {title}: {what}
+just now	przed chwilą
+managed	zarządzane
+model (optional)	model (opcjonalnie)
+must be a number	musi być liczbą
+must be a whole number	musi być liczbą całkowitą
+name, e.g. Studio box	nazwa, np. Komputer w studiu
+number	liczba
+objdump output	wynik objdump
+or start with /btw to just ask	lub zacznij od /btw, aby tylko zapytać
+pinned builds couldn't be read: {}	nie udało się odczytać przypiętych wersji: {}
+say how to use the files there	powiedz, jak użyć znajdujących się tam plików
+scene	scena
+scenes	sceny
+source map	mapa źródeł
+start page	strona początkowa
+the app is built beside your files, starting from them	aplikacja powstaje obok Twoich plików i na ich podstawie
+the built-in engines	wbudowane silniki
+the prompt box changed height	zmieniła się wysokość pola wiadomości
+title bar	pasek tytułu
+under $0.01	poniżej $0.01
+yesterday	wczoraj
+your files there are the app, edited in place	Twoje pliki w tym miejscu to aplikacja edytowana bezpośrednio
+{:.1} GB	{:.1} GB
+{:.1}M	{:.1} mln
+{backend}: {input_tokens} in / {output_tokens} out{cost}	{backend}: wejście {input_tokens} / wyjście {output_tokens}{cost}
+{cost} (estimate)	{cost} (szacunek)
+{c} · {size}	{c} · {size}
+{done} of {all} done	Ukończono {done} z {all}
+{gb} GB for bigger ones	{gb} GB dla większych
+{gb} GB for programs up to {size}	{gb} GB dla programów do {size}
+{gb} GB up to {size}	{gb} GB do {size}
+{held} of {n} requirements met	Spełnione wymagania: {held} z {n}
+{id} · {summary}	{id} · {summary}
+{in} in, {out} out.	Wejście: {in}, wyjście: {out}.
+{k}: {s}	{k}: {s}
+{lbl}  {}	{lbl}  {}
+{line}, and {n} more	{line} i jeszcze {n}
+{mb} MB	{mb} MB
+{name} builds what you make.	{name} buduje to, co tworzysz.
+{name} builds what you make; answers come from {brain}.	{name} buduje to, co tworzysz; odpowiada {brain}.
+{name} can't be attached: a message takes pictures up to 20 MB.	Nie można załączyć {name}: wiadomość przyjmuje obrazy do 20 MB.
+{name} can't be attached: it isn't a PNG, JPEG, GIF or WebP picture.	Nie można załączyć {name}: to nie jest obraz PNG, JPEG, GIF ani WebP.
+{name} can't be kept to only reading, so it isn't asked questions. Ask with Claude Code, or with an AI that has an API key.	{name} nie da się ograniczyć do samego czytania, więc nie odpowiada na pytania. Zapytaj przez Claude Code lub AI z kluczem API.
+{name} is ready	Gotowe: {name}
+{name} is ready.	Gotowe: {name}.
+{name} isn't available yet in this build.	{name}: jeszcze niedostępne w tej wersji.
+{name} isn't on this computer yet.	Na tym komputerze nie ma jeszcze {name}.
+{name} key	Klucz {name}
+{n} actions done so far	Dotychczas wykonane działania: {n}
+{n} days ago	{n} dni temu
+{n} h ago	{n} godz. temu
+{n} item(s)	Elementy: {n}
+{n} job(s) running	Trwające zadania: {n}
+{n} min ago	{n} min temu
+{n} picture(s) to match.	Obrazy do odwzorowania: {n}.
+{n} step(s) didn't work and were retried or skipped.	Kroki nieudane, które ponowiono lub pominięto: {n}.
+{n} tokens	Tokeny: {n}
+{n} · ${spent:.2} of ${budget:.2}	{n} · ${spent:.2} z ${budget:.2}
+{n} · ${spent} of ${budget}	{n} · ${spent} z ${budget}
+{scenes} {}	{scenes} {}
+{text}, {}	{text}, {}
+{title} hit a bug and stopped safely. ({what})	{title}: wystąpił błąd i praca została bezpiecznie zatrzymana. ({what})
+{title} {id}	{title} {id}
+{title} · {:.0}%	{title} · {:.0}%
+{tool} finished	Zakończono: {tool}
+{tool}: {}	{tool}: {}
+{what} panicked: {msg}	awaria {what}: {msg}
+{} GB	{} GB
+{} isn't available yet in this build.	{}: jeszcze niedostępne w tej wersji.
+{} item(s)	Elementy: {}
+{} key	Klucz {}
+{} report.md	Raport {}.md
+{} {name}	{} {name}
+{} {said}	{} {said}
+{} {then}	{} {then}
+{} {v}	{} {v}
+{} {why}	{} {why}
+{} {} · {}{cost}	{} {} · {}{cost}
+{} · {mode}	{} · {mode}
+{}: {e}	{}: {e}
+{}: {some}{more}.	{}: {some}{more}.
+{}: {state}	{}: {state}
+{}h {:02}m	{} godz. {:02} min
+{}m {:02}s	{} min {:02} s
+… {n} more	… jeszcze {n}
+… {n} older	… starsze: {n}
+… {} more	… jeszcze {}
+… {} older	… starsze: {}
+← Back	← Wstecz
+↑↓ to move · Enter to run · Esc to close	↑↓ wybiera · Enter uruchamia · Esc zamyka
+Providers	Dostawcy
+Nothing of this kind was found.	Nie znaleziono niczego tego rodzaju.
+Another model	Inny model
+Fold a project's plan	Zwiń plan projektu
+Fold the plan	Zwiń plan
+The Claude desktop app is installed, but building needs Claude Code, its separate command-line tool. Install Claude Code, sign in to it once in a terminal, then look again.	Aplikacja Claude na komputer jest zainstalowana, ale do budowania potrzebne jest narzędzie Claude Code, osobny program wiersza poleceń. Zainstaluj Claude Code, zaloguj się w nim raz w terminalu i poszukaj ponownie.
+Unreal is here, but its bundled Clang C++ toolchain wasn't found.	Unreal jest zainstalowany, ale nie znaleziono dołączonych do niego narzędzi Clang C++.
+Add Unreal's Linux C++ toolchain	Dodaj narzędzia C++ Unreal dla systemu Linux
+Run Engine/Build/BatchFiles/Linux/SetupToolchain.sh in the engine folder to install its bundled Clang toolchain. If you built Unreal from source, Setup.sh downloads the native toolchain instead. A system Clang may not match the engine's version.	Uruchom Engine/Build/BatchFiles/Linux/SetupToolchain.sh w folderze silnika, aby zainstalować dołączone narzędzia Clang. Jeśli Unreal zbudowano ze źródeł, natywne narzędzia pobiera Setup.sh. Systemowy Clang może nie pasować do wersji silnika.
+Unreal is here, but it also needs Xcode.	Unreal jest zainstalowany, ale potrzebuje też Xcode.
+About 60 GB, an Epic Games account, and Xcode.	Ok. 60 GB, konto Epic Games i Xcode.
+File	Plik
+View	Widok
+Window	Okno
+Help	Pomoc
+Command palette	Paleta poleceń
+Craft Anything on GitHub	Craft Anything na GitHubie
+Report a problem…	Zgłoś problem…
+Quit Craft Anything	Zakończ Craft Anything
+About Craft Anything	O programie Craft Anything
+Services	Usługi
+Hide Craft Anything	Ukryj Craft Anything
+Hide others	Ukryj pozostałe
+Show all	Pokaż wszystkie
+Close window	Zamknij okno
+Full screen	Pełny ekran
+Zoom	Powiększ
+Bring all to front	Umieść wszystko na wierzchu
+Drag to give the plan more or less room; double-click to reset	Przeciągnij, aby dać planowi więcej lub mniej miejsca; kliknij dwukrotnie, aby zresetować
+Copy the message	Kopiuj wiadomość
+Copy the version	Kopiuj numer wersji
+Choose what the builder's approvals get	Wybierz, co dzieje się z prośbami wykonawcy o zgodę
+Reading the web	Czytanie stron internetowych
+Other commands	Inne polecenia
+Files outside the project	Pliki poza projektem
+Pushing and publishing	Wypychanie i publikowanie
+Deleting outside the project	Usuwanie poza projektem
+System changes	Zmiany w systemie
+Other tools	Inne narzędzia
+Allow	Zezwalaj
+Ask	Pytaj
+Refuse	Odmawiaj
+After /approvals, type a kind and allow, ask, refuse or default, like /approvals publish ask. Kinds: {kinds}.	Po /approvals wpisz rodzaj oraz allow, ask, refuse lub default, np. /approvals publish ask. Rodzaje: {kinds}.
+There's no kind called {name}. Kinds: {kinds}.	Nie ma rodzaju o nazwie {name}. Rodzaje: {kinds}.
+Approvals	Zgody
+In this project, {kind}: {choice}.	W tym projekcie, {kind}: {choice}.
+Couldn't change the approvals:	Nie udało się zmienić zgód:
+What the builder may do without asking you, in this project.	Co wykonawca może robić w tym projekcie bez pytania Cię.
+Default follows Auto mode: with it on, what can be undone goes ahead and the rest is refused; with it off, the builder asks.	Ustawienie domyślne zależy od trybu automatycznego: gdy jest włączony, odwracalne działania są wykonywane, a pozostałe odrzucane; gdy jest wyłączony, wykonawca pyta.
+Connecting to {name}… {seconds} s	Łączenie z {name}… {seconds} s
+Stopped adding {name}.	Przerwano dodawanie {name}.
+It isn't there any more, so {program} runs in its place.	Już go tam nie ma, więc zamiast niego działa {program}.
+Use it	Użyj go
+
+# Native update checks and verified installation.
+ArtCraft Launcher manages this app's version. Change its version there.	Wersją tej aplikacji zarządza ArtCraft Launcher. Zmień ją tam.
+Check again	Sprawdź ponownie
+Check for Updates	Sprawdź aktualizacje
+Check for Updates…	Sprawdź aktualizacje…
+Checking for updates…	Sprawdzanie aktualizacji…
+Couldn't check for updates: {error}	Nie udało się sprawdzić aktualizacji: {error}
+Downloading and verifying the update…	Pobieranie i weryfikowanie aktualizacji…
+No installer is available for this platform.	Brak instalatora dla tej platformy.
+Releases	Wydania
+Save your work and stop running tasks before installing an update.	Przed instalacją aktualizacji zapisz pracę i zatrzymaj trwające zadania.
+The update failed: {error}	Aktualizacja nie powiodła się: {error}
+The update worker stopped unexpectedly. Try checking again.	Proces aktualizacji nieoczekiwanie się zatrzymał. Spróbuj sprawdzić ponownie.
+This installation is managed externally. Update it with its package manager or open Releases.	Tą instalacją zarządza inny program. Zaktualizuj ją w menedżerze pakietów lub otwórz Wydania.
+Update and restart	Zaktualizuj i uruchom ponownie
+Update ready. Restarting…	Aktualizacja gotowa. Ponowne uruchamianie…
+Updated to {version}.	Zaktualizowano do {version}.
+Use Releases or your package manager to update this installation.	Zaktualizuj tę instalację przez Wydania lub menedżer pakietów.
+You're up to date.	Masz najnowszą wersję.
+{version} is available.	Dostępna jest wersja {version}.
+
+1 model found	Znaleziono 1 model
+Address	Adres
+Answered in {seconds} s	Odpowiedź po {seconds} s
+Answered in {seconds} s: {reply}	Odpowiedź po {seconds} s: {reply}
+Anthropic API	Anthropic API
+Any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	Dowolny silnik zgodny z OpenAI API, np. llama.cpp, lub usługa w chmurze z własnym kluczem.
+Coding agent	Agent programujący
+Custom LLM endpoint	Własny punkt końcowy LLM
+Custom endpoint	Własny punkt końcowy
+Custom model	Własny model
+Custom model or alias…	Własny model lub alias…
+Gemini API	Gemini API
+Installed: {reply}	Zainstalowano: {reply}
+It lists no models yet.	Lista modeli jest jeszcze pusta.
+Looking for models…	Szukanie modeli…
+Name	Nazwa
+OpenAI API	OpenAI API
+OpenRouter	OpenRouter
+Service	Usługa
+Test	Testuj
+Test an AI	Przetestuj AI
+Testing…	Testowanie…
+Testing… a model that isn't loaded yet can take a minute	Testowanie… model, który nie jest jeszcze wczytany, może potrzebować minuty
+You can add a Claude, ChatGPT or OpenRouter key, a local model (llama.cpp, LM Studio) or an agent you already use, later in Settings → AI. A server by its address goes on the Custom endpoint tab.	Klucz Claude, ChatGPT lub OpenRouter, model lokalny (llama.cpp, LM Studio) albo używanego już agenta możesz dodać później w sekcji Ustawienia → AI. Serwer podawany według adresu dodasz na karcie Własny punkt końcowy.
+e.g. Home server	np. Serwer domowy
+e.g. http://192.168.1.20:8080/v1	np. http://192.168.1.20:8080/v1
+if it needs one	jeśli jest wymagany
+model name	nazwa modelu
+{n} models found	Znalezione modele: {n}
+1 checkpoint found	Znaleziono 1 checkpoint
+API-format workflow JSON, optional	JSON przepływu pracy w formacie API, opcjonalnie
+Checkpoint	Checkpoint
+ComfyUI address	Adres ComfyUI
+ComfyUI workflow	Przepływ pracy ComfyUI
+Looking for checkpoints…	Szukanie checkpointów…
+No key needed; pictures are made on your server.	Klucz nie jest potrzebny; obrazy powstają na Twoim serwerze.
+Test ComfyUI	Przetestuj ComfyUI
+Workflow	Przepływ pracy
+e.g. http://192.168.1.20:8188	np. http://192.168.1.20:8188
+on your server	na Twoim serwerze
+{n} checkpoints found	Znalezione checkpointy: {n}
+Needs a ComfyUI address and checkpoint in Settings → Builds. Until then the game is built without them.	Wymaga adresu ComfyUI i checkpointu w sekcji Ustawienia → Budowa. Do tego czasu gra powstaje bez nich.
+Showing {n}. Use the filter to find the rest.	Wyświetlono: {n}. Użyj filtra, aby znaleźć pozostałe.
+Start fresh	Zacznij od nowa
+Forget a website sign-in	Zapomnij dane logowania do strony
+Sign in to a website	Zaloguj się na stronie
+Some shared files could not be hard-linked and were copied instead ({size}).	Dla niektórych wspólnych plików nie udało się utworzyć twardych dowiązań, więc je skopiowano ({size}).
+This server lists several chat models. Choose one:	Ten serwer udostępnia kilka modeli czatu. Wybierz jeden:
+Choose a model	Wybierz model
+Ghidra is analysing the original. Pausing doesn't stop it, so nothing is lost.	Ghidra analizuje oryginał. Wstrzymanie budowy nie zatrzymuje tej analizy, więc nic nie przepadnie.
+Stop the analysis	Zatrzymaj analizę
+Ghidra stays off for this project until your next request, which starts it again from the beginning. Until then, decompiling uses the built-in engine.	Ghidra pozostanie wyłączona w tym projekcie do Twojej następnej prośby, która uruchomi ją od początku. Do tego czasu dekompiluje wbudowany silnik.
+Stop Ghidra's analysis	Zatrzymaj analizę programu Ghidra
+
+# Saved-builder notice: wording approved by a native speaker.
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	Model AI wybrany dla tego projektu ({saved}) jest wyłączony lub nie jest już skonfigurowany. Zamiast niego buduje {used}.

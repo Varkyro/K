@@ -47,6 +47,7 @@ pub static LANGUAGES: &[LangInfo] = &[
     LangInfo { code: "tr", name: "Türkçe", source: catalog!("tr") },
     LangInfo { code: "th", name: "ไทย", source: catalog!("th") },
     LangInfo { code: "et", name: "Eesti", source: catalog!("et") },
+    LangInfo { code: "pl", name: "Polski", source: catalog!("pl") },
 ];
 
 /// Match a locale to a registered UI language. An explicit script wins over the region.
@@ -175,6 +176,8 @@ mod tests {
         assert_eq!(language_from_tag("pt-PT"), Some("pt-br"));
         assert_eq!(language_from_tag("tr-TR"), Some("tr"));
         assert_eq!(language_from_tag("th-TH"), Some("th"));
+        assert_eq!(language_from_tag("pl-PL"), Some("pl"));
+        assert_eq!(language_from_tag("pl_PL.UTF-8"), Some("pl"));
         assert_eq!(language_from_tag("th_TH.UTF-8"), Some("th"));
         assert_eq!(preferred_language(["de-DE", "zh-HK"]), "de");
         assert_eq!(preferred_language(["sv-SE", "vi-VN", "en-US"]), "vi");
@@ -195,7 +198,7 @@ mod tests {
         let mut catalogs = Vec::new();
         for lang in LANGUAGES
             .iter()
-            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et"))
+            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et" | "pl"))
         {
             let mut keys = std::collections::BTreeSet::new();
             for (i, line) in lang.source.lines().enumerate() {

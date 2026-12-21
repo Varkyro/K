@@ -158,15 +158,15 @@ fn builder_replacement_notices(dir: &Path) {
         std::fs::create_dir_all(&dir).unwrap();
         let settings = Settings { mode: Mode::Beginner, first_run_done: true, language: code.into(), ..Default::default() };
         let mut h = harness(settings, &dir);
-        let turkish = i18n::language() == "tr";
-        let notice = |saved: &str, used: &str| {
-            if turkish {
-                format!(
-                    "Bu proje için seçilen yapay zekâ ({saved}) devre dışı bırakılmış veya artık yapılandırılmamış. Projeyi bunun yerine {used} oluşturacak."
-                )
-            } else {
-                craft_anything_ai::rebuild::replaced_builder_notice(saved, used)
+        let language = i18n::language();
+        let notice = |saved: &str, used: &str| match language.as_str() {
+            "tr" => format!(
+                "Bu proje için seçilen yapay zekâ ({saved}) devre dışı bırakılmış veya artık yapılandırılmamış. Projeyi bunun yerine {used} oluşturacak."
+            ),
+            "pl" => {
+                format!("Model AI wybrany dla tego projektu ({saved}) jest wyłączony lub nie jest już skonfigurowany. Zamiast niego buduje {used}.")
             }
+            _ => craft_anything_ai::rebuild::replaced_builder_notice(saved, used),
         };
         assert_eq!(
             craft_anything_ai::rebuild::replaced_builder_notice("Off", "Claude"),

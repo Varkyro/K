@@ -102,6 +102,7 @@ impl TargetKind for GameKind {
             ])
             || says_game_in_spanish(cx)
             || says_game_in_estonian(cx)
+            || polish_thing(cx) == Some(PolishThing::Game)
         {
             Some(60)
         } else {

@@ -199,6 +199,98 @@ fn thai_requests_keep_their_project_kind() {
 }
 
 #[test]
+fn polish_requests_keep_their_project_kind() {
+    for request in ["Prosta gra w węża", "Na przykład: ta sama gra z tabelą wyników", "Stwórz grę, w którą gra się tak samo", "Stwórz prostszą wersję tej gry"]
+    {
+        assert_eq!(choose(request, &TargetRef::None), ("game", "Unity"), "{request}");
+    }
+    for request in [
+        "Strona internetowa mojej piekarni",
+        "Na przykład: odtwórz tę stronę internetową",
+        "Zrób stronę dla mojej piekarni",
+        "Kopia tej strony internetowej",
+        "Witryna o grach",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None), ("website", stacks::BUILDERS_CHOICE), "{request}");
+    }
+    // The thing to build decides, not its source, topic or name.
+    assert_eq!(choose("Zrób z tej gry stronę internetową", &TargetRef::None).0, "website");
+    assert_eq!(choose("Stwórz grę o nazwie Strona internetowa", &TargetRef::None).0, "game");
+    assert_eq!(choose("Build a website named Gra", &TargetRef::None).0, "website");
+    assert_eq!(choose("Create an app named Witryna", &TargetRef::None).0, "app");
+    for request in [
+        "Coś, co wygląda jak gra planszowa",
+        "Coś, co lubię: gra w węża",
+        "Niech to będzie gra planszowa",
+        "Niech powstanie prosta gra w węża",
+        "Niech powstaje prosta gra",
+        "Stwórz projekt o nazwie:\"Wąż\". Ma to być gra w węża",
+        "zrob mi gre w weza",
+        "przerob gre",
+        "zrob ciekawa gre w weza",
+        "zrob mi bardzo ciekawa i ladna gre",
+        "Przerób stronę internetową na prostą grę",
+        "Przerób tę grę w węża",
+        // A version for the browser is still a game, also typed without Polish letters.
+        "Przerób grę na wersję na przeglądarkę internetową",
+        "przerob gre na wersje na przegladarke internetowa",
+        "Stwórz grę na stronę internetową",
+        "Stwórz projekt o nazwie „Hej, Wąż” - gra w węża",
+        "Stwórz projekt o nazwie Wąż. Ma to być gra w węża",
+        "Stwórz projekt o nazwie Wąż, ma to być gra w węża",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "game", "{request}");
+    }
+    for request in [
+        "Stwórz projekt o nazwie Gra. Ma to być strona internetowa",
+        "Build a website named \"Hej, Gra\"",
+        "Zrób stronę internetową o nazwie: Gra",
+        "Przerób grę na stronę internetową",
+        "Przerób grę, którą lubię, na stronę internetową",
+        "Przerób stronę internetową, na której będzie można zagrać w grę",
+        "Przerób którąś grę na stronę internetową",
+        "przerob ktoras gre na strone internetowa",
+        "Przerób grę na prostą, nowoczesną, lekką, responsywną stronę internetową",
+        "Przerób grę na prostą nową szybką responsywną stronę internetową",
+        "Przerób grę tak, żeby mogła być stroną internetową",
+        "Przerób stronę internetową na taką, która ma grę",
+        "Zrób stronę internetową o studiu, które będzie grą",
+        "Zamień tę grę w ładną stronę internetową",
+        "Ta gra ma być stroną internetową",
+        "przerob gre na prosta strone internetowa",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "website", "{request}");
+    }
+    for request in [
+        "Przerób grę na aplikację",
+        "przerob gre na aplikacje",
+        "An app to practise GRE words",
+        "Napisz program do nauki słówek GRE",
+        "napisz program do nauki slownictwa gre",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "app", "{request}");
+    }
+    // "gra" is also the verb "plays", and "strona" a page or a side.
+    for request in [
+        "Ta sama aplikacja, ale prostsza",
+        "Odtwarzacz, który gra muzykę",
+        "Odtwarzacz, który teraz gra muzykę",
+        "Odtwarzacz, który automatycznie gra muzykę",
+        "Odtwarzacz, który czasem gra muzykę",
+        "Zrób odtwarzacz, niech gra muzykę",
+        "Narzędzie do zarządzania aplikacjami do gier",
+        "Program, który nie gra muzyki",
+        "Potrzebuję aplikacji do gier",
+        "Kopia aplikacji do blokowania stron internetowych",
+        "Program o nazwie Gra",
+        "Aplikacja do blokowania stron internetowych",
+        "Program pokazujący, która strona książki jest otwarta",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "app", "{request}");
+    }
+}
+
+#[test]
 fn estonian_requests_keep_their_project_kind() {
     for request in ["Lihtne usumäng", "Sama mäng, aga edetabeliga", "Loo mäng, mis mängib nii", "Loo mänge lastele"] {
         assert_eq!(choose(request, &TargetRef::None), ("game", "Unity"), "{request}");
