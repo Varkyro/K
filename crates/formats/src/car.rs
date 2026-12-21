@@ -11,6 +11,9 @@ const MAX_BLOCKS: usize = 4_000_000;
 const MAX_VARS: usize = 4096;
 const MAX_TREE_ENTRIES: usize = 1_000_000;
 const MAX_TREE_NODES: usize = 1_000_000;
+/// Bytes of names and keys that `parse` may copy out of the file. Tree entries may all point at one
+/// large block, so the copies are charged against this budget instead of the entry count alone.
+const MAX_RETAINED_BYTES: usize = 64 << 20;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Bom {
@@ -289,6 +292,20 @@ fn tree_problem(warnings: &mut Vec<String>, incomplete: &mut bool, message: std:
     }
 }
 
+/// Charge `n` retained bytes against `left`; false (and `left` emptied) when the budget is spent.
+fn charge(left: &mut usize, n: usize) -> bool {
+    match left.checked_sub(n) {
+        Some(rest) => {
+            *left = rest;
+            true
+        }
+        None => {
+            *left = 0;
+            false
+        }
+    }
+}
+
 /// Parse a compiled asset catalog.
 pub fn parse(data: &[u8]) -> Result<AssetCatalog, FormatError> {
     let bom = parse_bom(data)?;
@@ -347,7 +364,12 @@ pub fn parse(data: &[u8]) -> Result<AssetCatalog, FormatError> {
     let key_format: Vec<String> = key_ids.iter().map(|&i| attribute_name(i)).collect();
     let mut facets = Vec::new();
     let mut ident_to_facet: BTreeMap<u16, String> = BTreeMap::new();
-    for (k, v) in bom.tree_entries(data, "FACETKEYS", &mut warnings, &mut tree_incomplete) {
+    let mut bytes_left = MAX_RETAINED_BYTES;
+    'facets: for (k, v) in bom.tree_entries(data, "FACETKEYS", &mut warnings, &mut tree_incomplete) {
+        if !charge(&mut bytes_left, k.len()) {
+            tree_problem(&mut warnings, &mut tree_incomplete, format_args!("FACETKEYS: stopped at the {MAX_RETAINED_BYTES} byte limit"));
+            break;
+        }
         let name = String::from_utf8_lossy(k).trim_end_matches('\0').to_string();
         let r = Reader::new(v);
         let n = usize::from(r.u16_le(4).unwrap_or(0));
@@ -355,33 +377,53 @@ pub fn parse(data: &[u8]) -> Result<AssetCatalog, FormatError> {
         for i in 0..n.min(64) {
             let (Some(a), Some(val)) = (r.u16_le(6 + i * 4), r.u16_le(8 + i * 4)) else { break };
             if a == 17 {
+                // A second copy of the name, kept for resolving renditions.
+                if !charge(&mut bytes_left, name.len()) {
+                    tree_problem(&mut warnings, &mut tree_incomplete, format_args!("FACETKEYS: stopped at the {MAX_RETAINED_BYTES} byte limit"));
+                    break 'facets;
+                }
                 ident_to_facet.insert(val, name.clone());
             }
-            attributes.insert(attribute_name(u32::from(a)), val);
+            let attribute = attribute_name(u32::from(a));
+            if !charge(&mut bytes_left, attribute.len() + 2) {
+                tree_problem(&mut warnings, &mut tree_incomplete, format_args!("FACETKEYS: stopped at the {MAX_RETAINED_BYTES} byte limit"));
+                break 'facets;
+            }
+            attributes.insert(attribute, val);
         }
         facets.push(Facet { name, attributes });
     }
-    let appearances = bom
-        .tree_entries(data, "APPEARANCEKEYS", &mut warnings, &mut tree_incomplete)
-        .into_iter()
-        .map(|(k, v)| {
-            let r = Reader::new(v);
-            (String::from_utf8_lossy(k).trim_end_matches('\0').to_string(), r.u32_le(0).or_else(|| r.u16_le(0).map(u32::from)).unwrap_or(0))
-        })
-        .collect();
+    let mut appearances = Vec::new();
+    for (k, v) in bom.tree_entries(data, "APPEARANCEKEYS", &mut warnings, &mut tree_incomplete) {
+        if !charge(&mut bytes_left, k.len()) {
+            tree_problem(&mut warnings, &mut tree_incomplete, format_args!("APPEARANCEKEYS: stopped at the {MAX_RETAINED_BYTES} byte limit"));
+            break;
+        }
+        let r = Reader::new(v);
+        appearances.push((String::from_utf8_lossy(k).trim_end_matches('\0').to_string(), r.u32_le(0).or_else(|| r.u16_le(0).map(u32::from)).unwrap_or(0)));
+    }
     let ident_pos = key_ids.iter().position(|&i| i == 17);
     let mut renditions = Vec::new();
     for (k, v) in bom.tree_entries(data, "RENDITIONS", &mut warnings, &mut tree_incomplete) {
         let kr = Reader::new(k);
         let mut key = BTreeMap::new();
+        // Each rendition keeps its own copy of the key names and of the facet name it resolves to.
+        let mut cost = 0usize;
         for (i, id) in key_ids.iter().enumerate() {
             if let Some(val) = kr.u16_le(i * 2)
                 && val != 0
             {
-                key.insert(attribute_name(*id), val);
+                let attribute = attribute_name(*id);
+                cost += attribute.len() + 2;
+                key.insert(attribute, val);
             }
         }
         let facet = ident_pos.and_then(|p| kr.u16_le(p * 2)).and_then(|id| ident_to_facet.get(&id).cloned());
+        cost += facet.as_ref().map_or(0, String::len) + 128;
+        if !charge(&mut bytes_left, cost) {
+            tree_problem(&mut warnings, &mut tree_incomplete, format_args!("RENDITIONS: stopped at the {MAX_RETAINED_BYTES} byte limit"));
+            break;
+        }
         let r = Reader::new(v);
         let csi = v.get(..4) == Some(b"ISTC");
         let rd = if csi {
@@ -537,6 +579,40 @@ mod tests {
         // Zero slots keep their attribute, and slots past the end of the block are not replaced.
         let cut = parse(&catalog_with_key_workaround(8)).unwrap();
         assert_eq!(cut.key_format, vec!["scale", "identifier", "placeholder"]);
+    }
+
+    #[test]
+    fn shared_key_block_is_charged_against_the_retained_byte_budget() {
+        use craft_anything_testkit::Buf;
+        let mut w = fx::BomWriter::new();
+        let mut facet = Buf::with_len(10);
+        facet.u16(4, 1);
+        facet.u16(6, 17);
+        facet.u16(8, 1);
+        let value = w.block(facet.into_vec());
+        let key = w.block(vec![b'a'; 4 << 20]);
+        let entries = 40u16;
+        let mut leaf = Vec::new();
+        leaf.extend_from_slice(&1u16.to_be_bytes());
+        leaf.extend_from_slice(&entries.to_be_bytes());
+        leaf.extend_from_slice(&0u32.to_be_bytes());
+        leaf.extend_from_slice(&0u32.to_be_bytes());
+        for _ in 0..entries {
+            leaf.extend_from_slice(&value.to_be_bytes());
+            leaf.extend_from_slice(&key.to_be_bytes());
+        }
+        let leaf_id = w.block(leaf);
+        let mut t = b"tree".to_vec();
+        for x in [1u32, leaf_id, 4096, 0] {
+            t.extend_from_slice(&x.to_be_bytes());
+        }
+        t.push(0);
+        w.var("FACETKEYS", t);
+        let c = parse(&w.finish()).unwrap();
+        assert!(!c.facets.is_empty());
+        assert!(c.facets.len() < usize::from(entries), "{}", c.facets.len());
+        assert!(c.tree_incomplete);
+        assert!(c.warnings.iter().any(|m| m.contains("byte limit")), "{:?}", c.warnings);
     }
 
     #[test]
