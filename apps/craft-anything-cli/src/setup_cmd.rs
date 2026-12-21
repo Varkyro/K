@@ -79,11 +79,17 @@ pub fn setup(io: &mut Io<'_>, context: &crate::Context, a: &SetupArgs, f: Format
         Ok(c) => c,
         Err(e) => return fail(io, &e, f),
     };
-    let req = PlanRequest { clients: a.clients.clone(), all_detected: a.all_detected, command, include_skill: !a.no_skill };
-    let plan = match craft_anything_setup::plan(&host, &req) {
+    let hermes = crate::ai_cmd::hermes_profile(context);
+    let req =
+        PlanRequest { clients: a.clients.clone(), all_detected: a.all_detected, command, include_skill: !a.no_skill, session_server: hermes.session_server };
+    let mut plan = match craft_anything_setup::plan(&host, &req) {
         Ok(p) => p,
         Err(e) => return fail(io, &e, f),
     };
+    if let Some(why) = hermes.conflict.filter(|_| plan.actions.iter().any(|a| a.client == "hermes")) {
+        io.warning(&why);
+        plan.notes.push(why);
+    }
     let status = if plan.blocked {
         "blocked"
     } else if a.dry_run {
@@ -126,6 +132,11 @@ pub fn setup(io: &mut Io<'_>, context: &crate::Context, a: &SetupArgs, f: Format
                 v["client"].as_str().unwrap_or_default(),
                 v["error"].as_str().unwrap_or_default()
             ));
+            // The planned reason says why the file changed, as the plan text does.
+            let client = v["client"].as_str().unwrap_or_default();
+            if let Some(r) = plan.actions.iter().find(|a| a.client == client).and_then(|a| a.reason.as_deref()) {
+                io.line(&format!("    {r}"));
+            }
         }
         io.line(&format!("status: {}", report.status));
         if !report.restart.is_empty() {
@@ -139,7 +150,15 @@ pub fn setup(io: &mut Io<'_>, context: &crate::Context, a: &SetupArgs, f: Format
 
 pub fn doctor(io: &mut Io<'_>, context: &crate::Context, a: &DoctorArgs, f: Format) -> i32 {
     let host = context.host();
-    let req = DoctorRequest { clients: a.clients.clone(), extra: crate::ai_cmd::doctor_checks(context), ..DoctorRequest::default() };
+    let hermes = crate::ai_cmd::hermes_profile(context);
+    let mut extra = crate::ai_cmd::doctor_checks(context);
+    if let Some(why) = hermes.conflict {
+        extra.push(
+            craft_anything_setup::Check::new("ai:hermes-profile", CheckStatus::Warn, why)
+                .fix("Use one mode for the Hermes AIs of this profile, or give them different profiles with -p in their arguments."),
+        );
+    }
+    let req = DoctorRequest { clients: a.clients.clone(), extra, session_server: hermes.session_server, ..DoctorRequest::default() };
     let report = craft_anything_setup::doctor(&host, &req);
     if human(f) {
         for c in &report.checks {
