@@ -1,0 +1,1542 @@
+# fi: original Finnish UI translations. Licensed MIT OR Apache-2.0.
+# UTF-8: English source<TAB>translation. Keep placeholders and escapes intact.
+Default (its own settings)	Oletus (omat asetuksensa)
+OpenCode default	OpenCoden oletus
+Model default	Mallin oletus
+Thinking depth	Ajattelun syvyys
+OpenCode model	OpenCode-malli
+Remote program	Etäohjelma
+Reload models	Lataa mallit uudelleen
+Apply	Käytä
+No chat models are visible in {agent}. Check its setup, then reload.	{agent} ei näe yhtään keskustelumallia. Tarkista sen asetukset ja lataa sitten uudelleen.
+The saved model is no longer visible. Choose another model or the {agent} default.	Tallennettu malli ei ole enää näkyvissä. Valitse toinen malli tai {agent}-oletus.
+OpenCode has no visible chat models. Connect a provider in OpenCode, then reload.	OpenCodessa ei näy keskustelumalleja. Yhdistä palveluntarjoaja OpenCodessa ja lataa sitten uudelleen.
+The saved model is no longer visible. Choose another model or the OpenCode default.	Tallennettu malli ei ole enää näkyvissä. Valitse toinen malli tai OpenCoden oletus.
+The saved thinking depth is unavailable for this model. Choose its default or an offered depth.	Tallennettu ajattelun syvyys ei ole käytettävissä tälle mallille. Valitse sen oletus tai jokin tarjotuista syvyyksistä.
+List an agent's models	Luettele agentin mallit
+Choose an agent's model and thinking	Valitse agentin malli ja ajattelu
+ GB	 Gt
+ and {n} more	 ja {n} muuta
+ {ascii}	 {ascii}
+ · ${c:.2}	 · ${c:.2}
+ · ssh {h}	 · ssh {h}
+(1 picture attached)	(1 kuva liitetty)
+({n} pictures attached)	({n} kuvaa liitetty)
+, ${c:.4}	, ${c:.4}
+.NET application graph	.NET-sovelluksen kaavio
+.NET apps	.NET-sovellukset
+.NET assembly overview	.NET-kokoonpanon yleiskatsaus
+.NET native calls	.NET-natiivikutsut
+.NET types and methods	.NET-tyypit ja -metodit
+/btw {}	/btw {}
+0x… or number	0x… tai luku
+A .NET program (C#, F# or VB)	.NET-ohjelma (C#, F# tai VB)
+A DOS program	DOS-ohjelma
+A Java program	Java-ohjelma
+A Linux (or Unix) program	Linux- (tai Unix-) ohjelma
+A Mac or iPhone program	Mac- tai iPhone-ohjelma
+A SQLite database (how an app stores its data)	SQLite-tietokanta (johon sovellus tallentaa tietonsa)
+A WebAssembly module (code that runs in a browser)	WebAssembly-moduuli (selaimessa ajettavaa koodia)
+A Windows program	Windows-ohjelma
+A ZIP archive	ZIP-arkisto
+A bundle of ready-made code that many programs share.	Paketti valmista koodia, jota moni ohjelma käyttää yhteisesti.
+A coding agent such as Claude Code builds it, and an AI answers your questions in plain words. Change this any time in Settings → AI.	Koodausagentti, kuten Claude Code, rakentaa sen, ja tekoäly vastaa kysymyksiisi selkokielellä. Voit muuttaa tätä milloin tahansa kohdassa Asetukset → Tekoäly.
+A command's output shows here when it finishes.	Komennon tuloste näkyy tässä, kun se valmistuu.
+A copy to try something else from here.	Kopio, josta voit kokeilla jotain muuta.
+A file of machine code that a computer can run directly, like an .exe or an app.	Konekielinen tiedosto, jonka tietokone voi ajaa suoraan, kuten .exe tai sovellus.
+A file that a computer can run as a program.	Tiedosto, jonka tietokone voi ajaa ohjelmana.
+A file that links packed web code back to the original, readable source files.	Tiedosto, joka yhdistää pakatun verkkokoodin takaisin alkuperäisiin, luettaviin lähdetiedostoihin.
+A file we don't recognise yet	Tiedosto, jota emme vielä tunnista
+A first look at a file you're unsure about, without running it.	Ensisilmäys tiedostoon, josta et ole varma, ajamatta sitä.
+A folder	Kansio
+A folder has no bytes of its own	Kansiolla ei ole omia tavuja
+A free reverse-engineering tool from the NSA. Deep mode uses it for extra detail; Clean room mode never does.	NSA:n ilmainen takaisinmallinnustyökalu. Syvä tila käyttää sitä lisätietoihin; Puhdas huone -tila ei koskaan.
+A frozen copy (recommended)	Jäädytetty kopio (suositus)
+A frozen copy takes {size}. That's a lot of space: a light copy takes {light}.	Jäädytetty kopio vie {size}. Se on paljon tilaa: kevyt kopio vie {light}.
+A frozen copy takes {size}; a light copy takes {light}.	Jäädytetty kopio vie {size}; kevyt kopio vie {light}.
+A game	Peli
+A game's files	Pelin tiedostot
+A light copy	Kevyt kopio
+A locked room for running a program so it can't touch the rest of your computer.	Lukittu huone, jossa ohjelmaa ajetaan niin, ettei se pääse koskemaan muuhun tietokoneeseesi.
+A map of which functions call which other functions.	Kartta siitä, mitkä funktiot kutsuvat mitäkin muita funktioita.
+A name the program's author gave to a function or variable that survived in the file.	Nimi, jonka ohjelman tekijä antoi funktiolle tai muuttujalle ja joka on säilynyt tiedostossa.
+A named piece of a program that does one job, like "add two numbers" or "save the file".	Nimetty ohjelman osa, joka tekee yhden asian, kuten "laske kaksi lukua yhteen" tai "tallenna tiedosto".
+A number that says where something is in a program's memory, like a house number.	Luku, joka kertoo, missä jokin on ohjelman muistissa, kuten talon numero.
+A piece of text stored inside a program, like a message, a web address or a file name.	Ohjelman sisään tallennettu teksti, kuten viesti, verkko-osoite tai tiedostonimi.
+A program, an app bundle, an APK, a JavaScript bundle, a folder… or drop it on the window.	Ohjelma, sovelluspaketti, APK, JavaScript-paketti, kansio… tai pudota se ikkunaan.
+A recording of network traffic	Verkkoliikenteen tallenne
+A region of a program as it sits in memory while running.	Ohjelman alue sellaisena kuin se on muistissa ajon aikana.
+A region of a program file with one purpose: code, text, pictures, settings.	Ohjelmatiedoston alue, jolla on yksi tarkoitus: koodi, teksti, kuvat, asetukset.
+A rule of thumb. Usually right, sometimes wrong, so we label the result as a best guess.	Nyrkkisääntö. Yleensä oikeassa, joskus väärässä, joten merkitsemme tuloksen parhaaksi arvaukseksi.
+A saved, checkable record of something we found, with how sure we are and where we found it.	Tallennettu, tarkistettava merkintä havainnosta: kuinka varmoja olemme ja mistä se löytyi.
+A script or web page	Skripti tai verkkosivu
+A set of commands a program offers to other programs.	Joukko komentoja, joita ohjelma tarjoaa muille ohjelmille.
+A simple snake game	Yksinkertainen matopeli
+A small download (under 200 MB). Free, no account needed.	Pieni lataus (alle 200 Mt). Ilmainen, tiliä ei tarvita.
+A small file that lists what an app is called, what it needs and what it's allowed to do.	Pieni tiedosto, joka kertoo sovelluksen nimen, mitä se tarvitsee ja mitä sillä on lupa tehdä.
+A smart contract (EVM bytecode)	Älysopimus (EVM-tavukoodi)
+A way of writing bytes as two-character codes (00 to FF). The rawest view of a file.	Tapa kirjoittaa tavut kaksimerkkisinä koodeina (00–FF). Tiedoston raakaversio.
+A way to build desktop apps out of web pages. The app is basically a website with its own browser.	Tapa rakentaa työpöytäsovelluksia verkkosivuista. Sovellus on käytännössä verkkosivusto omalla selaimellaan.
+A website	Verkkosivusto
+A website for my bakery	Verkkosivusto leipomolleni
+AI	Tekoäly
+AI cost	Tekoälyn kustannus
+AI cost (estimate)	Tekoälyn kustannus (arvio)
+AI cost (part estimate)	Tekoälyn kustannus (osin arvio)
+AI model file	Tekoälymallitiedosto
+AI name	Tekoälyn nimi
+AI use this session	Tekoälyn käyttö tässä istunnossa
+API boundary	API-raja
+API key	API-avain
+API key (stored in your system keychain)	API-avain (tallennetaan järjestelmän avainnippuun)
+API key, if it needs one	API-avain, jos se tarvitsee sellaisen
+About 10 GB. Free for personal use with a Unity account.	Noin 10 Gt. Ilmainen henkilökohtaiseen käyttöön Unity-tilillä.
+About 60 GB, an Epic Games account, and Visual Studio's C++ tools.	Noin 60 Gt, Epic Games -tili ja Visual Studion C++-työkalut.
+Add	Lisää
+Add Visual Studio's C++ tools	Lisää Visual Studion C++-työkalut
+Add a brain	Lisää aivot
+Add a fal.ai key	Lisää fal.ai-avain
+Add a folder…	Lisää kansio…
+Add a plugin	Lisää laajennus
+Add an AI brain and I'll read this evidence for you, answer follow-up questions and point at the proof.	Lisää tekoälyaivot, niin luen tämän todistusaineiston puolestasi, vastaan jatkokysymyksiin ja näytän todisteet.
+Add an AI by its address	Lisää tekoäly osoitteen perusteella
+Add another	Lisää toinen
+Add it again, to choose another account's folder for it.	Lisää se uudelleen valitaksesi sille toisen tilin kansion.
+Add more info. The builder reads it at its next step.	Lisää tietoja. Rakentaja lukee ne seuraavassa vaiheessaan.
+Add pictures	Lisää kuvia
+Add pictures of the original	Lisää kuvia alkuperäisestä
+Add pictures of the original (optional: screenshots help it look right)	Lisää kuvia alkuperäisestä (valinnainen: kuvakaappaukset auttavat saamaan ulkoasun oikeaksi)
+Add to a running build	Lisää käynnissä olevaan koontiversioon
+Added	Lisätty
+Added {n} picture(s). The builder uses them from your next change.	Lisätty {n} kuva(a). Rakentaja käyttää niitä seuraavasta muutoksestasi alkaen.
+Address to file offset	Osoitteesta tiedostosiirtymään
+Adds its decompiler to Deep mode. Craft Anything can download and set it up for you.	Lisää sen dekompilaattorin Syvään tilaan. Craft Anything voi ladata ja asentaa sen puolestasi.
+Advanced	Lisäasetukset
+After installing one, look for it again.	Kun olet asentanut sellaisen, etsi sitä uudelleen.
+Agent	Agentti
+Allow generated assets	Salli generoidut resurssit
+Allow once	Salli kerran
+Allowed for this project	Sallittu tälle projektille
+Allowed for this project.	Sallittu tälle projektille.
+Allowed in	Sallittu kohteessa
+Allowed once	Sallittu kerran
+Allowed once.	Sallittu kerran.
+Also list projects from	Luettele projektit myös kohteesta
+Always for this project	Aina tälle projektille
+An Android app	Android-sovellus
+An Android app package: the file you install on a phone.	Android-sovelluspaketti: tiedosto, jonka asennat puhelimeen.
+An Apple settings file (plist)	Applen asetustiedosto (plist)
+An app	Sovellus
+An app or a file	Sovellus tai tiedosto
+Analyse a JavaScript app	Analysoi JavaScript-sovellus
+Analyse a page's JavaScript	Analysoi sivun JavaScript
+Android app code (DEX)	Android-sovelluksen koodi (DEX)
+Android app components	Android-sovelluksen komponentit
+Android app package	Android-sovelluspaketti
+Android apps	Android-sovellukset
+Android class	Android-luokka
+Android method bytecode	Android-metodin tavukoodi
+Android resources	Android-resurssit
+Annotate function	Lisää funktioon huomautus
+Another build is working, so this one waits its turn.	Toinen koontiversio on käynnissä, joten tämä odottaa vuoroaan.
+Answer a project's question	Vastaa projektin kysymykseen
+Answer any of them in a message below.	Vastaa mihin tahansa niistä alla olevalla viestillä.
+Answered by {name}	Vastasi {name}
+Answers come from {brain}. To build, set up a coding agent in Settings → AI.	Vastaukset tulevat aivoista {brain}. Rakentamista varten määritä koodausagentti kohdassa Asetukset → Tekoäly.
+App	Sovellus
+App details on device	Sovelluksen tiedot laitteella
+Apple apps	Applen sovellukset
+Apply model options	Käytä mallin asetuksia
+Approve an agent action	Hyväksy agentin toiminto
+Apps and games: keep refining until they look this alike to your pictures. Off, the likeness is only reported.	Sovellukset ja pelit: jatka hiomista, kunnes ne näyttävät näin paljon kuviltasi. Pois päältä samankaltaisuus vain raportoidaan.
+Architectures	Arkkitehtuurit
+Archive	Arkisto
+Archives	Arkistot
+Ask a question	Kysy kysymys
+Ask about a build	Kysy koontiversiosta
+Ask about the build	Kysy koontiversiosta
+Ask about the build, e.g. "where are the latest files?" Nothing changes and no build starts.	Kysy koontiversiosta, esim. "missä ovat uusimmat tiedostot?" Mikään ei muutu eikä koontiversio käynnisty.
+Ask about this game	Kysy tästä pelistä
+Ask anything, e.g. "What does this program do?"	Kysy mitä tahansa, esim. "Mitä tämä ohjelma tekee?"
+Ask before running anything	Kysy ennen kuin mitään ajetaan
+Ask each time	Kysy joka kerta
+Ask first	Kysy ensin
+Ask for a change	Pyydä muutosta
+Ask for a change, e.g. "bigger buttons" or "add a dark mode"	Pyydä muutosta, esim. "isommat painikkeet" tai "lisää tumma tila"
+Ask for a change, e.g. "make it faster" or "add a high-score table"	Pyydä muutosta, esim. "tee siitä nopeampi" tai "lisää ennätyslista"
+Ask for a change, e.g. "make the header blue" or "add a contact form"	Pyydä muutosta, esim. "tee ylätunnisteesta sininen" tai "lisää yhteydenottolomake"
+Ask in your own words. Every answer shows how sure we are, and the proof.	Kysy omin sanoin. Jokainen vastaus kertoo, kuinka varmoja olemme, ja näyttää todisteet.
+Ask me	Kysy minulta
+Ask the agent about this	Kysy agentilta tästä
+Ask the agent about this target. It cites evidence for every claim.	Kysy agentilta tästä kohteesta. Se esittää todisteet jokaiselle väitteelle.
+Ask the agent…	Kysy agentilta…
+Ask the person	Kysy henkilöltä
+Ask: "How does the % key work?"	Kysy: "Miten %-näppäin toimii?"
+Ask: "Is it safe to run?"	Kysy: "Onko sen ajaminen turvallista?"
+Ask: "What does it send over the internet?"	Kysy: "Mitä se lähettää internetiin?"
+Asking for its models…	Kysytään sen malleja…
+Asset catalog	Resurssiluettelo
+At most this many rounds of fixes after the first build.	Korkeintaan näin monta korjauskierrosta ensimmäisen koontiversion jälkeen.
+Attach pictures	Liitä kuvia
+Attach pictures (or drop or paste them here)	Liitä kuvia (tai pudota tai liitä ne tähän)
+Auto mode	Automaattitila
+Automatic	Automaattinen
+Automatic ({name})	Automaattinen ({name})
+Back	Takaisin
+Best guess	Paras arvaus
+Best guess: a reasonable reading, but not proven.	Paras arvaus: järkevä tulkinta, mutta ei todistettu.
+Binary layout	Binäärin rakenne
+Blocked	Estetty
+Bookmark	Kirjanmerkki
+Budget for a new project	Uuden projektin budjetti
+Bug report	Virheraportti
+Build	Rakenna
+Build a rebuild ledger	Rakenna uudelleenrakennuksen kirjanpito
+Build a stand-in backend	Rakenna korvaava taustapalvelu
+Build with	Rakenna käyttäen
+Build with this	Rakenna tällä
+Build with {name}	Rakenna käyttäen: {name}
+Build with {name} instead	Rakenna sen sijaan käyttäen: {name}
+Build without it	Rakenna ilman sitä
+Builder's questions:	Rakentajan kysymykset:
+Building	Rakennetaan
+Building needs a coding agent such as Claude Code, or an AI with an API key.	Rakentaminen vaatii koodausagentin, kuten Claude Coden, tai tekoälyn ja API-avaimen.
+Builds	Koontiversiot
+Builds and answers may use it again.	Koontiversiot ja vastaukset voivat käyttää sitä uudelleen.
+Builds at once	Koontiversioita yhtä aikaa
+Builds keep going without stopping to ask you before an action. The builder still never deletes outside its project, changes system settings or publishes anything, and stays within each project's asset budget.	Koontiversiot etenevät pysähtymättä kysymään sinulta ennen toimintoja. Rakentaja ei silti koskaan poista mitään projektinsa ulkopuolelta, muuta järjestelmäasetuksia tai julkaise mitään, ja se pysyy kunkin projektin resurssibudjetissa.
+Builds use this one. Click to choose automatically again.	Koontiversiot käyttävät tätä. Napsauta valitaksesi taas automaattisesti.
+Built by	Rakentanut
+Built with	Rakennettu käyttäen
+Built with {stack}, as you asked, so no game engine is needed.	Rakennettu pyytämälläsi tavalla ({stack}), joten pelimoottoria ei tarvita.
+Call graph	Kutsukaavio
+Call path	Kutsupolku
+Call the build done	Merkitse koontiversio valmiiksi
+Called done. A new message carries on from here.	Merkitty valmiiksi. Uusi viesti jatkaa tästä.
+Cancel	Peruuta
+Cancel: don't use this folder	Peruuta: älä käytä tätä kansiota
+Capture a website for rebuilding	Tallenna verkkosivusto uudelleenrakennusta varten
+Capture inventories	Tallenna inventaariot
+Capture menus, dialogs and tabs	Tallenna valikot, valintaikkunat ja välilehdet
+Change	Muuta
+Change a setting	Muuta asetusta
+Change an AI's model	Vaihda tekoälyn malli
+Change how hard an AI thinks	Muuta, kuinka paljon tekoäly ajattelee
+Change it	Muuta sitä
+Change…	Muuta…
+Check	Tarkista
+Check .NET native calls	Tarkista .NET-natiivikutsut
+Check a rebuild claim	Tarkista uudelleenrakennuksen väite
+Check a scripted web session	Tarkista skriptattu verkkoistunto
+Check an answer	Tarkista vastaus
+Check decompiled C#	Tarkista dekompiloitu C#
+Check my build	Tarkista koontiversioni
+Check the JEB connection	Tarkista JEB-yhteys
+Check the asset keys	Tarkista resurssiavaimet
+Check the setup	Tarkista asetukset
+Check {n}	Tarkistus {n}
+Check {n}: about {s}% like the original	Tarkistus {n}: noin {s} % alkuperäisen kaltainen
+Checked against Godot's official checksums before it's used.	Tarkistetaan Godotin virallisia tarkistussummia vasten ennen käyttöä.
+Checking	Tarkistetaan
+Choose a file	Valitse tiedosto
+Choose a folder…	Valitse kansio…
+Choose a function, string or section to see it here.	Valitse funktio, merkkijono tai osio nähdäksesi sen tässä.
+Choose an AI's job	Valitse tekoälyn tehtävä
+Choose the folder Ghidra is installed in.	Valitse kansio, johon Ghidra on asennettu.
+Choose what the builder's questions get	Valitse, mitä rakentajan kysymykset saavat
+Choose what to recreate, say what you want, then press Start.	Valitse, mitä luodaan uudelleen, kerro mitä haluat ja paina sitten Aloita.
+Choose…	Valitse…
+Classes	Luokat
+Claude Code folder (CLAUDE_CONFIG_DIR)	Claude Code -kansio (CLAUDE_CONFIG_DIR)
+Clean room	Puhdas huone
+Clean room / Deep	Puhdas huone / Syvä
+Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Craft Anything has.	Puhdas huone ei koskaan lue alkuperäisen koodia, tiedostoja tai sivun lähdekoodia. Syvä tila lukee ne kaikilla Craft Anythingin työkaluilla.
+Clean room never reads the original's code, files or page source: it works from what you can see. Deep reads them with every tool, and with Ghidra when it's installed. Every finding records which was used.	Puhdas huone ei koskaan lue alkuperäisen koodia, tiedostoja tai sivun lähdekoodia: se toimii sen perusteella, mitä näet. Syvä lukee ne kaikilla työkaluilla ja Ghidralla, kun se on asennettu. Jokainen havainto kirjaa, kumpaa käytettiin.
+Clean room on	Puhdas huone päällä
+Clean room or Deep	Puhdas huone vai Syvä
+Clean room: nothing inside the original is read. We work from what you can see: pictures, the page as a visitor sees it, and watching it run.	Puhdas huone: alkuperäisen sisältöä ei lueta lainkaan. Työskentelemme sen pohjalta, mitä näet: kuvista, sivusta sellaisena kuin vierailija sen näkee, ja seuraamalla sen toimintaa.
+Clear finished	Tyhjennä valmiit
+Close	Sulje
+Close a Frida session	Sulje Frida-istunto
+Close a GDB session	Sulje GDB-istunto
+Close a Rizin debug session	Sulje Rizin-virheenjäljitysistunto
+Close a pinned build	Sulje kiinnitetty koontiversio
+Close it	Sulje se
+Close it first.	Sulje se ensin.
+Close the website	Sulje verkkosivusto
+Code reconstructed from a program that looks like the C language. Close to what the program does, but not its original source.	Ohjelmasta rekonstruoitua koodia, joka näyttää C-kieleltä. Lähellä sitä, mitä ohjelma tekee, mutta ei sen alkuperäistä lähdekoodia.
+Code signature	Koodin allekirjoitus
+Coding agent app	Koodausagenttisovellus
+Command palette (Ctrl/⌘ K)	Komentopaletti (Ctrl/⌘ K)
+Commands:	Komennot:
+Compare WebAssembly interfaces	Vertaa WebAssembly-rajapintoja
+Compare module exports	Vertaa moduulien vientejä
+Compare two .NET builds	Vertaa kahta .NET-koontia
+Compare two app versions	Vertaa kahta sovellusversiota
+Compare two artifacts	Vertaa kahta artefaktia
+Compare two evidence bundles	Vertaa kahta todistepakettia
+Compare two functions	Vertaa kahta funktiota
+Compare two page captures	Vertaa kahta sivutallennetta
+Compare two runs	Vertaa kahta ajoa
+Compare two screenshots	Vertaa kahta kuvakaappausta
+Comparing and rebuilding	Vertailu ja uudelleenrakennus
+Compiled Python file	Käännetty Python-tiedosto
+Connect	Yhdistä
+Connect agent apps	Yhdistä agenttisovellukset
+Connect to a browser	Yhdistä selaimeen
+Connect {name}	Yhdistä {name}
+Connected devices	Yhdistetyt laitteet
+Connected phone	Yhdistetty puhelin
+Context window	Konteksti-ikkuna
+Continue	Jatka
+Contradicted	Kumottu
+Control-flow graph: a map of every path a function can take, like a flowchart.	Ohjausvuokaavio: kartta jokaisesta polusta, jonka funktio voi kulkea, kuin vuokaavio.
+Copies share the files it saves beside itself.	Kopiot jakavat tiedostot, jotka se tallentaa viereensä.
+Copy a file off the phone	Kopioi tiedosto puhelimesta
+Copy a file to the phone	Kopioi tiedosto puhelimeen
+Copy an app off the phone	Kopioi sovellus puhelimesta
+Copy the command	Kopioi komento
+Copy the evidence id	Kopioi todisteen tunniste
+Couldn't add the pictures:	Kuvien lisääminen epäonnistui:
+Couldn't answer:	Vastaaminen epäonnistui:
+Couldn't attach the pictures:	Kuvien liittäminen epäonnistui:
+Couldn't look through that folder.	Kansion läpikäynti epäonnistui.
+Couldn't open it.	Avaaminen epäonnistui.
+Couldn't open the folder.	Kansion avaaminen epäonnistui.
+Couldn't open {}: {}	Kohteen {} avaaminen epäonnistui: {}
+Couldn't save your settings.	Asetusten tallentaminen epäonnistui.
+Couldn't start a worker thread: {e}	Työsäikeen käynnistys epäonnistui: {e}
+Couldn't start it.	Käynnistys epäonnistui.
+Coverage unknown	Kattavuus tuntematon
+Craft Anything	Craft Anything
+Craft Anything can't build with {engine}, so Unity is the closest match.	Craft Anything ei osaa rakentaa moottorilla {engine}, joten Unity on lähin vaihtoehto.
+Craft Anything or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	Craft Anything tai tietokone sulkeutui kesken työn. Kaikki tähänastinen säilyy; Jatka jatkaa siitä, mihin jäätiin.
+Craft Anything reads its code and files with every tool it has. For your private use.	Craft Anything lukee sen koodin ja tiedostot kaikilla työkaluillaan. Omaan yksityiseen käyttöösi.
+Craft Anything reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Craft Anything lukee alkuperäisen koodin, tiedostot ja sivun lähdekoodin kaikilla työkaluillaan ja Ghidralla, kun se on asennettu.
+Craft Anything report.md	Craft Anything report.md
+Craft Anything's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	Craft Anythingin merkinnät, tarkistukset ja kaikki, mitä se rakensi kansioon app/, poistetaan. Omat tiedostosi kansiossa säilyvät ennallaan.
+Crash dump	Kaatumisvedos
+Create the project	Luo projekti
+Critical	Kriittinen
+Cross-reference: a place in the program that uses or calls the thing you're looking at.	Ristiviittaus: kohta ohjelmassa, joka käyttää tai kutsuu tarkastelemaasi asiaa.
+Cross-references	Ristiviittaukset
+Cross-references: the places in the program that use or call the thing you're looking at.	Ristiviittaukset: kohdat ohjelmassa, jotka käyttävät tai kutsuvat tarkastelemaasi asiaa.
+Current document	Nykyinen asiakirja
+Cursor address	Kohdistimen osoite
+Cursor function	Kohdistimen funktio
+Custom	Mukautettu
+Cutter command	Cutter-komento
+DOS load image	DOS-latauskuva
+Databases	Tietokannat
+Decide yourself	Päätä itse
+Decode a radio recording	Dekoodaa radiotallenne
+Decompile	Dekompiloi
+Decompile Java with Vineflower	Dekompiloi Java Vineflowerilla
+Decompile many	Dekompiloi useita
+Decompile with JEB	Dekompiloi JEB:llä
+Deep	Syvä
+Deep mode now decompiles with Ghidra. The first look at a large program can take several minutes.	Syvä tila dekompiloi nyt Ghidralla. Ensimmäinen tarkastelu suuresta ohjelmasta voi kestää useita minuutteja.
+Deep mode on	Syvä tila päällä
+Deep: we read its code, files and page source with every tool we have, and with Ghidra when it's installed. Click to switch.	Syvä: luemme sen koodin, tiedostot ja sivun lähdekoodin kaikilla työkaluillamme ja Ghidralla, kun se on asennettu. Vaihda napsauttamalla.
+Default	Oletus
+Delete a project	Poista projekti
+Delete it	Poista se
+Delete the project	Poista projekti
+Delete {name}?	Poistetaanko {name}?
+Deleted.	Poistettu.
+Deleted. Your own files are still in the folder.	Poistettu. Omat tiedostosi ovat yhä kansiossa.
+Delete…	Poista…
+Deliberately scrambled to make it hard to read, without changing what it does.	Tarkoituksella sekoitettu vaikealukuiseksi muuttamatta sitä, mitä se tekee.
+Demangle Swift symbols	Pura Swift-symbolien nimet
+Details	Tiedot
+Details about the selected item appear here.	Valitun kohteen tiedot näkyvät tässä.
+Detect	Tunnista
+Device details	Laitteen tiedot
+Device features	Laitteen ominaisuudet
+Device folder	Laitteen kansio
+Device log	Laitteen loki
+Disassemble sBPF code	Disassembloi sBPF-koodi
+Disassembly	Disassemblointi
+Disconnect agent apps	Katkaise agenttisovellusten yhteys
+Dismiss	Ohita
+Dispatch metadata	Lähetyksen metatiedot
+Display info	Näytön tiedot
+Do you have permission?	Onko sinulla lupa?
+Does it talk to the internet?	Viestiikö se internetin kanssa?
+Does it track me?	Seuraako se minua?
+Don't allow	Älä salli
+Don't ask again (you can change this in Settings)	Älä kysy uudelleen (voit muuttaa tätä asetuksista)
+Done	Valmis
+Download	Lataa
+Download Godot {v}	Lataa Godot {v}
+Download Unity Hub	Lataa Unity Hub
+Download and use Ghidra	Lataa ja käytä Ghidraa
+Download it from unity.com and install it.	Lataa se osoitteesta unity.com ja asenna se.
+Download it from unrealengine.com and install it.	Lataa se osoitteesta unrealengine.com ja asenna se.
+Download the Epic Games Launcher	Lataa Epic Games Launcher
+Downloads keep going in the background.	Lataukset jatkuvat taustalla.
+Drive an app's screen	Ohjaa sovelluksen näyttöä
+Drop a calculator app (or any small program) on the window.	Pudota laskinsovellus (tai mikä tahansa pieni ohjelma) ikkunaan.
+Drop a file or app anywhere in this window.	Pudota tiedosto tai sovellus mihin tahansa tähän ikkunaan.
+Drop the file on the window. We only read it; nothing runs.	Pudota tiedosto ikkunaan. Vain luemme sen; mitään ei ajeta.
+Drop to attach	Liitä pudottamalla
+Drop to open it	Avaa pudottamalla
+Duplicate	Monista
+Duplicate a project	Monista projekti
+Duplicate the project	Monista projekti
+Each answer says how sure we are: Seen it, Worked it out or Best guess.	Jokainen vastaus kertoo, kuinka varmoja olemme: Nähty, Päätelty tai Paras arvaus.
+Edit a project file	Muokkaa projektitiedostoa
+Edit them in place	Muokkaa niitä paikallaan
+Effort:	Vaiva:
+Electron and JavaScript	Electron ja JavaScript
+Electron fuses	Electron-sulakkeet
+Engines	Moottorit
+Engines and settings	Moottorit ja asetukset
+Enter a full web address, like example.com or https://example.com/page.	Anna koko verkko-osoite, kuten example.com tai https://example.com/page.
+Enter to send · Shift+Enter for a new line	Enter lähettää · Shift+Enter lisää rivin
+Epic's own installer. It only opens if Epic's signature checks out.	Epicin oma asennusohjelma. Se avautuu vain, jos Epicin allekirjoitus on kunnossa.
+Essentials	Perusasiat
+Every build of this project.	Tämän projektin kaikki koontiversiot.
+Every finding is saved here with how sure we are.	Jokainen havainto tallennetaan tähän varmuusasteineen.
+Every tool as well: a workbench with functions, bytes, references and evidence.	Myös kaikki työkalut: työpenkki funktioineen, tavuineen, viittauksineen ja todisteineen.
+Everything found so far, as a Markdown file.	Kaikki tähän mennessä löydetty Markdown-tiedostona.
+Everything so far is kept. Continue picks up where it stopped.	Kaikki tähänastinen säilyy. Jatka jatkaa siitä, mihin jäätiin.
+Evidence	Todisteet
+Evidence ledger	Todisteloki
+Evidence so far	Todisteet tähän mennessä
+Explain a function	Selitä funktio
+Explain like I'm new	Selitä kuin aloittelijalle
+Export a report	Vie raportti
+Export a report (Markdown)	Vie raportti (Markdown)
+Export captured scripts	Vie tallennetut skriptit
+Export evidence	Vie todisteet
+Export report	Vie raportti
+Export the observed API as OpenAPI	Vie havaittu API OpenAPI-muodossa
+Extended	Laajennettu
+Extract an archive	Pura arkisto
+Extract firmware	Pura laiteohjelmisto
+Extract with this	Pura tällä
+Extracts	Purkaa
+File formats	Tiedostomuodot
+Files packed inside a file	Tiedoston sisään pakatut tiedostot
+Filter	Suodata
+Filter by name	Suodata nimen mukaan
+Filter the files	Suodata tiedostot
+Filter…	Suodata…
+Find Android classes	Etsi Android-luokat
+Find Java classes	Etsi Java-luokat
+Find a call path	Etsi kutsupolku
+Find a game's files	Etsi pelin tiedostot
+Find an app	Etsi sovellus
+Find in-page MCP tools	Etsi sivun MCP-työkalut
+Find it automatically	Etsi automaattisesti
+Find out how any software works, then craft your own.	Selvitä, miten mikä tahansa ohjelmisto toimii, ja tee sitten omasi.
+Find the original source line	Etsi alkuperäinen lähdekoodirivi
+Firmware regions	Laiteohjelmiston alueet
+Fold the sidebar	Pienennä sivupalkki
+Folders of projects, and projects started in a folder you picked. Removing one only takes it off the list.	Projektikansiot ja projektit, jotka on aloitettu valitsemassasi kansiossa. Poistaminen vain poistaa sen listalta.
+Follow the installer that opened. Come back here when it's done.	Seuraa avautuneen asennusohjelman ohjeita. Palaa tänne, kun se on valmis.
+Follow the steps on rustup.rs, then come back here.	Seuraa sivun rustup.rs ohjeita ja palaa sitten tänne.
+For everything you make, like the switch in the title bar.	Kaikelle, mitä teet, kuten otsikkorivin kytkin.
+For example: a website for my bakery	Esimerkiksi: verkkosivusto leipomolleni
+For example: recreate this website	Esimerkiksi: luo tämä verkkosivusto uudelleen
+For example: the same app, but simpler	Esimerkiksi: sama sovellus, mutta yksinkertaisempi
+For example: the same game, with a high-score table	Esimerkiksi: sama peli ennätyslistalla
+Force-stop an app	Pakota sovellus pysähtymään
+Forget the key	Unohda avain
+Found on this computer	Löytyi tältä tietokoneelta
+Found {} AI option(s) on this computer	Tältä tietokoneelta löytyi {} tekoälyvaihtoehto(a)
+Frida devices	Frida-laitteet
+Frida instrumentation	Frida-instrumentointi
+Frida processes	Frida-prosessit
+Frida session status	Frida-istunnon tila
+From	Lähde
+Frozen copy	Jäädytetty kopio
+Function address	Funktion osoite
+Function assembly	Funktion assembly
+Function dossier	Funktion kooste
+Function info	Funktion tiedot
+Function instructions	Funktion käskyt
+Function references	Funktion viittaukset
+Functions	Funktiot
+GDB command	GDB-komento
+GDB session status	GDB-istunnon tila
+Game assets	Pelin resurssit
+Game engines	Pelimoottorit
+Game files	Pelin tiedostot
+General	Yleiset
+Generate a 3D model	Luo 3D-malli
+Generate a picture	Luo kuva
+Generate custom pictures and models	Luo omia kuvia ja malleja
+Generated art (games)	Generoitu grafiikka (pelit)
+Generated assets	Generoidut resurssit
+Generated pictures and 3D models are made with fal.ai.	Generoidut kuvat ja 3D-mallit tehdään fal.ai:lla.
+Get Ghidra	Hanki Ghidra
+Get Ghidra for Deep mode	Hanki Ghidra Syvää tilaa varten
+Get Unity Hub	Hanki Unity Hub
+Get a key at {name}	Hanki avain palvelusta {name}
+Get the Epic Games Launcher	Hanki Epic Games Launcher
+Get {name}	Hanki {name}
+Getting Ghidra	Haetaan Ghidraa
+Getting Godot	Haetaan Godotia
+Getting Unity Hub	Haetaan Unity Hubia
+Getting the Epic Games Launcher	Haetaan Epic Games Launcheria
+Ghidra	Ghidra
+Ghidra folder	Ghidra-kansio
+Ghidra is ready	Ghidra on valmis
+Ghidra is ready. Deep mode uses it from now on.	Ghidra on valmis. Syvä tila käyttää sitä tästä lähtien.
+Ghidra isn't installed, so the built-in decompiler stands in. Get it in Settings → Engines.	Ghidraa ei ole asennettu, joten sisäänrakennettu dekompilaattori toimii sen sijaan. Hanki se kohdassa Asetukset → Moottorit.
+Ghidra isn't on this computer yet, so the built-in decompiler stands in.	Ghidraa ei ole vielä tällä tietokoneella, joten sisäänrakennettu dekompilaattori toimii sen sijaan.
+Ghidra will use half of this computer's memory (up to {gb} GB).	Ghidra käyttää puolet tämän tietokoneen muistista (enintään {gb} Gt).
+Ghidra will use up to {gb} GB of memory.	Ghidra käyttää enintään {gb} Gt muistia.
+Ghidra, a free reverse-engineering tool from the NSA, gives Deep mode richer decompiled code and types.	Ghidra, NSA:n ilmainen takaisinmallinnustyökalu, antaa Syvälle tilalle rikkaamman dekompiloidun koodin ja tyypit.
+Go home	Siirry alkuun
+Go program details	Go-ohjelman tiedot
+Go to address	Siirry osoitteeseen
+Go to offset (0x…)	Siirry siirtymään (0x…)
+Go to the project	Siirry projektiin
+Good enough	Riittävän hyvä
+Got it	Selvä
+Graph	Kaavio
+Half of this computer's memory, up to {gb} GB.	Puolet tämän tietokoneen muistista, enintään {gb} Gt.
+Here's a first look:	Tässä ensisilmäys:
+Here's what I found on that page:	Tässä, mitä löysin sivulta:
+Hex	Hex
+Hide pinned builds	Piilota kiinnitetyt koontiversiot
+Hide the answer	Piilota vastaus
+Hide the console	Piilota konsoli
+High	Korkea
+Home	Alkuun
+How alike a rebuild must look to the original before refining stops.	Kuinka paljon uudelleenrakennuksen on muistutettava alkuperäistä ennen kuin hiominen lopetetaan.
+How closely may Craft Anything look at it?	Kuinka tarkasti Craft Anything saa tutkia sitä?
+How complete is the rebuild	Kuinka valmis uudelleenrakennus on
+How do I open an app?	Miten avaan sovelluksen?
+How do the window and the page talk to each other?	Miten ikkuna ja sivu viestivät keskenään?
+How does the % key work?	Miten %-näppäin toimii?
+How is this app built?	Miten tämä sovellus on rakennettu?
+How is this app put together?	Miten tämä sovellus on koottu?
+How many projects may build at the same time. More wait their turn.	Kuinka monta projektia voi rakentaa samaan aikaan. Muut odottavat vuoroaan.
+How should the builder use them?	Miten rakentajan pitäisi käyttää niitä?
+I have Ghidra	Minulla on Ghidra
+I have permission	Minulla on lupa
+I want to make things work together	Haluan saada asiat toimimaan yhdessä
+I'm checking whether it's safe	Tarkistan, onko se turvallinen
+I'm keeping old software alive	Pidän vanhoja ohjelmistoja hengissä
+I'm learning how things work	Opettelen, miten asiat toimivat
+I'm new to this	Olen tässä uusi
+ILSpy decompile	ILSpy-dekompilointi
+Ideas:	Ideoita:
+Identify a Flutter build	Tunnista Flutter-koonti
+Import a source folder	Tuo lähdekoodikansio
+Import evidence	Tuo todisteet
+Imports / Exports	Tuonnit / Viennit
+In Deep mode this one takes a game's own files out after the study. Click to stop.	Syvässä tilassa tämä ottaa pelin omat tiedostot talteen tutkimuksen jälkeen. Lopeta napsauttamalla.
+In Unity Hub: sign in (or make a free account) and accept the free Personal licence. Then open Installs, press Install Editor and choose the recommended version. About 10 GB.	Unity Hubissa: kirjaudu sisään (tai luo ilmainen tili) ja hyväksy ilmainen Personal-lisenssi. Avaa sitten Installs, paina Install Editor ja valitse suositeltu versio. Noin 10 Gt.
+In the launcher: sign in, open Unreal Engine, then Library, and press + next to Engine Versions to install one. About 60 GB.	Käynnistysohjelmassa: kirjaudu sisään, avaa Unreal Engine ja sitten Library, ja paina + kohdan Engine Versions vieressä asentaaksesi version. Noin 60 Gt.
+In use	Käytössä
+Inside	Sisällä
+Inspect a Dart AOT snapshot	Tutki Dart AOT -tilannevedosta
+Inspect a network recording	Tutki verkkotallennetta
+Inspect a web page	Tutki verkkosivua
+Inspect an Electron page	Tutki Electron-sivua
+Inspect data	Tutki dataa
+Inspect instruction	Tutki käskyä
+Inspector	Tarkastelu
+Install Rust	Asenna Rust
+Install Unity Hub	Asenna Unity Hub
+Install Visual Studio Community (free) and tick "Game development with C++".	Asenna Visual Studio Community (ilmainen) ja valitse "Game development with C++".
+Install Xcode	Asenna Xcode
+Install an app	Asenna sovellus
+Install an engine	Asenna moottori
+Install the launcher	Asenna käynnistysohjelma
+Installed	Asennettu
+Installed apps	Asennetut sovellukset
+Inter-process communication: how two parts of an app (or two apps) send messages to each other.	Prosessien välinen viestintä: miten sovelluksen kaksi osaa (tai kaksi sovellusta) lähettävät viestejä toisilleen.
+Interface Builder documents	Interface Builder -asiakirjat
+Interrupted	Keskeytetty
+Inventory an archive or app bundle	Inventoi arkisto tai sovelluspaketti
+Investigating	Tutkitaan
+Investigation so far	Tutkimus tähän mennessä
+Is Apktool available?	Onko Apktool käytettävissä?
+Is adb available?	Onko adb käytettävissä?
+Is an asset key set up?	Onko resurssiavain määritetty?
+Is anything in here a program?	Onko tässä mitään ohjelmaa?
+Is anything sensitive saved in plain text?	Onko mitään arkaluonteista tallennettu selkotekstinä?
+Is it safe to look inside programs?	Onko ohjelmien sisälle katsominen turvallista?
+Is it safe to run?	Onko sen ajaminen turvallista?
+Is there any readable text inside?	Onko sisällä luettavaa tekstiä?
+Is this file safe to open?	Onko tämä tiedosto turvallista avata?
+It closed straight away.	Se sulkeutui heti.
+It closed straight away. It said:	Se sulkeutui heti. Se sanoi:
+It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	Sitä ei ole vielä tällä tietokoneella. Craft Anything voi ladata Ghidran {version} ja sen tarvitseman Java-ajoympäristön (noin {mb} Mt), tarkistaa molemmat julkaisijoidensa tarkistussummia vasten ja asentaa ne omaan kansioonsa. Mikään muu tietokoneellasi ei muutu.
+It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	Sitä ei ole vielä tällä tietokoneella. Asenna Ghidra {version} sen julkaisusivulta ja valitse sitten sen kansio.
+It's already open.	Se on jo auki.
+It's already open. Right-click it to open another copy.	Se on jo auki. Avaa toinen kopio napsauttamalla sitä hiiren kakkospainikkeella.
+It's done	Se on valmis
+It's mine, or I'm allowed to look	Se on minun, tai minulla on lupa katsoa
+Its copy is deleted, with anything it saved there. The project itself stays as it is.	Sen kopio poistetaan kaikkine sinne tallennettuineen. Itse projekti säilyy ennallaan.
+Its folder is deleted with everything in it: what was built, the checks and the conversation.	Sen kansio poistetaan kaikkine sisältöineen: rakennettu sisältö, tarkistukset ja keskustelu.
+Its own code	Sen oma koodi
+Its own sign-in, settings and conversations: another folder is another account. Empty: its usual folder.	Sen oma kirjautuminen, asetukset ja keskustelut: eri kansio on eri tili. Tyhjä: sen tavallinen kansio.
+Java archive overview	Java-arkiston yleiskatsaus
+Java class	Java-luokka
+Java method bytecode and pseudo-Java	Java-metodin tavukoodi ja pseudo-Java
+Java program code (one class)	Java-ohjelmakoodi (yksi luokka)
+Java programs	Java-ohjelmat
+Java runtime	Java-ajoympäristö
+Jobs	Työt
+Jobs ({n_jobs})	Työt ({n_jobs})
+Jobs ({n})	Työt ({n})
+Just a question: nothing was changed. Answered by	Vain kysymys: mitään ei muutettu. Vastasi
+Just ask	Kysy vain
+Just look inside	Katso vain sisälle
+Work on my project	Työskentele projektini parissa
+Work on a project you already have	Työskentele olemassa olevan projektisi parissa
+Pick its folder, say what you want, then press Start.	Valitse sen kansio, kerro mitä haluat ja paina sitten Aloita.
+Where is your project?	Missä projektisi on?
+Choose your project's folder…	Valitse projektisi kansio…
+For example: add a dark mode	Esimerkiksi: lisää tumma tila
+Pick your project's folder first.	Valitse ensin projektisi kansio.
+Pick your project's folder	Valitse projektisi kansio
+That folder is empty. Pick the folder your project's files are in.	Kansio on tyhjä. Valitse kansio, jossa projektisi tiedostot ovat.
+Keep going without asking	Jatka kysymättä
+Keep it	Säilytä se
+Keep it in the sidebar to open any time, whatever later builds change.	Pidä se sivupalkissa avattavana milloin tahansa, muuttivatpa myöhemmät koontiversiot mitä tahansa.
+Keep the build as it is and stop offering to carry on.	Säilytä koontiversio sellaisenaan äläkä enää tarjoa jatkamista.
+Keep this version in the sidebar to open any time.	Pidä tämä versio sivupalkissa avattavana milloin tahansa.
+Keeps this version exactly as it is now. Later builds can't change or break it, and anything it saves stays with the copy.	Säilyttää tämän version täsmälleen nykyisellään. Myöhemmät koontiversiot eivät voi muuttaa tai rikkoa sitä, ja kaikki sen tallentama pysyy kopion mukana.
+Key saved	Avain tallennettu
+Keyed archive	Avaimellinen arkisto
+Kind	Laji
+Language	Kieli
+Last: {what}	Viimeksi: {what}
+Launch an app	Käynnistä sovellus
+Leave a few GB for the rest of your computer.	Jätä muutama Gt muulle tietokoneellesi.
+Leave a path empty to use the managed install. We never need environment variables.	Jätä polku tyhjäksi käyttääksesi hallittua asennusta. Emme koskaan tarvitse ympäristömuuttujia.
+Leave empty to use the one Craft Anything sets up.	Jätä tyhjäksi käyttääksesi Craft Anythingin asentamaa.
+Let a project generate assets	Anna projektin generoida resursseja
+Let's go	Aloitetaan
+Lets the builder make realistic 3D models and textures for games, {model} a model, with a {budget} budget per project.	Antaa rakentajan tehdä peleihin realistisia 3D-malleja ja tekstuureja, {model} mallilta, projektikohtaisella {budget} budjetilla.
+Library resolution	Kirjastojen selvitys
+Light copy: shares big files with the project	Kevyt kopio: jakaa suuret tiedostot projektin kanssa
+Likeness	Samankaltaisuus
+Line up code and behaviour	Kohdista koodi ja toiminta
+Line up source with the bundle	Kohdista lähdekoodi pakettiin
+List Electron pages	Luettele Electron-sivut
+List JEB units	Luettele JEB-yksiköt
+List JS runtime targets	Luettele JS-ajoympäristön kohteet
+List a Unity assets file	Luettele Unity-resurssitiedosto
+List a Unity bundle	Luettele Unity-paketti
+List a game's archives	Luettele pelin arkistot
+List a node's event listeners	Luettele solmun tapahtumankuuntelijat
+List an AI's models	Luettele tekoälyn mallit
+List an Unreal IoStore container	Luettele Unreal IoStore -säiliö
+List an Unreal pak	Luettele Unreal pak -tiedosto
+List bookmarks	Luettele kirjanmerkit
+List browser pages	Luettele selaimen sivut
+List documents	Luettele asiakirjat
+List engines	Luettele moottorit
+List functions	Luettele funktiot
+List names	Luettele nimet
+List open targets	Luettele avoimet kohteet
+List pinned builds	Luettele kiinnitetyt koontiversiot
+List plugins	Luettele laajennukset
+List project files	Luettele projektin tiedostot
+List projects	Luettele projektit
+List questions about a build	Luettele koontiversiota koskevat kysymykset
+List radio decoders	Luettele radiodekooderit
+List segments	Luettele segmentit
+List shared Cutter sessions	Luettele jaetut Cutter-istunnot
+List strings	Luettele merkkijonot
+Live: the project's latest build	Live: projektin uusin koontiversio
+Load a picture	Lataa kuva
+Load a screenshot	Lataa kuvakaappaus
+Load model options	Lataa mallin asetukset
+Loading…	Ladataan…
+Log	Loki
+Look again	Katso uudelleen
+Look at a game	Tutki peliä
+Look at a website	Tutki verkkosivustoa
+Look at the game	Tutki peliä
+Look for AI on this computer	Etsi tekoälyä tältä tietokoneelta
+Look for game engines	Etsi pelimoottoreita
+Look for projects again	Etsi projekteja uudelleen
+Looked at everything	Kaikki tutkittu
+Looked at part of it	Osa tutkittu
+Looked at {a} of {b}	Tutkittu {a}/{b}
+Looking for AI on this computer…	Etsitään tekoälyä tältä tietokoneelta…
+Looking for game engines on this computer…	Etsitään pelimoottoreita tältä tietokoneelta…
+Looking for the game's files…	Etsitään pelin tiedostoja…
+Looking inside needs Deep mode	Sisälle katsominen vaatii Syvän tilan
+Looking inside software you own or are allowed to examine is normal and often protected (learning, compatibility, security). Saying why helps you keep to it; it stays on this computer.	Omistamasi tai tutkittavaksi sallitun ohjelmiston sisälle katsominen on tavallista ja usein suojattua (oppiminen, yhteensopivuus, tietoturva). Syyn kertominen auttaa pysymään siinä; se pysyy tällä tietokoneella.
+Looking on this computer…	Etsitään tältä tietokoneelta…
+Low	Matala
+Mach-O structure	Mach-O-rakenne
+Made a copy: {name}	Kopio tehty: {name}
+Made with fal.ai and paid from your account: {model} a 3D model, {picture} a picture. Off, the game is built without them.	Tehty fal.ai:lla ja maksettu tililtäsi: {model} 3D-mallilta, {picture} kuvalta. Pois päältä peli rakennetaan ilman niitä.
+Made with {engine}	Tehty moottorilla {engine}
+Made without looking inside the original.	Tehty katsomatta alkuperäisen sisälle.
+Make a game that plays like this	Tee peli, joka pelaa näin
+Make a simpler version of this game	Tee tästä pelistä yksinkertaisempi versio
+Make my own version	Tee oma versioni
+Make my own version of this app	Tee oma versioni tästä sovelluksesta
+Making my own thing talk to something else.	Saan oman tekeleeni viestimään jonkin muun kanssa.
+Many source files packed into one big file so an app or web page loads faster.	Monta lähdetiedostoa pakattuna yhteen isoon tiedostoon, jotta sovellus tai verkkosivu latautuu nopeammin.
+Map a HarmonyOS app	Kartoita HarmonyOS-sovellus
+Map a page's module graph	Kartoita sivun moduulikaavio
+Map an Android app	Kartoita Android-sovellus
+Map an Apple app	Kartoita Apple-sovellus
+Markdown	Markdown
+Match functions between two builds	Täsmää funktiot kahden koonnin välillä
+Match my pictures	Vastaa kuviani
+Match static code to what ran	Täsmää staattinen koodi ajettuun
+Maximise	Suurenna
+May I run "{title}"?	Saanko ajaa kohteen "{title}"?
+May I {action}?	Saanko: {action}?
+Measure which code ran	Mittaa, mikä koodi ajettiin
+Medium	Keskitaso
+Memory for Ghidra	Ghidran muisti
+Minimise	Pienennä
+Mode	Tila
+Text bigger or smaller: Ctrl/⌘ + and Ctrl/⌘ −. Ctrl/⌘ 0 resets it.	Tekstin koko: Ctrl/⌘ + ja Ctrl/⌘ −. Ctrl/⌘ 0 palauttaa sen.
+Model	Malli
+Model options	Mallin asetukset
+Model: {model}	Malli: {model}
+Modules	Moduulit
+More detail	Lisää yksityiskohtia
+More makes a big program's first look faster.	Enemmän nopeuttaa suuren ohjelman ensisilmäystä.
+More memory makes Ghidra's first look at a big program faster; leave some for the rest of the computer. Used from the next time Ghidra starts.	Enemmän muistia nopeuttaa Ghidran ensisilmäystä suureen ohjelmaan; jätä osa muulle tietokoneelle. Otetaan käyttöön, kun Ghidra seuraavan kerran käynnistyy.
+Name (optional)	Nimi (valinnainen)
+Name an address	Nimeä osoite
+Name at address	Nimi osoitteessa
+Name many addresses	Nimeä useita osoitteita
+Names the program's author gave to functions or variables that survived in the file.	Nimet, jotka ohjelman tekijä antoi funktioille tai muuttujille ja jotka ovat säilyneet tiedostossa.
+Needs a fal.ai key. Until then the game is built without them.	Vaatii fal.ai-avaimen. Siihen asti peli rakennetaan ilman niitä.
+Needs you	Vaatii sinua
+Network	Verkko
+New	Uusi
+New project	Uusi projekti
+New projects go in	Uudet projektit sijoitetaan kohteeseen
+Next address	Seuraava osoite
+No AI (built-in engines only)	Ei tekoälyä (vain sisäänrakennetut moottorit)
+No AI brain is set up, so answers come straight from the built-in engines. Add one any time for plain-words explanations.	Tekoälyaivoja ei ole määritetty, joten vastaukset tulevat suoraan sisäänrakennetuista moottoreista. Lisää sellaiset milloin tahansa saadaksesi selityksiä selkokielellä.
+No AI for now	Ei tekoälyä toistaiseksi
+No AI is set up yet. The built-in engines still work; an AI adds plain-words answers.	Tekoälyä ei ole vielä määritetty. Sisäänrakennetut moottorit toimivat silti; tekoäly lisää selkokieliset vastaukset.
+No Unreal or Unity archives were found. Pick the folder the game is installed in.	Unreal- tai Unity-arkistoja ei löytynyt. Valitse kansio, johon peli on asennettu.
+No coding agent was found on this computer yet.	Tältä tietokoneelta ei vielä löytynyt koodausagenttia.
+No evidence yet	Ei vielä todisteita
+No game files here	Ei pelitiedostoja täällä
+No jobs yet. Long tasks show their progress here, and you can cancel them.	Ei vielä töitä. Pitkien tehtävien eteneminen näkyy tässä, ja voit peruuttaa ne.
+No matches	Ei osumia
+No open questions	Ei avoimia kysymyksiä
+No plugins yet.	Ei vielä laajennuksia.
+No result yet	Ei vielä tulosta
+No targets	Ei kohteita
+No tool named {tool}	Ei työkalua nimeltä {tool}
+None	Ei mitään
+None yet. Screenshots help it look right.	Ei vielä yhtään. Kuvakaappaukset auttavat saamaan ulkoasun oikeaksi.
+Not allowed	Ei sallittu
+Not allowed.	Ei sallittu.
+Not available yet	Ei vielä saatavilla
+Not compared yet: {what}	Ei vielä verrattu: {what}
+Not installed	Ei asennettu
+Not now	Ei nyt
+Nothing allowed yet.	Mitään ei ole vielä sallittu.
+Nothing found	Mitään ei löytynyt
+Nothing inside it is read.	Sen sisältöä ei lueta.
+Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.	Sen sisältöä ei lueta; Craft Anything toimii sen perusteella, mitä näet. Versiosi saa oman grafiikkansa.
+Nothing inside the original is read: not its code, files or page source. Craft Anything works from what you can see: pictures, the page as a visitor sees it, and watching it run.	Alkuperäisen sisältöä ei lueta: ei sen koodia, tiedostoja eikä sivun lähdekoodia. Craft Anything toimii sen perusteella, mitä näet: kuvista, sivusta sellaisena kuin vierailija sen näkee, ja seuraamalla sen toimintaa.
+Nothing made yet. What you make shows up here.	Mitään ei ole vielä tehty. Tekemäsi asiat näkyvät tässä.
+Nothing matches the filter.	Mikään ei vastaa suodatinta.
+Nothing matches.	Ei osumia.
+Nothing new for {time}. Long steps can be quiet; if it stays like this, press Pause.	Ei mitään uutta {time} aikana. Pitkät vaiheet voivat olla hiljaisia; jos tilanne jatkuu, paina Tauko.
+Nothing open	Mitään ei ole auki
+Nothing open yet	Mitään ei ole vielä auki
+Nothing selected	Mitään ei ole valittu
+Nothing to show	Ei näytettävää
+Nothing uses it until it's on again; it keeps its key.	Mikään ei käytä sitä, ennen kuin se on taas päällä; se säilyttää avaimensa.
+Now	Nyt
+Now: {what} ({time})	Nyt: {what} ({time})
+Objective-C classes	Objective-C-luokat
+Objective-C protocols	Objective-C-protokollat
+Observe a JS runtime	Seuraa JS-ajoympäristöä
+Of this, {cost} was charged to an API key.	Tästä {cost} veloitettiin API-avaimelta.
+Off	Pois
+Ollama or LM Studio on another computer, or any service that speaks the OpenAI API.	Ollama tai LM Studio toisella tietokoneella, tai mikä tahansa palvelu, joka puhuu OpenAI API:a.
+On	Päällä
+One line, in plain words. It stays on this computer and is never sent anywhere.	Yksi rivi selkokielellä. Se pysyy tällä tietokoneella eikä sitä lähetetä minnekään.
+One-shot instrumentation	Kertainstrumentointi
+Only for Ghidra. Empty = managed.	Vain Ghidralle. Tyhjä = hallittu.
+Only its name changes; its folder stays where it is.	Vain sen nimi muuttuu; sen kansio pysyy paikallaan.
+Only take pictures out of games you made, or whose owner allows it. A game's art is usually protected by copyright and by the game's licence.	Ota kuvia vain peleistä, jotka olet itse tehnyt tai joiden omistaja sallii sen. Pelin grafiikkaa suojaavat yleensä tekijänoikeus ja pelin lisenssi.
+Only the pin goes; the project and its app stay as they are.	Vain kiinnitys poistuu; projekti ja sen sovellus säilyvät ennallaan.
+Open	Avaa
+Open "Show me the proof" to see the exact code we found, and how sure we are.	Avaa ”Näytä todisteet” nähdäksesi löytämämme koodin ja kuinka varmoja olemme.
+Open Ghidra's release page	Avaa Ghidran julkaisusivu
+Open Unity Hub	Avaa Unity Hub
+Open a calculator app and find the code behind one button.	Avaa laskinsovellus ja etsi yhden painikkeen takana oleva koodi.
+Open a file in JEB	Avaa tiedosto JEB:ssä
+Open a file or drop one here.	Avaa tiedosto tai pudota se tähän.
+Open a file…	Avaa tiedosto…
+Open a folder or app bundle	Avaa kansio tai sovelluspaketti
+Open a folder or app bundle…	Avaa kansio tai sovelluspaketti…
+Open a folder…	Avaa kansio…
+Open a pinned build	Avaa kiinnitetty koontiversio
+Open a project's folder	Avaa projektin kansio
+Open a website	Avaa verkkosivusto
+Open an app or file	Avaa sovellus tai tiedosto
+Open an engine's app	Avaa pelimoottorin sovellus
+Open another copy	Avaa toinen kopio
+Open another target	Avaa toinen kohde
+Open files, folders or apps; you can have several open at once.	Avaa tiedostoja, kansioita tai sovelluksia; voit pitää useita auki kerralla.
+Open folder	Avaa kansio
+Open in the workbench	Avaa työpöydällä
+Open it	Avaa se
+Open log	Avaa loki
+Open one of the files inside it to see its bytes.	Avaa jokin sen sisällä olevista tiedostoista nähdäksesi sen tavut.
+Open questions	Avoimet kysymykset
+Open something	Avaa jotain
+Open something first: drop a file or app here, or choose "Just look inside" on New project. Then I can look inside it.	Avaa ensin jotain: pudota tiedosto tai sovellus tähän tai valitse Uusi projekti -kohdasta ”Katso vain sisään”. Sitten voin katsoa sen sisään.
+Open something to start	Aloita avaamalla jotain
+Open the Epic Games Launcher	Avaa Epic Games Launcher
+Open the app	Avaa sovellus
+Open the app you're curious about.	Avaa sovellus, josta olet utelias.
+Open the download page	Avaa lataussivu
+Open the folder	Avaa kansio
+Open the installer app	Avaa asennusohjelma
+Open the website	Avaa verkkosivusto
+Open {name}	Avaa {name}
+Opened {name}	Avattiin {name}
+Opened {name}. Taking a first look…	Avattiin {name}. Katsotaan ensin…
+Opened {}	Avattiin {}
+Opening {name}…	Avataan {name}…
+Open…	Avaa…
+Or type your answer…	Tai kirjoita vastauksesi…
+Original	Alkuperäinen
+Other pages of a website studied and compared besides the one you gave.	Muut verkkosivuston sivut, joita tutkittiin ja verrattiin antamasi sivun lisäksi.
+Overview	Yleiskatsaus
+Packet capture overview	Pakettikaappauksen yleiskatsaus
+Packet fields	Paketin kentät
+Page through evidence	Selaa todisteita
+Part of the app got stuck, so it was stopped and the rest carried on. Your work is kept.	Osa sovelluksesta jumittui, joten se pysäytettiin ja muu jatkoi. Työsi on tallessa.
+Part of the app is stuck. Restarting clears it, and your work is kept.	Osa sovelluksesta on jumissa. Uudelleenkäynnistys korjaa sen, ja työsi säilyy.
+Part of this screen hit a bug and was skipped. Your work is safe.	Osassa tätä näkymää oli virhe, ja se ohitettiin. Työsi on turvassa.
+Paste pictures	Liitä kuvia
+Paste your API key (kept in your system keychain)	Liitä API-avaimesi (säilytetään järjestelmän avainnipussa)
+Paste your {name} key	Liitä {name}-avaimesi
+Path	Polku
+Pause	Keskeytä
+Pausing…	Keskeytetään…
+Pause the build first, then delete the project.	Keskeytä rakentaminen ensin ja poista sitten projekti.
+Pause the build first.	Keskeytä rakentaminen ensin.
+Paused	Keskeytetty
+Paused.	Keskeytetty.
+Pick a folder with projects in it	Valitse kansio, jossa on projekteja
+Pick a game's folder	Valitse pelin kansio
+Pick another folder…	Valitse toinen kansio…
+Pick another game	Valitse toinen peli
+Pick something on the left	Valitse jotain vasemmalta
+Pick the app or game folder	Valitse sovelluksen tai pelin kansio
+Pick the app, game or file to rebuild	Valitse uudelleen rakennettava sovellus, peli tai tiedosto
+Pick the folder for this project	Valitse kansio tälle projektille
+Pick the game's folder	Valitse pelin kansio
+Picture a program's window	Kuvaa ohjelman ikkuna
+Picture model	Kuvamalli
+Pictures	Kuvat
+Pictures can't be saved from IoStore containers yet; you can see what's inside.	IoStore-säiliöistä ei voi vielä tallentaa kuvia; näet kuitenkin, mitä sisällä on.
+Pictures of the original	Kuvia alkuperäisestä
+Pieces of text stored inside a program, like messages, web addresses or file names.	Ohjelman sisään tallennettuja tekstinpätkiä, kuten viestejä, verkko-osoitteita tai tiedostonimiä.
+Pin a build	Kiinnitä koontiversio
+Pin a project's build	Kiinnitä projektin koontiversio
+Pin it	Kiinnitä
+Pin name	Kiinnityksen nimi
+Pin removed.	Kiinnitys poistettu.
+Pin this build	Kiinnitä tämä koontiversio
+Pinned	Kiinnitetty
+Pinned builds	Kiinnitetyt koontiversiot
+Pinned: {name}. Open it from the sidebar any time.	Kiinnitetty: {name}. Avaa se sivupalkista milloin tahansa.
+Plain words, big buttons, and I'll explain everything.	Selkeää kieltä, isot painikkeet, ja selitän kaiken.
+Plain words, short sentences, and every technical word explained.	Selkeää kieltä, lyhyitä lauseita, ja jokainen tekninen sana selitetään.
+Plan	Suunnitelma
+Plan connecting agent apps	Suunnittele agenttisovellusten yhdistäminen
+Play a project's result	Toista projektin tulos
+Play the game	Pelaa peliä
+Plugin added. Read its tools to start using them.	Laajennus lisätty. Lue sen työkalut ottaaksesi ne käyttöön.
+Plugin arguments	Laajennuksen argumentit
+Plugin command or address	Laajennuksen komento tai osoite
+Plugin id	Laajennuksen tunniste
+Plugin removed.	Laajennus poistettu.
+Plugins	Laajennukset
+Plugins add tools Craft Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	Laajennukset lisäävät työkaluja, joita Craft Anything tarjoaa omina työkaluinaan: MCP-palvelimia (komento tai osoite; lue niiden työkalut lisäämisen jälkeen) tai WebAssembly-komponentteja (.wasm-tiedosto, joka ei pääse tiedostoihisi eikä verkkoon).
+Plugins added here always ask before each call.	Tähän lisätyt laajennukset kysyvät aina ennen jokaista kutsua.
+Plugins read. Their new tools are offered from the next start.	Laajennukset luettu. Niiden uudet työkalut ovat tarjolla seuraavasta käynnistyksestä alkaen.
+Preserving software that's no longer supported.	Tuen ulkopuolelle jääneen ohjelmiston säilyttäminen.
+Preview a project's website	Esikatsele projektin verkkosivustoa
+Preview the website	Esikatsele verkkosivustoa
+Previous address	Edellinen osoite
+Program: found automatically	Ohjelma: löydetty automaattisesti
+Program: {path}	Ohjelma: {path}
+Programs (native code)	Ohjelmat (natiivikoodi)
+Progress	Edistyminen
+Project details	Projektin tiedot
+Project name	Projektin nimi
+Projects	Projektit
+Projects and builds	Projektit ja koontiversiot
+Property list	Ominaisuusluettelo
+Pseudo-C	Pseudo-C
+Purpose	Tarkoitus
+Raise the asset budget	Nosta resurssibudjettia
+Raise the budget by {amount}	Nosta budjettia {amount}
+Raw machine code	Raaka konekoodi
+Read AI settings	Lue AI-asetukset
+Read a Unity game's IL2CPP metadata	Lue Unity-pelin IL2CPP-metatiedot
+Read a game's files	Lue pelin tiedostot
+Read a project file	Lue projektitiedosto
+Read a setting	Lue asetus
+Read a text file	Lue tekstitiedosto
+Read an app's screen	Lue sovelluksen näyttö
+Read bytes	Lue tavuja
+Read comment	Lue kommentti
+Read inline comment	Lue rivinsisäinen kommentti
+Read its tools	Lue sen työkalut
+Read pinned builds	Lue kiinnitetyt koontiversiot
+Read projects	Lue projektit
+Read the journal	Lue päiväkirja
+Read the plugin's tools	Lue laajennuksen työkalut
+Read the project	Lue projekti
+Reading what's inside…	Luetaan sisältöä…
+Ready	Valmis
+Ready: {what} is on this computer.	Valmis: {what} on tällä tietokoneella.
+Reasoning	Päättely
+Rebuild status	Uudelleenrakennuksen tila
+Record a finding	Kirjaa havainto
+Record a hypothesis	Kirjaa hypoteesi
+Record an open question	Kirjaa avoin kysymys
+Recover readable sources	Palauta luettavat lähdekoodit
+Recreate it with darker colours	Luo se uudelleen tummemmilla väreillä
+Recreate just its main feature	Luo uudelleen vain sen pääominaisuus
+Recreate this website	Luo tämä verkkosivusto uudelleen
+Recreated games are built with the original's own engine when it's here (Unity, Unreal or Godot), else Unity, and Rust as the last resort.	Uudelleen luodut pelit rakennetaan alkuperäisen omalla pelimoottorilla, jos se on täällä (Unity, Unreal tai Godot), muuten Unityllä, ja viimeisenä keinona Rustilla.
+References to a name	Viittaukset nimeen
+Refining rounds	Hiontakierrokset
+Refresh plugins	Päivitä laajennukset
+Regions of a program file, each with one purpose: code, text, pictures, settings.	Ohjelmatiedoston alueita, joilla kullakin on yksi tarkoitus: koodi, teksti, kuvat, asetukset.
+Reload	Lataa uudelleen
+Remember permission	Muista lupa
+Remove	Poista
+Remove a pin	Poista kiinnitys
+Remove a pinned build	Poista kiinnitetty koontiversio
+Remove a plugin	Poista laajennus
+Remove an AI	Poista AI
+Remove an app	Poista sovellus
+Remove an asset key	Poista resurssiavain
+Remove bookmark	Poista kirjanmerkki
+Remove it	Poista se
+Remove it and its key	Poista se ja sen avain
+Remove {name}	Poista {name}
+Remove {name}?	Poistetaanko {name}?
+Remove…	Poista…
+Rename	Nimeä uudelleen
+Rename a pinned build	Nimeä kiinnitetty koontiversio uudelleen
+Rename a project	Nimeä projekti uudelleen
+Rename the pin	Nimeä kiinnitys uudelleen
+Rename the project	Nimeä projekti uudelleen
+Rename…	Nimeä uudelleen…
+Reset	Palauta oletukset
+Resolve a call	Selvitä kutsu
+Resolved	Selvitetty
+Resources	Resurssit
+Restart	Käynnistä uudelleen
+Restore	Palauta
+Result	Tulos
+Resume a Frida session	Jatka Frida-istuntoa
+Rizin command	Rizin-komento
+Rizin debug command	Rizin-virheenjäljityskomento
+Rizin debug session status	Rizin-virheenjäljitysistunnon tila
+Rough guide:	Karkea opas:
+Run	Suorita
+Run a Frida script	Suorita Frida-skripti
+Run a build command	Suorita koontikomento
+Run a scripted Electron session	Suorita skriptattu Electron-istunto
+Run a scripted web session	Suorita skriptattu verkkoistunto
+Run a tool from the command palette (Ctrl/⌘ K), or pick a finding in the Evidence panel.	Suorita työkalu komentopaletista (Ctrl/⌘ K) tai valitse havainto Todisteet-paneelista.
+Run and watch a program	Suorita ohjelmaa ja seuraa sitä
+Run to study	Suorita tutkiaksesi
+Running	Käynnissä
+Running processes	Käynnissä olevat prosessit
+Running programs	Käynnissä olevat ohjelmat
+Running {id}	Suoritetaan {id}
+Runs its tools without asking	Suorittaa työkalunsa kysymättä
+Runs the first-run steps next time.	Suorittaa ensikäynnistyksen vaiheet seuraavalla kerralla.
+Rust program details	Rust-ohjelman tiedot
+SHA-256	SHA-256
+SQLite database contents	SQLite-tietokannan sisältö
+Safety	Turvallisuus
+Save	Tallenna
+Save a picture	Tallenna kuva
+Save a report	Tallenna raportti
+Save an asset key	Tallenna resurssiavain
+Save picture	Tallenna kuva
+Save settings	Tallenna asetukset
+Save the key	Tallenna avain
+Save the picture	Tallenna kuva
+Save the report	Tallenna raportti
+Saved	Tallennettu
+Saved in	Tallennettu kohteeseen
+Saves space: copies the program and code, and shares dependencies and media with the project. A shared file rewritten in place changes here too.	Säästää tilaa: kopioi ohjelman ja koodin ja jakaa riippuvuudet ja mediatiedostot projektin kanssa. Jos jaettu tiedosto kirjoitetaan uudelleen paikallaan, se muuttuu myös täällä.
+Say what you want	Kerro, mitä haluat
+Say what you want first.	Kerro ensin, mitä haluat.
+This applies once you choose something to recreate above.	Tämä pätee, kun valitset yllä jotain uudelleen luotavaksi.
+Say what you want to make, or drop an app or file on the window to look inside it. Everything runs in Clean room mode unless you switch on Deep.	Kerro, mitä haluat tehdä, tai pudota sovellus tai tiedosto ikkunaan katsoaksesi sen sisään. Kaikki toimii Puhdas huone -tilassa, ellet ota Syvää tilaa käyttöön.
+Screenshot	Kuvakaappaus
+Screenshot a page	Ota kuvakaappaus sivusta
+Screenshots of how it should look. The builder opens each one and matches it.	Kuvakaappauksia siitä, miltä sen pitäisi näyttää. Rakentaja avaa jokaisen ja toistaa sen.
+Search for bytes	Hae tavuja
+Search functions	Hae funktioita
+Search strings	Hae merkkijonoja
+Sections	Osiot
+Security research on software I'm allowed to examine.	Tietoturvatutkimusta ohjelmistolle, jota minulla on lupa tutkia.
+See how a page is built: its layout, styles, scripts and the requests it makes.	Katso, miten sivu on rakennettu: sen asettelu, tyylit, skriptit ja sen tekemät pyynnöt.
+See how a program works: what it does, what it talks to, what's inside.	Katso, miten ohjelma toimii: mitä se tekee, mihin se on yhteydessä ja mitä sen sisällä on.
+See what a game packs and save its pictures as PNG files. Only for games you made, or whose owner lets you.	Katso, mitä peliin on pakattu, ja tallenna sen kuvat PNG-tiedostoina. Vain itse tekemillesi peleille tai peleille, joiden omistaja antaa luvan.
+See what a game packs, and save its pictures as PNG files.	Katso, mitä peliin on pakattu, ja tallenna sen kuvat PNG-tiedostoina.
+See what a stand-in was asked	Katso, mitä korvaavalta palvelulta pyydettiin
+See which servers an app talks to, and what it says.	Katso, mihin palvelimiin sovellus on yhteydessä ja mitä se lähettää.
+Seen it	Nähty
+Seen it: read directly from the file, page or capture.	Nähty: luettu suoraan tiedostosta, sivulta tai kaappauksesta.
+Selected	Valittu
+Selection	Valinta
+Send	Lähetä
+Send (Enter)	Lähetä (Enter)
+Send now	Lähetä nyt
+Server address	Palvelimen osoite
+Session status	Istunnon tila
+Set a project's asset budget	Aseta projektin resurssibudjetti
+Set an AI's folder	Aseta AI:n kansio
+Set an AI's program	Aseta AI:n ohjelma
+Set model options	Aseta mallin asetukset
+Set one up	Määritä yksi
+Set up a brain…	Määritä aivot…
+Set up a builder	Määritä rakentaja
+Settings	Asetukset
+Show a build's activity	Näytä koontiversion toiminta
+Show a project	Näytä projekti
+Show folder	Näytä kansio
+Show me everything	Näytä kaikki
+Show me the proof	Näytä todisteet
+Show model options	Näytä mallin asetukset
+Show pinned builds	Näytä kiinnitetyt koontiversiot
+Show settings	Näytä asetukset
+Show the answer	Näytä vastaus
+Show the console	Näytä konsoli
+Show the folder	Näytä kansio
+Show the ones that are met	Näytä täyttyneet
+Show the sidebar	Näytä sivupalkki
+Show the welcome again	Näytä tervetulonäkymä uudelleen
+Sign in and add the Unity Editor	Kirjaudu sisään ja lisää Unity Editor
+Sign in and install Unreal Engine	Kirjaudu sisään ja asenna Unreal Engine
+Simple	Yksinkertainen
+Simple: say what you want and it's handled for you. Advanced: every tool, the evidence and the logs.	Yksinkertainen: kerro, mitä haluat, ja se hoidetaan puolestasi. Edistynyt: kaikki työkalut, todisteet ja lokit.
+Since Craft Anything opened.	Craft Anythingin avaamisesta lähtien.
+Size	Koko
+Skip setup	Ohita käyttöönotto
+Smart contract interface	Älysopimuksen rajapinta
+Software I made, bought, or have permission to examine.	Ohjelmisto, jonka tein, ostin tai jota minulla on lupa tutkia.
+Solana program (sBPF)	Solana-ohjelma (sBPF)
+Some plugins couldn't be read:	Joitakin laajennuksia ei voitu lukea:
+Something a program borrows from the operating system or a library, like "open a file".	Jotain, minkä ohjelma lainaa käyttöjärjestelmältä tai kirjastolta, kuten ”avaa tiedosto”.
+Something a program or library offers for other programs to use.	Jotain, mitä ohjelma tai kirjasto tarjoaa muiden ohjelmien käyttöön.
+Source	Lähde
+Standard	Vakio
+Start	Aloita
+Start a Frida session	Aloita Frida-istunto
+Start a GDB session	Aloita GDB-istunto
+Start a Rizin debug session	Aloita Rizin-virheenjäljitysistunto
+Start a rebuild	Aloita uudelleenrakennus
+Start a stand-in backend	Käynnistä korvaava taustapalvelu
+Start an activity	Aloita toiminto
+Start building	Aloita rakentaminen
+Start from them	Aloita niistä
+Start it	Käynnistä se
+Start with Simple mode; you can set up AI later in Settings.	Aloita Yksinkertaisessa tilassa; voit määrittää AI:n myöhemmin asetuksissa.
+Starting…	Käynnistetään…
+Starting… it opens in its own window.	Käynnistetään… se avautuu omaan ikkunaansa.
+Still working. Bigger jobs can take a few minutes.	Työ jatkuu. Isommat työt voivat kestää muutaman minuutin.
+Stop	Pysäytä
+Stop a pinned build	Pysäytä kiinnitetty koontiversio
+Stop a rebuild	Pysäytä uudelleenrakennus
+Stop a stand-in backend	Pysäytä korvaava taustapalvelu
+Stop generated assets	Lopeta resurssien generointi
+Stop listing {folder}	Lopeta kansion {folder} listaaminen
+Stopped here	Pysähtyi tähän
+Stops the current step and sends your notes straight away.	Pysäyttää nykyisen vaiheen ja lähettää muistiinpanosi heti.
+Strings	Merkkijonot
+Studio	Studio
+Studio (dark)	Studio (tumma)
+Studio Light	Studio vaalea
+Study	Tutki
+Study apps by running them	Tutki sovelluksia suorittamalla niitä
+Studying	Tutkitaan
+Studying software to understand it.	Ohjelmiston tutkimista sen ymmärtämiseksi.
+Summarise what changed	Tiivistä, mikä muuttui
+Swift types	Swift-tyypit
+Switch Beginner / Experienced	Vaihda Aloittelija / Kokenut
+Switch Clean room / Deep	Vaihda Puhdas huone / Syvä
+Switch light / dark theme	Vaihda vaalea / tumma teema
+Switch target	Vaihda kohdetta
+System	Järjestelmä
+System services	Järjestelmäpalvelut
+Take a texture out of an Unreal game	Ota tekstuuri Unreal-pelistä
+Take an asset out of a Unity game	Ota resurssi Unity-pelistä
+Take back a note	Peru muistiinpano
+Take back: puts it in the box again	Peru: palauttaa sen laatikkoon
+Take files out of an Unreal pak	Pura tiedostoja Unreal pak -tiedostosta
+Take out packed files	Pura pakatut tiedostot
+Target	Kohde
+Targets	Kohteet
+That folder already has {names}, where Craft Anything keeps its own files. Pick another folder, or move those out first.	Kansiossa on jo {names}, johon Craft Anything tallentaa omat tiedostonsa. Valitse toinen kansio tai siirrä ne ensin pois.
+That folder is already a project, so it's open now.	Kansio on jo projekti, joten se on nyt auki.
+The Rust toolchain (rustup.rs).	Rust-työkaluketju (rustup.rs).
+The builder answers its own questions and says what it chose ("I decided: …"), so you can change it.	Rakentaja vastaa omiin kysymyksiinsä ja kertoo, mitä valitsi (”Päätin: …”), joten voit muuttaa sitä.
+The builder makes the game's 3D models and textures from descriptions of original designs, paid from your fal.ai account. Models are low-poly so the game runs fast. A textured model costs {model} and a picture {picture}. Each project has a {budget} budget, and you're asked before it goes over. The key is kept in your system keychain.	Rakentaja tekee pelin 3D-mallit ja tekstuurit alkuperäisten suunnitelmien kuvauksista, ja ne maksetaan fal.ai-tililtäsi. Mallit ovat low-poly-malleja, jotta peli toimii nopeasti. Teksturoitu malli maksaa {model} ja kuva {picture}. Jokaisella projektilla on {budget} budjetti, ja sinulta kysytään ennen kuin se ylittyy. Avain säilytetään järjestelmän avainnipussa.
+The builder reads them (code, notes, pictures) and builds the app in a new app folder beside them. Your files stay as they are.	Rakentaja lukee ne (koodin, muistiinpanot, kuvat) ja rakentaa sovelluksen uuteen sovelluskansioon niiden viereen. Tiedostosi pysyvät ennallaan.
+The builder will decide its questions and tell you what it chose.	Rakentaja päättää kysymyksensä itse ja kertoo, mitä valitsi.
+The builder works on these files directly and keeps what works. Craft Anything adds a few records of its own beside them.	Rakentaja työskentelee näiden tiedostojen parissa suoraan ja säilyttää sen, mikä toimii. Craft Anything lisää niiden viereen muutaman oman tietueensa.
+The builder's questions	Rakentajan kysymykset
+The builder's questions come to you as cards, and it waits for your answer.	Rakentajan kysymykset tulevat sinulle kortteina, ja se odottaa vastaustasi.
+The builder's questions will come to you.	Rakentajan kysymykset tulevat sinulle.
+The built-in engines still show you everything they find.	Sisäänrakennetut moottorit näyttävät silti kaiken, mitä ne löytävät.
+The clipboard can't be read:	Leikepöytää ei voi lukea:
+The code	Koodi
+The code format Android apps use.	Android-sovellusten käyttämä koodimuoto.
+The coding agent's estimate at API prices, not your bill. A subscription isn't charged this.	Koodausagentin arvio API-hinnoin, ei laskusi. Tilausta ei veloiteta tästä.
+The download keeps going in the background.	Lataus jatkuu taustalla.
+The first instruction a program runs when it starts.	Ensimmäinen käsky, jonka ohjelma suorittaa käynnistyessään.
+The full toolset, evidence and logs.	Kaikki työkalut, todisteet ja lokit.
+The installer is open. Follow its steps, then come back here.	Asennusohjelma on auki. Seuraa sen vaiheita ja palaa sitten tänne.
+The lowest-level human-readable form of machine code: one small instruction per line.	Konekoodin alimman tason ihmisluettava muoto: yksi pieni käsky riviä kohden.
+The names were removed from the program before it was shipped, so we have to work them out.	Nimet poistettiin ohjelmasta ennen sen julkaisua, joten meidän täytyy päätellä ne.
+The packed contents of an Electron app (a website inside a desktop app)	Electron-sovelluksen pakattu sisältö (verkkosivusto työpöytäsovelluksen sisällä)
+The pasted picture wasn't attached: another screen was opened meanwhile.	Liitettyä kuvaa ei liitetty: sillä välin avattiin toinen näkymä.
+The picture on the clipboard is too large.	Leikepöydän kuva on liian suuri.
+The program's machine code written out as one tiny instruction per line.	Ohjelman konekoodi kirjoitettuna yhdeksi pieneksi käskyksi riviä kohden.
+The project's name and round	Projektin nimi ja kierros
+The raw result	Raaka tulos
+The smallest unit of data in a file: a number from 0 to 255.	Tiedoston pienin datayksikkö: luku väliltä 0–255.
+The smallest units of data in a file: numbers from 0 to 255.	Tiedoston pienimmät datayksiköt: luvut väliltä 0–255.
+The {name} view isn't available yet in this build.	{name}-näkymä ei ole vielä käytettävissä tässä versiossa.
+The {} view isn't available yet in this build.	{}-näkymä ei ole vielä käytettävissä tässä versiossa.
+Theme	Teema
+There's no /{name} command. You can use {commands}.	Komentoa /{name} ei ole. Voit käyttää komentoja {commands}.
+There's no AI brain set up yet, so here's what the built-in engines found:	AI-aivoja ei ole vielä määritetty, joten tässä on, mitä sisäänrakennetut moottorit löysivät:
+There's no picture on the clipboard to paste.	Leikepöydällä ei ole liitettävää kuvaa.
+They're my app: edit them in place	Ne ovat sovellukseni: muokkaa niitä paikallaan
+Things a program borrows from the operating system or libraries, like "open a file" or "draw a window".	Asioita, joita ohjelma lainaa käyttöjärjestelmältä tai kirjastoilta, kuten ”avaa tiedosto” tai ”piirrä ikkuna”.
+Things a program or library offers for other programs to use.	Asioita, joita ohjelma tai kirjasto tarjoaa muiden ohjelmien käyttöön.
+Things we couldn't establish yet are listed here, with what would settle them.	Asiat, joita emme ole vielä pystyneet selvittämään, luetellaan tässä yhdessä sen kanssa, mikä ratkaisisi ne.
+This answer won't be there after a restart:	Tätä vastausta ei ole enää uudelleenkäynnistyksen jälkeen:
+This build stopped part-way	Tämä koontiversio pysähtyi kesken
+This can't be undone.	Tätä ei voi kumota.
+This folder already has files	Kansiossa on jo tiedostoja
+This is a big one. You can leave this open and come back later.	Tämä on iso. Voit jättää tämän auki ja palata myöhemmin.
+This is outside what the builder may do on its own. Nothing happens until you say so.	Tämä on sen ulkopuolella, mitä rakentaja saa tehdä omin päin. Mitään ei tapahdu, ennen kuin annat luvan.
+This keeps going in the background, and each download is checked against its publisher's checksum before it's used.	Tämä jatkuu taustalla, ja jokainen lataus tarkistetaan julkaisijan tarkistussummaa vasten ennen käyttöä.
+This project is waiting its turn. Send your message once it starts.	Tämä projekti odottaa vuoroaan. Lähetä viestisi, kun se alkaa.
+This runs code from the target or changes a device. Clicking Run is your OK.	Tämä suorittaa kohteen koodia tai muuttaa laitetta. Suorita-painikkeen napsautus on lupasi.
+This runs code from the target or changes a device. Nothing runs until you say so.	Tämä suorittaa kohteen koodia tai muuttaa laitetta. Mitään ei suoriteta, ennen kuin annat luvan.
+This tool takes no settings.	Tällä työkalulla ei ole asetuksia.
+This updates by itself when it's done.	Tämä päivittyy itsestään, kun se on valmis.
+This view arrives with the next engines. The Hex and Result views work today.	Tämä näkymä tulee seuraavien moottorien mukana. Heksa- ja Tulos-näkymät toimivat jo nyt.
+Those aren't pictures we can use (PNG, JPEG, WebP or GIF, up to 20 MB).	Ne eivät ole kuvia, joita voimme käyttää (PNG, JPEG, WebP tai GIF, enintään 20 Mt).
+Time spent	Käytetty aika
+Tip: press Ctrl/⌘ K to run any tool.	Vinkki: suorita mikä tahansa työkalu painamalla Ctrl/⌘ K.
+Tokens	Tokenit
+Tools may now run code from what you open without asking. Turn this back on unless you're sure.	Työkalut voivat nyt suorittaa avaamasi sisällön koodia kysymättä. Ota tämä takaisin käyttöön, ellet ole varma.
+Tools that run code from a target or change a phone always ask first, unless you allowed them for a project.	Työkalut, jotka suorittavat kohteen koodia tai muuttavat puhelinta, kysyvät aina ensin, ellet ole sallinut niitä projektille.
+Trace a UI action	Jäljitä käyttöliittymätoiminto
+Trace a feature	Jäljitä ominaisuus
+Try again	Yritä uudelleen
+Try asking	Kokeile kysyä
+Try it out, then ask below for any changes.	Kokeile sitä ja pyydä sitten alla muutoksia.
+Turn a program's machine code back into something that reads like source code. It's a reconstruction, not the original.	Muunna ohjelman konekoodi takaisin lähdekoodin kaltaiseksi. Se on rekonstruktio, ei alkuperäinen.
+Turn off	Poista käytöstä
+Turn off an AI	Poista AI käytöstä
+Turn on	Ota käyttöön
+Turn on Deep mode	Ota Syvä tila käyttöön
+Turn on an AI	Ota AI käyttöön
+Turning a plugin on or off takes effect from the next start.	Laajennuksen käyttöön ottaminen tai poistaminen tulee voimaan seuraavasta käynnistyksestä.
+Type a command or tool…	Kirjoita komento tai työkalu…
+Type the website's address:	Kirjoita verkkosivuston osoite:
+Type your question after /btw.	Kirjoita kysymyksesi /btw:n jälkeen.
+Unity assets	Unity-resurssit
+Unity bundle	Unity-paketti
+Unity's own installer. It only opens if Unity's signature checks out.	Unityn oma asennusohjelma. Se avautuu vain, jos Unityn allekirjoitus on kunnossa.
+Unknown	Tuntematon
+Unknown: we couldn't establish this yet.	Tuntematon: emme ole vielä pystyneet selvittämään tätä.
+Unknowns	Tuntemattomat
+Unload a Frida script	Poista Frida-skripti
+Unreal IoStore	Unreal IoStore
+Unreal builds games with Apple's Xcode, free in the App Store.	Unreal rakentaa pelit Applen Xcodella, joka on ilmainen App Storessa.
+Unreal is here, but it also needs Visual Studio's C++ tools.	Unreal on täällä, mutta se tarvitsee myös Visual Studion C++-työkalut.
+Unreal pak	Unreal pak
+Update a finding	Päivitä havainto
+Update a hypothesis	Päivitä hypoteesi
+Update an open question	Päivitä avoin kysymys
+Update the checklist	Päivitä tarkistuslista
+Update the plan	Päivitä suunnitelma
+Use	Käytä
+Use an API key…	Käytä API-avainta…
+Use as a goal	Käytä tavoitteena
+Use the projects folder	Käytä projektikansiota
+Use this	Käytä tätä
+Use {name}	Käytä: {name}
+Value flow	Arvojen kulku
+About	Tietoja
+Version	Versio
+Waiting	Odottaa
+Waiting for another build to finish: this one starts next.	Odottaa toisen koontiversion valmistumista: tämä alkaa seuraavaksi.
+Waiting for other builds to finish: {n} in line.	Odottaa muiden koontiversioiden valmistumista: {n} jonossa.
+Waiting: the builder reads it at its next step. Up arrow to edit.	Odottaa: rakentaja lukee sen seuraavassa vaiheessaan. Muokkaa ylänuolella.
+Waiting: the builder reads these at its next step. Up arrow to edit the last.	Odottaa: rakentaja lukee nämä seuraavassa vaiheessaan. Muokkaa viimeisintä ylänuolella.
+Want answers in plain words?	Haluatko vastaukset selkokielellä?
+Watch a Mac app's calls	Seuraa Mac-sovelluksen kutsuja
+Watch a page over time	Seuraa sivua ajan mittaan
+We didn't find an AI on this computer yet	Emme löytäneet tältä tietokoneelta vielä AI:ta
+We list the web addresses and messages we can see inside it. Watching it live needs your OK first.	Luettelemme verkko-osoitteet ja viestit, jotka näemme sen sisällä. Reaaliaikainen seuranta vaatii ensin luvan.
+We only read it; nothing runs. Every answer shows how sure we are.	Vain luemme sen; mitään ei suoriteta. Jokainen vastaus kertoo, kuinka varmoja olemme.
+WebAssembly module	WebAssembly-moduuli
+WebAssembly: fast compiled code that runs inside web browsers.	WebAssembly: nopeaa käännettyä koodia, joka toimii verkkoselaimissa.
+Website address	Verkkosivuston osoite
+Website pages	Verkkosivuston sivut
+Websites	Verkkosivustot
+Welcome	Tervetuloa
+What a new game may spend on generated pictures and 3D models before you're asked. Each project keeps its own.	Paljonko uusi peli saa käyttää generoituihin kuviin ja 3D-malleihin ennen kuin sinulta kysytään. Jokaisella projektilla on omansa.
+What a program exports	Mitä ohjelma vie
+What a program imports	Mitä ohjelma tuo
+What are its main parts?	Mitkä ovat sen pääosat?
+What brings you here?	Mikä tuo sinut tänne?
+What can Craft Anything do?	Mitä Craft Anything osaa?
+What data was sent?	Mitä dataa lähetettiin?
+What do you want to look inside?	Minkä sisään haluat katsoa?
+What do you want to make?	Mitä haluat tehdä?
+What do you want to recreate?	Mitä haluat luoda uudelleen?
+What does it need from the page?	Mitä se tarvitsee sivulta?
+What does it send over the internet?	Mitä se lähettää internetiin?
+What does this app do?	Mitä tämä sovellus tekee?
+What does this app store?	Mitä tämä sovellus tallentaa?
+What does this contract do?	Mitä tämä sopimus tekee?
+What does this module do?	Mitä tämä moduuli tekee?
+What does this program do?	Mitä tämä ohjelma tekee?
+What does {what} do?	Mitä {what} tekee?
+What happened in this build	Mitä tässä koontiversiossa tapahtui
+What is it	Mikä se on
+What is this?	Mikä tämä on?
+What it calls	Mitä se kutsuu
+What kind of file is this?	Millainen tiedosto tämä on?
+What permissions does it ask for?	Mitä käyttöoikeuksia se pyytää?
+What pictures and textures are made with.	Millä kuvat ja tekstuurit tehdään.
+What settings are in here?	Mitä asetuksia tässä on?
+What tables are in here?	Mitä tauluja tässä on?
+What we couldn't check	Mitä emme voineet tarkistaa
+What would you like to find out?	Mitä haluaisit selvittää?
+What would you like to know about {name}?	Mitä haluaisit tietää kohteesta {name}?
+What's at this address	Mitä tässä osoitteessa on
+What's in this folder?	Mitä tässä kansiossa on?
+What's inside this archive?	Mitä tämän arkiston sisällä on?
+Whatever Settings → AI builds with.	Sama, jolla Asetukset → AI -kohdan rakentaja rakentaa.
+When a folder you pick has files	Kun valitsemassasi kansiossa on tiedostoja
+When the builder needs a choice made: show it to you and wait, or let it decide and say what it chose. Each project can choose for itself under its prompt box.	Kun rakentajan pitää tehdä valinta: näytä se sinulle ja odota, tai anna sen päättää ja kertoa, mitä se valitsi. Jokainen projekti voi valita itse kehotekenttänsä alla.
+When you rebuild an app or game, start it once to picture its window and compare the rebuild with it. It runs that program.	Kun rakennat sovelluksen tai pelin uudelleen, käynnistä se kerran, jotta sen ikkunasta saadaan kuva ja uudelleenrakennusta voidaan verrata siihen. Tämä suorittaa kyseisen ohjelman.
+Where am I	Missä olen
+Where is Ghidra installed?	Mihin Ghidra on asennettu?
+Where is the program?	Missä ohjelma on?
+Where should new projects go?	Minne uudet projektit tallennetaan?
+Where we found it	Mistä löysimme sen
+Whether they're the app to edit in place, or material the app starts from beside them.	Ovatko ne paikallaan muokattava sovellus vai materiaalia, josta sovellus aloitetaan niiden vieressä.
+Which AI answers your questions	Mikä AI vastaa kysymyksiisi
+Which file is the main program?	Mikä tiedosto on pääohjelma?
+Which files does it read or write?	Mitä tiedostoja se lukee tai kirjoittaa?
+Which function is this in	Missä funktiossa tämä on
+Which servers does it talk to?	Mihin palvelimiin se on yhteydessä?
+Which servers were contacted?	Mihin palvelimiin otettiin yhteyttä?
+Which websites does it load?	Mitä verkkosivustoja se lataa?
+Who builds what you make	Kuka rakentaa tekemäsi
+Who calls it	Kuka sitä kutsuu
+Who can move funds?	Kuka voi siirtää varoja?
+Who signed this Windows program	Kuka allekirjoitti tämän Windows-ohjelman
+Who uses this Android class?	Kuka käyttää tätä Android-luokkaa?
+Who uses this Java class?	Kuka käyttää tätä Java-luokkaa?
+Why we ask	Miksi kysymme
+Window / focus info	Ikkuna- ja kohdistustiedot
+Windows resources	Windows-resurssit
+Wireshark tools check	Wireshark-työkalujen tarkistus
+Without it, Deep mode uses Craft Anything's own decompiler, which is rougher.	Ilman sitä Syvä tila käyttää Craft Anythingin omaa dekompilaattoria, joka on karkeampi.
+Work out a copy's size	Laske kopion koko
+Work out what an installed app is built on	Selvitä, minkä päälle asennettu sovellus on rakennettu
+Workbench	Työpöytä
+Worked it out	Päätelty
+Worked it out: computed step by step from things we saw.	Päätelty: laskettu vaihe vaiheelta havaitsemistamme asioista.
+Worked through {n} steps	Käytiin läpi {n} vaihetta
+Working on it	Työn alla
+Working on your answer	Valmistellaan vastaustasi
+Working out how much space a copy takes…	Lasketaan, paljonko tilaa kopio vie…
+Working…	Työskennellään…
+Working… ({n} steps so far)	Työskennellään… ({n} vaihetta tähän mennessä)
+Write a project file	Kirjoita projektitiedosto
+Write a readable report	Kirjoita luettava raportti
+Write comment	Kirjoita kommentti
+Write inline comment	Kirjoita rivinsisäinen kommentti
+Write pseudo-C to a folder	Kirjoita pseudo-C kansioon
+Write the brief	Kirjoita tiivistelmä
+Write the handoff	Kirjoita luovutusmuistio
+Wrote {what} to {}	Kirjoitettiin {what} kohteeseen {}
+You answered: {a}	Vastasit: {a}
+You chose:	Valitsit:
+You're all set	Kaikki on valmista
+Your app is ready	Sovelluksesi on valmis
+Your brains	Aivosi
+Your fal.ai key	fal.ai-avaimesi
+Your game is ready	Pelisi on valmis
+Your message wasn't sent: another project was opened while its pictures were copied.	Viestiäsi ei lähetetty: toinen projekti avattiin, kun sen kuvia kopioitiin.
+Your own tool installs (optional)	Omat työkaluasennuksesi (valinnainen)
+Your project starts as soon as it's done.	Projektisi alkaa heti, kun se on valmis.
+Your version	Versiosi
+Your website is ready	Verkkosivustosi on valmis
+a new folder in {dir}	uusi kansio kohteessa {dir}
+a picture	kuva
+about ${n}	noin ${n}
+address, e.g. http://192.168.1.20:11434/v1	osoite, esim. http://192.168.1.20:11434/v1
+and {n} more	ja {n} muuta
+arguments (optional)	argumentit (valinnainen)
+call graph	kutsugraafi
+clean room	puhdas huone
+command, https:// address or .wasm file	komento, https://-osoite tai .wasm-tiedosto
+deep mode	syvä tila
+entry point	aloituskohta
+files	tiedostot
+findings	havainnot
+first run	ensikäynnistys
+found on this computer; set up when you start	löytyi tältä tietokoneelta; määritetään, kun aloitat
+from the builder's own memory of the build	rakentajan omasta muistista koontiversiosta
+from the project's files	projektin tiedostoista
+id, e.g. docs	tunniste, esim. docs
+is required	on pakollinen
+isn't available yet	ei ole vielä käytettävissä
+job result	työn tulos
+job {title} panicked: {what}	työ {title} kaatui: {what}
+just now	juuri nyt
+managed	hallittu
+model (optional)	malli (valinnainen)
+must be a number	on oltava luku
+must be a whole number	on oltava kokonaisluku
+name, e.g. Studio box	nimi, esim. Studiolaatikko
+number	luku
+objdump output	objdump-tuloste
+or start with /btw to just ask	tai aloita /btw:llä, jos haluat vain kysyä
+pinned builds couldn't be read: {}	kiinnitettyjä koontiversioita ei voitu lukea: {}
+say how to use the files there	kerro, miten tiedostoja siellä käytetään
+scene	kohtaus
+scenes	kohtausta
+source map	lähdekartta
+start page	aloitussivu
+the app is built beside your files, starting from them	sovellus rakennetaan tiedostojesi viereen niistä lähtien
+the built-in engines	sisäänrakennetut moottorit
+the prompt box changed height	kehotekentän korkeus muuttui
+title bar	otsikkopalkki
+under $0.01	alle 0,01 $
+yesterday	eilen
+your files there are the app, edited in place	siellä olevat tiedostosi ovat sovellus, jota muokataan paikallaan
+{:.1} GB	{:.1} Gt
+{:.1}M	{:.1} milj.
+{backend}: {input_tokens} in / {output_tokens} out{cost}	{backend}: {input_tokens} sisään / {output_tokens} ulos{cost}
+{cost} (estimate)	{cost} (arvio)
+{c} · {size}	{c} · {size}
+{done} of {all} done	{done}/{all} valmiina
+{gb} GB for bigger ones	{gb} Gt isommille
+{gb} GB for programs up to {size}	{gb} Gt ohjelmille, joiden koko on enintään {size}
+{gb} GB up to {size}	{gb} Gt enintään {size}
+{held} of {n} requirements met	{held}/{n} vaatimusta täyttyy
+{id} · {summary}	{id} · {summary}
+{in} in, {out} out.	{in} sisään, {out} ulos.
+{k}: {s}	{k}: {s}
+{lbl}  {}	{lbl}  {}
+{line}, and {n} more	{line} ja {n} muuta
+{mb} MB	{mb} Mt
+{name} builds what you make.	{name} rakentaa tekemäsi.
+{name} builds what you make; answers come from {brain}.	{name} rakentaa tekemäsi; vastaukset tulevat kohteesta {brain}.
+{name} can't be attached: a message takes pictures up to 20 MB.	Kohdetta {name} ei voi liittää: viestiin voi liittää enintään 20 Mt:n kuvia.
+{name} can't be attached: it isn't a PNG, JPEG, GIF or WebP picture.	Kohdetta {name} ei voi liittää: se ei ole PNG-, JPEG-, GIF- tai WebP-kuva.
+{name} can't be kept to only reading, so it isn't asked questions. Ask with Claude Code, or with an AI that has an API key.	{name} ei pysy pelkästään lukutilassa, joten sille ei esitetä kysymyksiä. Kysy Claude Codella tai AI:lla, jolla on API-avain.
+{name} is ready	{name} on valmis
+{name} is ready.	{name} on valmis.
+{name} isn't available yet in this build.	{name} ei ole vielä käytettävissä tässä versiossa.
+{name} isn't on this computer yet.	{name} ei ole vielä tällä tietokoneella.
+{name} key	{name}-avain
+{n} actions done so far	{n} toimintoa tehty tähän mennessä
+{n} days ago	{n} päivää sitten
+{n} h ago	{n} t sitten
+{n} item(s)	{n} kohdetta
+{n} job(s) running	{n} työtä käynnissä
+{n} min ago	{n} min sitten
+{n} picture(s) to match.	{n} kuvaa vastattavana.
+{n} step(s) didn't work and were retried or skipped.	{n} vaihetta epäonnistui, ja ne yritettiin uudelleen tai ohitettiin.
+{n} tokens	{n} tokenia
+{n} · ${spent:.2} of ${budget:.2}	{n} · ${spent:.2} / ${budget:.2}
+{n} · ${spent} of ${budget}	{n} · ${spent} / ${budget}
+{scenes} {}	{scenes} {}
+{text}, {}	{text}, {}
+{title} hit a bug and stopped safely. ({what})	{title} kohtasi virheen ja pysähtyi turvallisesti. ({what})
+{title} {id}	{title} {id}
+{title} · {:.0}%	{title} · {:.0} %
+{tool} finished	{tool} valmis
+{tool}: {}	{tool}: {}
+{what} panicked: {msg}	{what} kaatui: {msg}
+{} GB	{} Gt
+{} isn't available yet in this build.	{} ei ole vielä käytettävissä tässä versiossa.
+{} item(s)	{} kohdetta
+{} key	{}-avain
+{} report.md	{} report.md
+{} {name}	{} {name}
+{} {said}	{} {said}
+{} {then}	{} {then}
+{} {v}	{} {v}
+{} {why}	{} {why}
+{} {} · {}{cost}	{} {} · {}{cost}
+{} · {mode}	{} · {mode}
+{}: {e}	{}: {e}
+{}: {some}{more}.	{}: {some}{more}.
+{}: {state}	{}: {state}
+{}h {:02}m	{} h {:02} min
+{}m {:02}s	{} min {:02} s
+… {n} more	… {n} lisää
+… {n} older	… {n} vanhempaa
+… {} more	… {} lisää
+… {} older	… {} vanhempaa
+← Back	← Takaisin
+↑↓ to move · Enter to run · Esc to close	↑↓ siirry · Enter suorita · Esc sulje
+Providers	Palveluntarjoajat
+Nothing of this kind was found.	Tällaista ei löytynyt.
+Another model	Toinen malli
+Fold a project's plan	Kutista projektin suunnitelma
+Fold the plan	Kutista suunnitelma
+The Claude desktop app is installed, but building needs Claude Code, its separate command-line tool. Install Claude Code, sign in to it once in a terminal, then look again.	Claude-työpöytäsovellus on asennettu, mutta rakentaminen vaatii Claude Coden, sen erillisen komentorivityökalun. Asenna Claude Code, kirjaudu siihen kerran päätteessä ja tarkista sitten uudelleen.
+Unreal is here, but its bundled Clang C++ toolchain wasn't found.	Unreal on täällä, mutta sen mukana tulevaa Clang C++ -työkaluketjua ei löytynyt.
+Add Unreal's Linux C++ toolchain	Lisää Unrealin Linux C++ -työkaluketju
+Run Engine/Build/BatchFiles/Linux/SetupToolchain.sh in the engine folder to install its bundled Clang toolchain. If you built Unreal from source, Setup.sh downloads the native toolchain instead. A system Clang may not match the engine's version.	Suorita Engine/Build/BatchFiles/Linux/SetupToolchain.sh moottorin kansiossa asentaaksesi sen mukana tulevan Clang-työkaluketjun. Jos rakensit Unrealin lähdekoodista, Setup.sh lataa sen sijaan natiivin työkaluketjun. Järjestelmän Clang ei välttämättä vastaa moottorin versiota.
+Unreal is here, but it also needs Xcode.	Unreal on täällä, mutta se tarvitsee myös Xcoden.
+About 60 GB, an Epic Games account, and Xcode.	Noin 60 Gt, Epic Games -tili ja Xcode.
+File	Tiedosto
+View	Näytä
+Window	Ikkuna
+Help	Ohje
+Command palette	Komentopaletti
+Craft Anything on GitHub	Craft Anything GitHubissa
+Report a problem…	Ilmoita ongelmasta…
+Quit Craft Anything	Lopeta Craft Anything
+About Craft Anything	Tietoja Craft Anythingista
+Services	Palvelut
+Hide Craft Anything	Kätke Craft Anything
+Hide others	Kätke muut
+Show all	Näytä kaikki
+Close window	Sulje ikkuna
+Full screen	Koko näyttö
+Zoom	Zoomaa
+Bring all to front	Tuo kaikki eteen
+Drag to give the plan more or less room; double-click to reset	Vedä antaaksesi suunnitelmalle enemmän tai vähemmän tilaa; palauta kaksoisnapsauttamalla
+Copy the message	Kopioi viesti
+Copy the version	Kopioi versio
+Choose what the builder's approvals get	Valitse, mitä rakentajan hyväksynnät koskevat
+Reading the web	Verkon lukeminen
+Other commands	Muut komennot
+Files outside the project	Projektin ulkopuoliset tiedostot
+Pushing and publishing	Pushaus ja julkaisu
+Deleting outside the project	Poistaminen projektin ulkopuolelta
+System changes	Järjestelmämuutokset
+Other tools	Muut työkalut
+Allow	Salli
+Ask	Kysy
+Refuse	Estä
+After /approvals, type a kind and allow, ask, refuse or default, like /approvals publish ask. Kinds: {kinds}.	Kirjoita /approvals-komennon jälkeen laji ja allow, ask, refuse tai default, esim. /approvals publish ask. Lajit: {kinds}.
+There's no kind called {name}. Kinds: {kinds}.	Lajia {name} ei ole. Lajit: {kinds}.
+Approvals	Hyväksynnät
+In this project, {kind}: {choice}.	Tässä projektissa {kind}: {choice}.
+Couldn't change the approvals:	Hyväksyntöjä ei voitu muuttaa:
+What the builder may do without asking you, in this project.	Mitä rakentaja saa tehdä kysymättä sinulta tässä projektissa.
+Default follows Auto mode: with it on, what can be undone goes ahead and the rest is refused; with it off, the builder asks.	Oletus noudattaa automaattitilaa: kun se on päällä, kumottavissa olevat toimet tehdään ja muut estetään; kun se on pois päältä, rakentaja kysyy.
+Connecting to {name}… {seconds} s	Yhdistetään kohteeseen {name}… {seconds} s
+Stopped adding {name}.	Kohteen {name} lisääminen lopetettiin.
+It isn't there any more, so {program} runs in its place.	Sitä ei ole enää, joten {program} suoritetaan sen sijaan.
+Use it	Käytä sitä
+ArtCraft Launcher manages this app's version. Change its version there.	ArtCraft Launcher hallitsee tämän sovelluksen versiota. Vaihda versio siellä.
+Check again	Tarkista uudelleen
+Check for Updates	Tarkista päivitykset
+Check for Updates…	Tarkista päivitykset…
+Checking for updates…	Tarkistetaan päivityksiä…
+Couldn't check for updates: {error}	Päivityksiä ei voitu tarkistaa: {error}
+Downloading and verifying the update…	Ladataan ja tarkistetaan päivitystä…
+No installer is available for this platform.	Tälle alustalle ei ole asennusohjelmaa.
+Releases	Julkaisut
+Save your work and stop running tasks before installing an update.	Tallenna työsi ja pysäytä käynnissä olevat tehtävät ennen päivityksen asentamista.
+The update failed: {error}	Päivitys epäonnistui: {error}
+The update worker stopped unexpectedly. Try checking again.	Päivitysprosessi pysähtyi odottamatta. Yritä tarkistaa uudelleen.
+This installation is managed externally. Update it with its package manager or open Releases.	Tätä asennusta hallitaan ulkoisesti. Päivitä se paketinhallinnalla tai avaa Julkaisut.
+Update and restart	Päivitä ja käynnistä uudelleen
+Update ready. Restarting…	Päivitys valmis. Käynnistetään uudelleen…
+Updated to {version}.	Päivitetty versioon {version}.
+Use Releases or your package manager to update this installation.	Päivitä tämä asennus Julkaisujen tai paketinhallinnan kautta.
+You're up to date.	Käytössäsi on uusin versio.
+{version} is available.	{version} on saatavilla.
+1 model found	1 malli löytyi
+Address	Osoite
+Answered in {seconds} s	Vastasi {seconds} s:ssa
+Answered in {seconds} s: {reply}	Vastasi {seconds} s:ssa: {reply}
+Anthropic API	Anthropic API
+Any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	Mikä tahansa OpenAI API:a puhuva moottori, kuten llama.cpp, tai isännöity palvelu avaimineen.
+Coding agent	Koodausagentti
+Custom LLM endpoint	Mukautettu LLM-päätepiste
+Custom endpoint	Mukautettu päätepiste
+Custom model	Mukautettu malli
+Custom model or alias…	Mukautettu malli tai alias…
+Gemini API	Gemini API
+Installed: {reply}	Asennettu: {reply}
+It lists no models yet.	Se ei vielä luettele malleja.
+Looking for models…	Etsitään malleja…
+Name	Nimi
+OpenAI API	OpenAI API
+OpenRouter	OpenRouter
+Service	Palvelu
+Test	Testaa
+Test an AI	Testaa AI
+Testing…	Testataan…
+Testing… a model that isn't loaded yet can take a minute	Testataan… mallin, jota ei ole vielä ladattu, käynnistyminen voi kestää minuutin
+You can add a Claude, ChatGPT or OpenRouter key, a local model (llama.cpp, LM Studio) or an agent you already use, later in Settings → AI. A server by its address goes on the Custom endpoint tab.	Voit lisätä Claude-, ChatGPT- tai OpenRouter-avaimen, paikallisen mallin (llama.cpp, LM Studio) tai jo käyttämäsi agentin myöhemmin kohdassa Asetukset → AI. Palvelin osoitteen perusteella lisätään Mukautettu päätepiste -välilehdellä.
+e.g. Home server	esim. Kotipalvelin
+e.g. http://192.168.1.20:8080/v1	esim. http://192.168.1.20:8080/v1
+if it needs one	jos se tarvitsee sellaisen
+model name	mallin nimi
+{n} models found	{n} mallia löytyi
+1 checkpoint found	1 checkpoint löytyi
+API-format workflow JSON, optional	API-muotoinen työnkulku-JSON, valinnainen
+Checkpoint	Checkpoint
+ComfyUI address	ComfyUI-osoite
+ComfyUI workflow	ComfyUI-työnkulku
+Looking for checkpoints…	Etsitään checkpointeja…
+No key needed; pictures are made on your server.	Avainta ei tarvita; kuvat tehdään palvelimellasi.
+Test ComfyUI	Testaa ComfyUI
+Workflow	Työnkulku
+e.g. http://192.168.1.20:8188	esim. http://192.168.1.20:8188
+on your server	palvelimellasi
+{n} checkpoints found	{n} checkpointia löytyi
+Needs a ComfyUI address and checkpoint in Settings → Builds. Until then the game is built without them.	Vaatii ComfyUI-osoitteen ja checkpointin kohdassa Asetukset → Koontiversiot. Siihen asti peli rakennetaan ilman niitä.
+Showing {n}. Use the filter to find the rest.	Näytetään {n}. Löydät loput suodattimella.
+Start fresh	Aloita alusta
+Forget a website sign-in	Unohda verkkosivuston kirjautuminen
+Sign in to a website	Kirjaudu verkkosivustolle
+Some shared files could not be hard-linked and were copied instead ({size}).	Joitakin jaettuja tiedostoja ei voitu kovalinkittää, joten ne kopioitiin ({size}).
+This server lists several chat models. Choose one:	Tämä palvelin luettelee useita keskustelumalleja. Valitse yksi:
+Choose a model	Valitse malli
+Ghidra is analysing the original. Pausing doesn't stop it, so nothing is lost.	Ghidra analysoi alkuperäistä. Keskeyttäminen ei pysäytä sitä, joten mitään ei menetetä.
+Stop the analysis	Pysäytä analyysi
+Ghidra stays off for this project until your next request, which starts it again from the beginning. Until then, decompiling uses the built-in engine.	Ghidra pysyy poissa käytöstä tässä projektissa seuraavaan pyyntöösi asti, joka käynnistää sen taas alusta. Siihen asti dekompilointi käyttää sisäänrakennettua moottoria.
+Stop Ghidra's analysis	Pysäytä Ghidran analyysi
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	Tälle projektille valittu AI ({saved}) on poistettu käytöstä tai sitä ei ole enää määritetty. Sen sijaan rakentaa {used}.

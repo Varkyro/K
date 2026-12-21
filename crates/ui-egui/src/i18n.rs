@@ -47,6 +47,7 @@ pub static LANGUAGES: &[LangInfo] = &[
     LangInfo { code: "tr", name: "Türkçe", source: catalog!("tr") },
     LangInfo { code: "th", name: "ไทย", source: catalog!("th") },
     LangInfo { code: "et", name: "Eesti", source: catalog!("et") },
+    LangInfo { code: "fi", name: "Suomi", source: catalog!("fi") },
 ];
 
 /// Match a locale to a registered UI language. An explicit script wins over the region.
@@ -195,7 +196,7 @@ mod tests {
         let mut catalogs = Vec::new();
         for lang in LANGUAGES
             .iter()
-            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et"))
+            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et" | "fi"))
         {
             let mut keys = std::collections::BTreeSet::new();
             for (i, line) in lang.source.lines().enumerate() {

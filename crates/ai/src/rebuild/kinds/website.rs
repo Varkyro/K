@@ -218,6 +218,8 @@ impl TargetKind for WebsiteKind {
             "网页",
             "網頁",
         ]) || says_site_in_estonian(cx)
+            // Not in a name: *Sovellus nimeltä Verkkosivu* is an app.
+            || cx.words.split_whitespace().take_while(|w| *w != "nimeltä").any(is_finnish_site_word)
         {
             Some(50)
         } else if matches!(cx.target, TargetRef::None) && stacks::get(cx.stack).is_some_and(|s| s.site) {

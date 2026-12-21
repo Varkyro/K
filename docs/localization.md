@@ -1,6 +1,6 @@
 # UI localisation
 
-The desktop app offers **Čeština** (`cs`), **Deutsch** (`de`), **Eesti** (`et`), **Español** (`es`), **Italiano** (`it`), **ქართული** (`ka`),
+The desktop app offers **Čeština** (`cs`), **Deutsch** (`de`), **Eesti** (`et`), **Español** (`es`), **Italiano** (`it`), **Suomi** (`fi`), **ქართული** (`ka`),
 **한국어** (`ko`), **Русский** (`ru`), **Tiếng Việt** (`vi`), **Português (Brasil)** (`pt-br`), **Türkçe** (`tr`), **ไทย** (`th`), **简体中文** (`zh-hans`) and **繁體中文** (`zh-hant`), alongside
 English, French and Japanese, in **Settings → General → Language**. The choice is saved in the
 existing `language` setting. **System** uses the operating system's preferred
@@ -37,6 +37,17 @@ The kind detection that reads a request also knows *mäng* for a game and *veebi
 both, the head of the main clause wins: a complement case (*mängust*, *veebilehega*) marks the
 source or topic, not the thing to build, so *Tee sellest mängust veebileht* is a website while
 *Loo mäng nimega Veebileht* is a game.
+
+## Finnish
+
+**Suomi** (`fi`) is selected by `fi` and `fi-FI`, and by the system language when it is Finnish.
+`crates/ui-egui/src/i18n/fi/` has the same keys as the other catalogs, written from the English
+source. It was drafted with an AI from the English source and not yet reviewed line by line by a
+native speaker; corrections are welcome. Product and technology names, tool ids and shortcuts keep
+their spelling. The glossary: *Puhdas huone* (Clean room), *Syvä* (Deep), *koontiversio* (build),
+*rakentaja* (builder), *uudelleenrakennus* (rebuild), *havainto* (finding), *todisteet* (evidence),
+*takaisinmallinnus* (reverse engineering), *aivot* (brain), *laajennus* (plugin), *resurssi* (asset)
+and *Asetukset* (Settings).
 
 ## Georgian
 

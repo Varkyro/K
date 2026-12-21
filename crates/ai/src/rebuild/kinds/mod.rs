@@ -60,6 +60,19 @@ fn is_site_word(w: &str) -> bool {
     (w.starts_with("veebileh") || w.starts_with("koduleh") || w.starts_with("veebisai")) && !w.starts_with("veebilehitseja")
 }
 
+/// Finnish website words: *verkkosivu*, *kotisivu*, *nettisivu* and *sivusto* with their inflected
+/// forms and compounds (*verkkosivusto*, *kotisivuille*).
+fn is_finnish_site_word(w: &str) -> bool {
+    w.starts_with("verkkosivu") || w.starts_with("kotisivu") || w.starts_with("nettisivu") || w.contains("sivusto")
+}
+
+/// A Finnish website word in a form that can name the thing to build (not *verkkosivulle*,
+/// *sivustosta* and other complement cases).
+fn is_finnish_site_head(w: &str) -> bool {
+    const FORMS: &[&str] = &["sivu", "sivut", "sivun", "sivua", "sivuja", "sivusto", "sivuston", "sivustoa", "sivustot", "sivustoja"];
+    is_finnish_site_word(w) && FORMS.iter().any(|f| w.ends_with(f))
+}
+
 /// Whether an Estonian word is in a case that marks a complement (source, means, place or topic)
 /// rather than the head of a noun phrase: elative (-st), comitative (-ga), adessive (-l),
 /// allative (-le), ablative (-lt), inessive (-s), illative (-sse), translative (-ks),

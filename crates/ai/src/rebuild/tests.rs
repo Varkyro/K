@@ -231,6 +231,51 @@ fn estonian_requests_keep_their_project_kind() {
 }
 
 #[test]
+fn finnish_requests_keep_their_project_kind() {
+    // The translated start-fresh suggestions.
+    assert_eq!(choose("Yksinkertainen matopeli", &TargetRef::None), ("game", "Unity"));
+    assert_eq!(choose("Verkkosivusto leipomolleni", &TargetRef::None), ("website", stacks::BUILDERS_CHOICE));
+    for request in [
+        "Tee peli",
+        "Sama peli, mutta tulostaululla",
+        "Haluan lautapelin",
+        "Haluan lautapelin lapsille",
+        "Haluan lautapelin ilman mainoksia",
+        "Haluan sovelluksen sijaan lautapelin",
+        "Haluan ohjelmoida lautapelin",
+        "Tee temppelipeli",
+        "Tee pelejä lapsille",
+        "Tee tästä peliksi",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "game", "{request}");
+    }
+    for request in ["Tee kotisivut", "Luo tämä sivusto uudelleen", "Nettisivu kahvilalle", "Luo:\nverkkosivu leipomolle"] {
+        assert_eq!(choose(request, &TargetRef::None).0, "website", "{request}");
+    }
+    // A game as a source, place or topic, or the verb "pelata", is not the build.
+    for request in [
+        "Sovellus pelien hallintaan",
+        "Sovellus, jolla pelataan musiikkia",
+        "Kappelin varauskalenteri",
+        "Sovellus pelin hallintaan",
+        "Sovellus pelin tilastoihin",
+        "Konsolisovellus pelin tuloksille",
+        "Raportti pelin tuloksista",
+        "Sovellus kaapelin pituuden laskemiseen",
+        "Temppelin varauskalenteri",
+        "Sovellus nimeltä Verkkosivu",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "app", "{request}");
+    }
+    for request in ["Tee tästä pelistä verkkosivusto", "Pelien verkkosivusto", "Verkkosivusto, jossa myydään pelejä"] {
+        assert_eq!(choose(request, &TargetRef::None).0, "website", "{request}");
+    }
+    for request in ["Tee tästä verkkosivustosta peli", "Matopeli verkkosivulleni", "Peli nimeltä Verkkosivu"] {
+        assert_eq!(choose(request, &TargetRef::None).0, "game", "{request}");
+    }
+}
+
+#[test]
 fn chinese_requests_keep_their_project_kind() {
     for request in ["一个简单的贪吃蛇游戏", "簡單的貪食蛇遊戲", "复刻它的玩法"] {
         assert_eq!(choose(request, &TargetRef::None), ("game", "Unity"), "{request}");
