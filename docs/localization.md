@@ -1,7 +1,7 @@
 # UI localisation
 
 The desktop app offers **Čeština** (`cs`), **Deutsch** (`de`), **Eesti** (`et`), **Español** (`es`), **Italiano** (`it`), **ქართული** (`ka`),
-**한국어** (`ko`), **Русский** (`ru`), **Tiếng Việt** (`vi`), **Português (Brasil)** (`pt-br`), **Türkçe** (`tr`), **ไทย** (`th`), **简体中文** (`zh-hans`) and **繁體中文** (`zh-hant`), alongside
+**한국어** (`ko`), **Русский** (`ru`), **Svenska** (`sv`), **Tiếng Việt** (`vi`), **Português (Brasil)** (`pt-br`), **Türkçe** (`tr`), **ไทย** (`th`), **简体中文** (`zh-hans`) and **繁體中文** (`zh-hant`), alongside
 English, French and Japanese, in **Settings → General → Language**. The choice is saved in the
 existing `language` setting. **System** uses the operating system's preferred
 supported language; if none matches, it uses English. An explicit choice takes
@@ -37,6 +37,18 @@ The kind detection that reads a request also knows *mäng* for a game and *veebi
 both, the head of the main clause wins: a complement case (*mängust*, *veebilehega*) marks the
 source or topic, not the thing to build, so *Tee sellest mängust veebileht* is a website while
 *Loo mäng nimega Veebileht* is a game.
+
+## Swedish
+
+**Svenska** (`sv`) uses the informal "du" and is selected by `sv`, `sv-SE` and `sv-FI`, and by the
+system language when it is Swedish. `crates/ui-egui/src/i18n/sv/` has the same keys as the other
+catalogs, written from the English source. It was drafted with AI assistance and reviewed against
+Swedish localization conventions; corrections from native speakers are welcome. Product and
+technology names, tool ids and shortcuts keep their spelling without Swedish genitive `-s`. The
+glossary: *Renrum* (Clean room), *Djup* / *djupläge* (Deep / Deep mode),
+*Undersök / Bygg / Kontrollera / Redo* (Study / Build / Check / Ready), *Bevis* (Evidence),
+*fynd* (finding), *projekt* (Project), *mål* (target), *verktyg* (tool), *arbetsbänk* (workbench),
+*byggare* (builder), *Inställningar* (Settings) and *återskapande* (rebuild).
 
 ## Georgian
 
@@ -94,7 +106,7 @@ Thai glyphs come from Noto Sans Thai in craft-fonts, which the script test in `t
 ## Scope and format
 
 The catalogs in `crates/ui-egui/src/i18n/` (one folder per language: `cs/`, `de/`, `es/`, `et/`,
-`it/`, `ka/`, `ko/`, `pt-br/`, `ru/`, `th/`, `tr/`, `vi/`, `zh-hans/` and `zh-hant/`) contain
+`it/`, `ka/`, `ko/`, `pt-br/`, `ru/`, `sv/`, `th/`, `tr/`, `vi/`, `zh-hans/` and `zh-hant/`) contain
 original translations under the repository's MIT OR Apache-2.0 licence. Each `.tsv` file in a
 folder has UTF-8 lines with two columns: `English source<TAB>translation`. Comments begin with
 `#`; `\n` represents a newline. `build.rs` joins a folder's files in name order, and the language
@@ -117,7 +129,7 @@ descriptions, logs and exported reports retain their original text. The CLI,
 MCP, tool IDs, stored project data and the separate browser viewer are unchanged.
 
 Keep placeholders such as `{name}` and `{n}` intact, along with command IDs,
-shortcuts, escapes and trailing `…`. Update every catalog (`cs`, `de`, `es`, `et`, `it`, `ka`, `ko`, `pt-br`, `ru`, `th`, `tr`, `vi`, `zh-hans`, `zh-hant`)
+shortcuts, escapes and trailing `…`. Update every catalog (`cs`, `de`, `es`, `et`, `it`, `ka`, `ko`, `pt-br`, `ru`, `sv`, `th`, `tr`, `vi`, `zh-hans`, `zh-hant`)
 when English source keys change; the tests require matching key sets. Common terms include 净室 / 淨室 (Clean room), 深度 (Deep),
 构建 / 建置 (Build), 证据 / 證據 (Evidence), and 项目 / 專案 (Project).
 The Korean catalog `ko/` uses 클린룸 (Clean room), 심층 (Deep), 분석 / 만들기 / 검사 / 완성
@@ -181,7 +193,7 @@ cargo run -p craft-anything-ui-egui --example snapshot -- --lang zh-hant --only 
 ```
 
 Chinese, Korean and Georgian glyphs use the existing craft-fonts fallback, which release and CI builds
-Spanish and Estonian are Latin script and need no extra glyphs. Chinese and Korean glyphs use the existing craft-fonts fallback, which release and CI builds
+Spanish, Estonian and Swedish are Latin script and need no extra glyphs. Chinese and Korean glyphs use the existing craft-fonts fallback, which release and CI builds
 Vietnamese needs craft-fonts too: the bundled Figtree and egui's default fonts lack the letters with
 stacked marks (ạ, ả, ấ, ế, ơ, ư, ữ…), so a build without craft-fonts shows them as boxes. With
 craft-fonts, Noto Sans CJK SC supplies those letters (a different face from the Figtree around them);

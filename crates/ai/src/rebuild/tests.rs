@@ -231,6 +231,68 @@ fn estonian_requests_keep_their_project_kind() {
 }
 
 #[test]
+fn swedish_requests_keep_their_project_kind() {
+    for request in [
+        "Ett enkelt Snake-spel",
+        "Till exempel: samma spel, med en poänglista",
+        "Gör en enklare version av det här spelet",
+        "Gör ett spel som spelas så här",
+        "Ett brädspel",
+        "Hej, skapa ett spel",
+        "Återskapa detta som ett spel",
+        "Återskapa detta som ett enkelt spel",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None), ("game", "Unity"), "{request}");
+    }
+    for request in [
+        "En webbplats för mitt bageri",
+        "Till exempel: återskapa den här webbplatsen",
+        "En hemsida för mitt bageri",
+        "Skapa:\nwebbplats för bageriet",
+        "Uppdatera webbplatsens startsida",
+        "Ändra hemsidans färger",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None), ("website", stacks::BUILDERS_CHOICE), "{request}");
+    }
+    // Boundary-aware matching keeps media players, verbs, spellcheckers, web apps and browsers as apps.
+    for request in [
+        "Samma app, men enklare",
+        "En musikspelare",
+        "En app som spelar musik",
+        "A spell checker",
+        "En webbapp i Rust",
+        "En enkel webbläsare",
+        "Create an app called Spel",
+        "Skapa en app, där man kan köpa spel",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "app", "{request}");
+    }
+    // A website whose topic or name mentions a game stays a website, and vice versa.
+    for request in [
+        "Skapa en webbplats där man kan köpa spel",
+        "Skapa en webbplats, där man kan köpa spel",
+        "En webbplats om spel",
+        "En webbplats till mitt spel",
+        "Spelets webbplats",
+        "Gör om det här spelet till en webbplats",
+        "Gör om spelet för min webbplats till en webbplats",
+        "Create a website called Spel",
+        "Skapa en webbplats som heter Spel",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "website", "{request}");
+    }
+    for request in [
+        "Ett spel om webbplatser",
+        "Webbplatsens spel",
+        "Gör om den här webbplatsen till ett spel",
+        "Gör om webbplatsen för mitt spel till ett spel",
+        "Gör ett spel som heter Webbplats",
+    ] {
+        assert_eq!(choose(request, &TargetRef::None).0, "game", "{request}");
+    }
+}
+
+#[test]
 fn chinese_requests_keep_their_project_kind() {
     for request in ["一个简单的贪吃蛇游戏", "簡單的貪食蛇遊戲", "复刻它的玩法"] {
         assert_eq!(choose(request, &TargetRef::None), ("game", "Unity"), "{request}");

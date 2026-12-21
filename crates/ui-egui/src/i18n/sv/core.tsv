@@ -1,0 +1,1547 @@
+# sv: original Swedish UI translations (informal "du"). Licensed MIT OR Apache-2.0.
+# UTF-8: English source<TAB>translation. Keep placeholders and escapes intact.
+Default (its own settings)	Standard (egna inställningar)
+OpenCode default	Standard i OpenCode
+Model default	Modellstandard
+Thinking depth	Tankedjup
+OpenCode model	Modell i OpenCode
+Remote program	Fjärrprogram
+Reload models	Läs in modeller igen
+Apply	Verkställ
+No chat models are visible in {agent}. Check its setup, then reload.	Inga chattmodeller syns i {agent}. Kontrollera konfigurationen och läs in igen.
+The saved model is no longer visible. Choose another model or the {agent} default.	Den sparade modellen syns inte längre. Välj en annan modell eller standard i {agent}.
+OpenCode has no visible chat models. Connect a provider in OpenCode, then reload.	OpenCode har inga synliga chattmodeller. Anslut en leverantör i OpenCode och läs in igen.
+The saved model is no longer visible. Choose another model or the OpenCode default.	Den sparade modellen syns inte längre. Välj en annan modell eller standard i OpenCode.
+The saved thinking depth is unavailable for this model. Choose its default or an offered depth.	Det sparade tankedjupet är inte tillgängligt för den här modellen. Välj standard eller ett erbjudet djup.
+List an agent's models	Lista modeller för en agent
+Choose an agent's model and thinking	Välj modell och tankedjup för en agent
+ GB	 GB
+ and {n} more	 och {n} till
+ {ascii}	 {ascii}
+ · ${c:.2}	 · ${c:.2}
+ · ssh {h}	 · ssh {h}
+(1 picture attached)	(1 bild bifogad)
+({n} pictures attached)	({n} bilder bifogade)
+, ${c:.4}	, ${c:.4}
+.NET application graph	.NET-programgraf
+.NET apps	.NET-appar
+.NET assembly overview	Översikt över .NET-assembly
+.NET native calls	Nativa .NET-anrop
+.NET types and methods	.NET-typer och -metoder
+/btw {}	/btw {}
+0x… or number	0x… eller tal
+A .NET program (C#, F# or VB)	Ett .NET-program (C#, F# eller VB)
+A DOS program	Ett DOS-program
+A Java program	Ett Java-program
+A Linux (or Unix) program	Ett Linux- (eller Unix-)program
+A Mac or iPhone program	Ett Mac- eller iPhone-program
+A SQLite database (how an app stores its data)	En SQLite-databas (så lagrar en app sina data)
+A WebAssembly module (code that runs in a browser)	En WebAssembly-modul (kod som körs i en webbläsare)
+A Windows program	Ett Windows-program
+A ZIP archive	Ett ZIP-arkiv
+A bundle of ready-made code that many programs share.	Ett paket med färdig kod som många program delar på.
+A coding agent such as Claude Code builds it, and an AI answers your questions in plain words. Change this any time in Settings → AI.	En kodagent som Claude Code bygger det, och en AI svarar på dina frågor med enkla ord. Ändra det när som helst under Inställningar → AI.
+A command's output shows here when it finishes.	Utdata från ett kommando visas här när det är klart.
+A copy to try something else from here.	En kopia för att prova något annat härifrån.
+A file of machine code that a computer can run directly, like an .exe or an app.	En fil med maskinkod som en dator kan köra direkt, som en .exe eller en app.
+A file that a computer can run as a program.	En fil som en dator kan köra som ett program.
+A file that links packed web code back to the original, readable source files.	En fil som kopplar packad webbkod tillbaka till de ursprungliga, läsbara källfilerna.
+A file we don't recognise yet	En fil vi inte känner igen ännu
+A first look at a file you're unsure about, without running it.	En första titt på en fil du är osäker på, utan att köra den.
+A folder	En mapp
+A folder has no bytes of its own	En mapp har inga egna byte
+A free reverse-engineering tool from the NSA. Deep mode uses it for extra detail; Clean room mode never does.	Ett kostnadsfritt verktyg för omvänd ingenjörskonst från NSA. Djupläge använder det för extra detaljer; renrumsläge gör det aldrig.
+A frozen copy (recommended)	En fryst kopia (rekommenderas)
+A frozen copy takes {size}. That's a lot of space: a light copy takes {light}.	En fryst kopia tar {size}. Det är mycket utrymme: en lätt kopia tar {light}.
+A frozen copy takes {size}; a light copy takes {light}.	En fryst kopia tar {size}; en lätt kopia tar {light}.
+A game	Ett spel
+A game's files	Ett spels filer
+A light copy	En lätt kopia
+A locked room for running a program so it can't touch the rest of your computer.	Ett låst rum där ett program kan köras utan att komma åt resten av datorn.
+A map of which functions call which other functions.	En karta över vilka funktioner som anropar vilka andra funktioner.
+A name the program's author gave to a function or variable that survived in the file.	Ett namn som programmets upphovsperson gav en funktion eller variabel och som finns kvar i filen.
+A named piece of a program that does one job, like "add two numbers" or "save the file".	En namngiven del av ett program som utför en uppgift, som "addera två tal" eller "spara filen".
+A number that says where something is in a program's memory, like a house number.	Ett tal som anger var något ligger i ett programs minne, som ett husnummer.
+A piece of text stored inside a program, like a message, a web address or a file name.	En textsnutt lagrad i ett program, som ett meddelande, en webbadress eller ett filnamn.
+A program, an app bundle, an APK, a JavaScript bundle, a folder… or drop it on the window.	Ett program, ett app-paket, en APK, ett JavaScript-paket, en mapp… eller släpp det på fönstret.
+A recording of network traffic	En inspelning av nätverkstrafik
+A region of a program as it sits in memory while running.	Ett område av ett program så som det ligger i minnet medan det körs.
+A region of a program file with one purpose: code, text, pictures, settings.	Ett område i en programfil med ett visst syfte: kod, text, bilder, inställningar.
+A rule of thumb. Usually right, sometimes wrong, so we label the result as a best guess.	En tumregel. Oftast rätt, ibland fel, så vi märker resultatet som bästa gissning.
+A saved, checkable record of something we found, with how sure we are and where we found it.	En sparad, kontrollerbar post över något vi hittat, med hur säkra vi är och var vi hittade det.
+A script or web page	Ett skript eller en webbsida
+A set of commands a program offers to other programs.	En uppsättning kommandon som ett program erbjuder andra program.
+A simple snake game	Ett enkelt Snake-spel
+A small download (under 200 MB). Free, no account needed.	En liten nedladdning (under 200 MB). Gratis, inget konto krävs.
+A small file that lists what an app is called, what it needs and what it's allowed to do.	En liten fil som anger vad en app heter, vad den behöver och vad den får göra.
+A smart contract (EVM bytecode)	Ett smart kontrakt (EVM-bytekod)
+A way of writing bytes as two-character codes (00 to FF). The rawest view of a file.	Ett sätt att skriva byte som tvåteckenskoder (00 till FF). Den mest råa vyn av en fil.
+A way to build desktop apps out of web pages. The app is basically a website with its own browser.	Ett sätt att bygga datorappar av webbsidor. Appen är i grunden en webbplats med egen webbläsare.
+A website	En webbplats
+A website for my bakery	En webbplats för mitt bageri
+AI	AI
+AI cost	AI-kostnad
+AI cost (estimate)	AI-kostnad (uppskattning)
+AI cost (part estimate)	AI-kostnad (delvis uppskattad)
+AI model file	AI-modellfil
+AI name	AI-namn
+AI use this session	AI-användning i den här sessionen
+API boundary	API-gräns
+API key	API-nyckel
+API key (stored in your system keychain)	API-nyckel (sparas i systemets nyckelring)
+API key, if it needs one	API-nyckel, om det behövs
+About 10 GB. Free for personal use with a Unity account.	Cirka 10 GB. Gratis för privat bruk med ett Unity-konto.
+About 60 GB, an Epic Games account, and Visual Studio's C++ tools.	Cirka 60 GB, ett Epic Games-konto och C++-verktygen för Visual Studio.
+Add	Lägg till
+Add Visual Studio's C++ tools	Lägg till C++-verktygen för Visual Studio
+Add a brain	Lägg till en AI-hjärna
+Add a fal.ai key	Lägg till en fal.ai-nyckel
+Add a folder…	Lägg till en mapp…
+Add a plugin	Lägg till ett tillägg
+Add an AI brain and I'll read this evidence for you, answer follow-up questions and point at the proof.	Lägg till en AI-hjärna så läser jag de här bevisen åt dig, svarar på följdfrågor och pekar ut bevisen.
+Add an AI by its address	Lägg till en AI via adress
+Add another	Lägg till en till
+Add it again, to choose another account's folder for it.	Lägg till den igen för att välja en mapp för ett annat konto.
+Add more info. The builder reads it at its next step.	Lägg till mer information. Byggaren läser det i sitt nästa steg.
+Add pictures	Lägg till bilder
+Add pictures of the original	Lägg till bilder på originalet
+Add pictures of the original (optional: screenshots help it look right)	Lägg till bilder på originalet (valfritt: skärmbilder hjälper det att se rätt ut)
+Add to a running build	Lägg till i ett pågående bygge
+Added	Tillagt
+Added {n} picture(s). The builder uses them from your next change.	Lade till {n} bild(er). Byggaren använder dem från din nästa ändring.
+Address to file offset	Adress till filoffset
+Adds its decompiler to Deep mode. Craft Anything can download and set it up for you.	Lägger till sin dekompilator i djupläge. Craft Anything kan ladda ner och konfigurera den åt dig.
+Advanced	Avancerat
+After installing one, look for it again.	Sök efter den igen efter installationen.
+Agent	Agent
+Allow generated assets	Tillåt genererade resurser
+Allow once	Tillåt en gång
+Allowed for this project	Tillåtet för det här projektet
+Allowed for this project.	Tillåtet för det här projektet.
+Allowed in	Tillåtet i
+Allowed once	Tillåtet en gång
+Allowed once.	Tillåtet en gång.
+Also list projects from	Lista även projekt från
+Always for this project	Alltid för det här projektet
+An Android app	En Android-app
+An Android app package: the file you install on a phone.	Ett Android-app-paket: filen du installerar på en telefon.
+An Apple settings file (plist)	En inställningsfil för Apple (plist)
+An app	En app
+An app or a file	En app eller en fil
+Analyse a JavaScript app	Analysera en JavaScript-app
+Analyse a page's JavaScript	Analysera JavaScript på en sida
+Android app code (DEX)	Kod för Android-app (DEX)
+Android app components	Komponenter i Android-app
+Android app package	Android-app-paket
+Android apps	Android-appar
+Android class	Android-klass
+Android method bytecode	Bytekod för Android-metod
+Android resources	Android-resurser
+Annotate function	Kommentera funktion
+Another build is working, so this one waits its turn.	Ett annat bygge arbetar, så det här väntar på sin tur.
+Answer a project's question	Besvara en projektfråga
+Answer any of them in a message below.	Besvara någon av dem i ett meddelande nedan.
+Answered by {name}	Besvarat av {name}
+Answers come from {brain}. To build, set up a coding agent in Settings → AI.	Svaren kommer från {brain}. För att bygga, konfigurera en kodagent under Inställningar → AI.
+App	App
+App details on device	Appinformation på enheten
+Apple apps	Apple-appar
+Apply model options	Verkställ modellalternativ
+Approve an agent action	Godkänn en agentåtgärd
+Apps and games: keep refining until they look this alike to your pictures. Off, the likeness is only reported.	Appar och spel: fortsätt förfina tills de ser så här lika ut som dina bilder. Av: likheten rapporteras bara.
+Architectures	Arkitekturer
+Archive	Arkiv
+Archives	Arkiv
+Ask a question	Ställ en fråga
+Ask about a build	Fråga om ett bygge
+Ask about the build	Fråga om bygget
+Ask about the build, e.g. "where are the latest files?" Nothing changes and no build starts.	Fråga om bygget, t.ex. "var ligger de senaste filerna?" Inget ändras och inget bygge startar.
+Ask about this game	Fråga om det här spelet
+Ask anything, e.g. "What does this program do?"	Fråga vad som helst, t.ex. "Vad gör det här programmet?"
+Ask before running anything	Fråga innan något körs
+Ask each time	Fråga varje gång
+Ask first	Fråga först
+Ask for a change	Be om en ändring
+Ask for a change, e.g. "bigger buttons" or "add a dark mode"	Be om en ändring, t.ex. "större knappar" eller "lägg till mörkt läge"
+Ask for a change, e.g. "make it faster" or "add a high-score table"	Be om en ändring, t.ex. "gör det snabbare" eller "lägg till en poänglista"
+Ask for a change, e.g. "make the header blue" or "add a contact form"	Be om en ändring, t.ex. "gör sidhuvudet blått" eller "lägg till ett kontaktformulär"
+Ask in your own words. Every answer shows how sure we are, and the proof.	Fråga med egna ord. Varje svar visar hur säkra vi är och bevisen.
+Ask me	Fråga mig
+Ask the agent about this	Fråga agenten om det här
+Ask the agent about this target. It cites evidence for every claim.	Fråga agenten om det här målet. Den anger bevis för varje påstående.
+Ask the agent…	Fråga agenten…
+Ask the person	Fråga användaren
+Ask: "How does the % key work?"	Fråga: "Hur fungerar %-tangenten?"
+Ask: "Is it safe to run?"	Fråga: "Är det säkert att köra?"
+Ask: "What does it send over the internet?"	Fråga: "Vad skickar det över internet?"
+Asking for its models…	Hämtar dess modeller…
+Asset catalog	Resurskatalog
+At most this many rounds of fixes after the first build.	Högst så här många åtgärdsrundor efter det första bygget.
+Attach pictures	Bifoga bilder
+Attach pictures (or drop or paste them here)	Bifoga bilder (eller släpp eller klistra in dem här)
+Auto mode	Autoläge
+Automatic	Automatiskt
+Automatic ({name})	Automatiskt ({name})
+Back	Tillbaka
+Best guess	Bästa gissning
+Best guess: a reasonable reading, but not proven.	Bästa gissning: en rimlig tolkning, men inte bevisad.
+Binary layout	Binärlayout
+Blocked	Blockerat
+Bookmark	Bokmärke
+Budget for a new project	Budget för ett nytt projekt
+Bug report	Felrapport
+Build	Bygg
+Build a rebuild ledger	Skapa ett återskapningsregister
+Build a stand-in backend	Bygg en ersättningsbackend
+Build with	Bygg med
+Build with this	Bygg med den här
+Build with {name}	Bygg med {name}
+Build with {name} instead	Bygg med {name} i stället
+Build without it	Bygg utan den
+Builder's questions:	Byggarens frågor:
+Building	Bygger
+Building needs a coding agent such as Claude Code, or an AI with an API key.	För att bygga krävs en kodagent som Claude Code, eller en AI med en API-nyckel.
+Builds	Byggen
+Builds and answers may use it again.	Byggen och svar kan använda den igen.
+Builds at once	Samtidiga byggen
+Builds keep going without stopping to ask you before an action. The builder still never deletes outside its project, changes system settings or publishes anything, and stays within each project's asset budget.	Byggen fortsätter utan att stanna och fråga dig före en åtgärd. Byggaren tar ändå aldrig bort filer utanför projektet, ändrar systeminställningar eller publicerar något, och håller sig inom varje projekts resursbudget.
+Builds use this one. Click to choose automatically again.	Byggen använder den här. Klicka för att välja automatiskt igen.
+Built by	Byggt av
+Built with	Byggt med
+Built with {stack}, as you asked, so no game engine is needed.	Byggt med {stack}, precis som du bad om, så ingen spelmotor behövs.
+Call graph	Anropsgraf
+Call path	Anropsväg
+Call the build done	Markera bygget som klart
+Called done. A new message carries on from here.	Markerat som klart. Ett nytt meddelande fortsätter härifrån.
+Cancel	Avbryt
+Cancel: don't use this folder	Avbryt: använd inte den här mappen
+Capture a website for rebuilding	Fånga en webbplats för återskapande
+Capture inventories	Innehåll i paketinspelning
+Capture menus, dialogs and tabs	Fånga menyer, dialogrutor och flikar
+Change	Ändra
+Change a setting	Ändra en inställning
+Change an AI's model	Byt modell för en AI
+Change how hard an AI thinks	Ändra hur djupt en AI tänker
+Change it	Ändra det
+Change…	Ändra…
+Check	Kontrollera
+Check .NET native calls	Kontrollera nativa .NET-anrop
+Check a rebuild claim	Kontrollera ett påstående om återskapande
+Check a scripted web session	Kontrollera en skriptad webbsession
+Check an answer	Kontrollera ett svar
+Check decompiled C#	Kontrollera dekompilerad C#
+Check my build	Kontrollera mitt bygge
+Check the JEB connection	Kontrollera anslutningen till JEB
+Check the asset keys	Kontrollera resursnycklarna
+Check the setup	Kontrollera konfigurationen
+Check {n}	Kontroll {n}
+Check {n}: about {s}% like the original	Kontroll {n}: cirka {s} % likt originalet
+Checked against Godot's official checksums before it's used.	Kontrolleras mot de officiella kontrollsummorna för Godot innan det används.
+Checking	Kontrollerar
+Choose a file	Välj en fil
+Choose a folder…	Välj en mapp…
+Choose a function, string or section to see it here.	Välj en funktion, sträng eller sektion för att visa den här.
+Choose an AI's job	Välj uppgift för en AI
+Choose the folder Ghidra is installed in.	Välj mappen där Ghidra är installerat.
+Choose what the builder's questions get	Välj hur byggarens frågor hanteras
+Choose what to recreate, say what you want, then press Start.	Välj vad du vill återskapa, säg vad du vill ha och tryck sedan på Starta.
+Choose…	Välj…
+Classes	Klasser
+Claude Code folder (CLAUDE_CONFIG_DIR)	Mapp för Claude Code (CLAUDE_CONFIG_DIR)
+Clean room	Renrum
+Clean room / Deep	Renrum / Djup
+Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Craft Anything has.	Renrum läser aldrig originalets kod, filer eller sidkälla. Djupläge läser dem med alla verktyg som Craft Anything har.
+Clean room never reads the original's code, files or page source: it works from what you can see. Deep reads them with every tool, and with Ghidra when it's installed. Every finding records which was used.	Renrum läser aldrig originalets kod, filer eller sidkälla: det arbetar utifrån det du kan se. Djup läser dem med alla verktyg, och med Ghidra när det är installerat. Varje fynd anger vilket som användes.
+Clean room on	Renrum på
+Clean room or Deep	Renrum eller djup
+Clean room: nothing inside the original is read. We work from what you can see: pictures, the page as a visitor sees it, and watching it run.	Renrum: inget inuti originalet läses. Vi arbetar utifrån det du kan se: bilder, sidan så som en besökare ser den och genom att titta när den körs.
+Clear finished	Rensa klara
+Close	Stäng
+Close a Frida session	Stäng en Frida-session
+Close a GDB session	Stäng en GDB-session
+Close a Rizin debug session	Stäng en felsökningssession i Rizin
+Close a pinned build	Stäng ett fäst bygge
+Close it	Stäng den
+Close it first.	Stäng den först.
+Close the website	Stäng webbplatsen
+Code reconstructed from a program that looks like the C language. Close to what the program does, but not its original source.	Kod som återskapats från ett program och liknar språket C. Nära vad programmet gör, men inte dess ursprungliga källkod.
+Code signature	Kodsignatur
+Coding agent app	Kodagentapp
+Command palette (Ctrl/⌘ K)	Kommandopalett (Ctrl/⌘ K)
+Commands:	Kommandon:
+Compare WebAssembly interfaces	Jämför WebAssembly-gränssnitt
+Compare module exports	Jämför modulexporter
+Compare two .NET builds	Jämför två .NET-byggen
+Compare two app versions	Jämför två appversioner
+Compare two artifacts	Jämför två artefakter
+Compare two evidence bundles	Jämför två bevispaket
+Compare two functions	Jämför två funktioner
+Compare two page captures	Jämför två sidinspelningar
+Compare two runs	Jämför två körningar
+Compare two screenshots	Jämför två skärmbilder
+Comparing and rebuilding	Jämförelse och återskapande
+Compiled Python file	Kompilerad Python-fil
+Connect	Anslut
+Connect agent apps	Anslut agentappar
+Connect to a browser	Anslut till en webbläsare
+Connect {name}	Anslut {name}
+Connected devices	Anslutna enheter
+Connected phone	Ansluten telefon
+Context window	Kontextfönster
+Continue	Fortsätt
+Contradicted	Motsagd
+Control-flow graph: a map of every path a function can take, like a flowchart.	Kontrollflödesgraf: en karta över alla vägar en funktion kan ta, som ett flödesschema.
+Copies share the files it saves beside itself.	Kopior delar de filer som sparas bredvid dem.
+Copy a file off the phone	Kopiera en fil från telefonen
+Copy a file to the phone	Kopiera en fil till telefonen
+Copy an app off the phone	Kopiera en app från telefonen
+Copy the command	Kopiera kommandot
+Copy the evidence id	Kopiera bevis-ID
+Couldn't add the pictures:	Det gick inte att lägga till bilderna:
+Couldn't answer:	Det gick inte att svara:
+Couldn't attach the pictures:	Det gick inte att bifoga bilderna:
+Couldn't look through that folder.	Det gick inte att gå igenom den mappen.
+Couldn't open it.	Det gick inte att öppna den.
+Couldn't open the folder.	Det gick inte att öppna mappen.
+Couldn't open {}: {}	Det gick inte att öppna {}: {}
+Couldn't save your settings.	Det gick inte att spara dina inställningar.
+Couldn't start a worker thread: {e}	Det gick inte att starta en arbetstråd: {e}
+Couldn't start it.	Det gick inte att starta den.
+Coverage unknown	Okänd täckning
+Craft Anything	Craft Anything
+Craft Anything can't build with {engine}, so Unity is the closest match.	Craft Anything kan inte bygga med {engine}, så Unity är närmaste alternativ.
+Craft Anything or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	Craft Anything eller datorn stängdes medan arbetet pågick. Allt hittills är sparat; Fortsätt tar vid där det slutade.
+Craft Anything reads its code and files with every tool it has. For your private use.	Craft Anything läser dess kod och filer med alla verktyg som finns. För ditt privata bruk.
+Craft Anything reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Craft Anything läser originalets kod, filer och sidkälla med alla verktyg som finns, och med Ghidra när det är installerat.
+Craft Anything report.md	Craft Anything-rapport.md
+Craft Anything's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	Register och kontroller från Craft Anything samt allt som byggts i app/ tas bort. Dina egna filer i mappen finns kvar som de är.
+Crash dump	Kraschdump
+Create the project	Skapa projektet
+Critical	Kritisk
+Cross-reference: a place in the program that uses or calls the thing you're looking at.	Korsreferens: en plats i programmet som använder eller anropar det du tittar på.
+Cross-references	Korsreferenser
+Cross-references: the places in the program that use or call the thing you're looking at.	Korsreferenser: platserna i programmet som använder eller anropar det du tittar på.
+Current document	Aktuellt dokument
+Cursor address	Marköradress
+Cursor function	Markörfunktion
+Custom	Anpassad
+Cutter command	Cutter-kommando
+DOS load image	DOS-laddningsavbildning
+Databases	Databaser
+Decide yourself	Bestäm själv
+Decode a radio recording	Avkoda en radioinspelning
+Decompile	Dekompilera
+Decompile Java with Vineflower	Dekompilera Java med Vineflower
+Decompile many	Dekompilera flera
+Decompile with JEB	Dekompilera med JEB
+Deep	Djup
+Deep mode now decompiles with Ghidra. The first look at a large program can take several minutes.	Djupläge dekompilerar nu med Ghidra. Den första analysen av ett stort program kan ta flera minuter.
+Deep mode on	Djupläge på
+Deep: we read its code, files and page source with every tool we have, and with Ghidra when it's installed. Click to switch.	Djup: vi läser kod, filer och sidkälla med alla verktyg vi har, och med Ghidra när det är installerat. Klicka för att växla.
+Default	Standard
+Delete a project	Ta bort ett projekt
+Delete it	Ta bort det
+Delete the project	Ta bort projektet
+Delete {name}?	Ta bort {name}?
+Deleted.	Borttaget.
+Deleted. Your own files are still in the folder.	Borttaget. Dina egna filer finns kvar i mappen.
+Delete…	Ta bort…
+Deliberately scrambled to make it hard to read, without changing what it does.	Avsiktligt förvrängt för att göra det svårt att läsa, utan att ändra vad det gör.
+Demangle Swift symbols	Avkoda Swift-symboler
+Details	Detaljer
+Details about the selected item appear here.	Detaljer om det markerade objektet visas här.
+Detect	Identifiera
+Device details	Enhetsdetaljer
+Device features	Enhetsfunktioner
+Device folder	Enhetsmapp
+Device log	Enhetslogg
+Disassemble sBPF code	Disassemblera sBPF-kod
+Disassembly	Disassemblering
+Disconnect agent apps	Koppla bort agentappar
+Dismiss	Avfärda
+Dispatch metadata	Dispatch-metadata
+Display info	Skärminformation
+Do you have permission?	Har du tillstånd?
+Does it talk to the internet?	Kommunicerar det med internet?
+Does it track me?	Spårar det mig?
+Don't allow	Tillåt inte
+Don't ask again (you can change this in Settings)	Fråga inte igen (du kan ändra det i Inställningar)
+Done	Klart
+Download	Ladda ner
+Download Godot {v}	Ladda ner Godot {v}
+Download Unity Hub	Ladda ner Unity Hub
+Download and use Ghidra	Ladda ner och använd Ghidra
+Download it from unity.com and install it.	Ladda ner det från unity.com och installera det.
+Download it from unrealengine.com and install it.	Ladda ner det från unrealengine.com och installera det.
+Download the Epic Games Launcher	Ladda ner Epic Games Launcher
+Downloads keep going in the background.	Nedladdningar fortsätter i bakgrunden.
+Drive an app's screen	Styr skärmen i en app
+Drop a calculator app (or any small program) on the window.	Släpp en kalkylatorapp (eller något annat litet program) på fönstret.
+Drop a file or app anywhere in this window.	Släpp en fil eller app var som helst i det här fönstret.
+Drop the file on the window. We only read it; nothing runs.	Släpp filen på fönstret. Vi läser den bara; inget körs.
+Drop to attach	Släpp för att bifoga
+Drop to open it	Släpp för att öppna
+Duplicate	Duplicera
+Duplicate a project	Duplicera ett projekt
+Duplicate the project	Duplicera projektet
+Each answer says how sure we are: Seen it, Worked it out or Best guess.	Varje svar visar hur säkra vi är: Sett det, Räknat ut det eller Bästa gissning.
+Edit a project file	Redigera en projektfil
+Edit them in place	Redigera dem på plats
+Effort:	Ansträngning:
+Electron and JavaScript	Electron och JavaScript
+Electron fuses	Electron-fuses
+Engines	Motorer
+Engines and settings	Motorer och inställningar
+Enter a full web address, like example.com or https://example.com/page.	Ange en fullständig webbadress, som example.com eller https://example.com/page.
+Enter to send · Shift+Enter for a new line	Enter för att skicka · Skift+Enter för ny rad
+Epic's own installer. It only opens if Epic's signature checks out.	Det egna installationsprogrammet från Epic. Det öppnas bara om signaturen från Epic stämmer.
+Essentials	Grundläggande
+Every build of this project.	Varje bygge i det här projektet.
+Every finding is saved here with how sure we are.	Varje fynd sparas här tillsammans med hur säkra vi är.
+Every tool as well: a workbench with functions, bytes, references and evidence.	Dessutom alla verktyg: en arbetsbänk med funktioner, byte, referenser och bevis.
+Everything found so far, as a Markdown file.	Allt som hittats hittills, som en Markdown-fil.
+Everything so far is kept. Continue picks up where it stopped.	Allt hittills är sparat. Fortsätt tar vid där det slutade.
+Evidence	Bevis
+Evidence ledger	Bevisregister
+Evidence so far	Bevis hittills
+Explain a function	Förklara en funktion
+Explain like I'm new	Förklara som för en nybörjare
+Export a report	Exportera en rapport
+Export a report (Markdown)	Exportera en rapport (Markdown)
+Export captured scripts	Exportera fångade skript
+Export evidence	Exportera bevis
+Export report	Exportera rapport
+Export the observed API as OpenAPI	Exportera det observerade API:et som OpenAPI
+Extended	Utökat
+Extract an archive	Packa upp ett arkiv
+Extract firmware	Extrahera fast programvara
+Extract with this	Extrahera med den här
+Extracts	Extraherar
+File formats	Filformat
+Files packed inside a file	Filer packade inuti en fil
+Filter	Filter
+Filter by name	Filtrera efter namn
+Filter the files	Filtrera filerna
+Filter…	Filtrera…
+Find Android classes	Hitta Android-klasser
+Find Java classes	Hitta Java-klasser
+Find a call path	Hitta en anropsväg
+Find a game's files	Hitta ett spels filer
+Find an app	Hitta en app
+Find in-page MCP tools	Hitta MCP-verktyg på sidan
+Find it automatically	Hitta automatiskt
+Find out how any software works, then craft your own.	Ta reda på hur vilken programvara som helst fungerar och bygg sedan din egen.
+Find the original source line	Hitta den ursprungliga källkodsraden
+Firmware regions	Områden i fast programvara
+Fold the sidebar	Fäll ihop sidopanelen
+Folders of projects, and projects started in a folder you picked. Removing one only takes it off the list.	Mappar med projekt och projekt som startats i en mapp du valt. Att ta bort en tar bara bort den från listan.
+Follow the installer that opened. Come back here when it's done.	Följ installationsprogrammet som öppnades. Kom tillbaka hit när det är klart.
+Follow the steps on rustup.rs, then come back here.	Följ stegen på rustup.rs och kom sedan tillbaka hit.
+For everything you make, like the switch in the title bar.	För allt du skapar, precis som reglaget i namnlisten.
+For example: a website for my bakery	Till exempel: en webbplats för mitt bageri
+For example: recreate this website	Till exempel: återskapa den här webbplatsen
+For example: the same app, but simpler	Till exempel: samma app, men enklare
+For example: the same game, with a high-score table	Till exempel: samma spel, med en poänglista
+Force-stop an app	Tvinga stopp av en app
+Forget the key	Glöm nyckeln
+Found on this computer	Hittad på den här datorn
+Found {} AI option(s) on this computer	Hittade {} AI-alternativ på den här datorn
+Frida devices	Frida-enheter
+Frida instrumentation	Frida-instrumentering
+Frida processes	Frida-processer
+Frida session status	Status för Frida-session
+From	Från
+Frozen copy	Fryst kopia
+Function address	Funktionsadress
+Function assembly	Funktionsassembler
+Function dossier	Funktionsöversikt
+Function info	Funktionsinformation
+Function instructions	Funktionsinstruktioner
+Function references	Funktionsreferenser
+Functions	Funktioner
+GDB command	GDB-kommando
+GDB session status	Status för GDB-session
+Game assets	Spelresurser
+Game engines	Spelmotorer
+Game files	Spelfiler
+General	Allmänt
+Generate a 3D model	Generera en 3D-modell
+Generate a picture	Generera en bild
+Generate custom pictures and models	Generera egna bilder och modeller
+Generated art (games)	Genererad grafik (spel)
+Generated assets	Genererade resurser
+Generated pictures and 3D models are made with fal.ai.	Genererade bilder och 3D-modeller skapas med fal.ai.
+Get Ghidra	Hämta Ghidra
+Get Ghidra for Deep mode	Hämta Ghidra för djupläge
+Get Unity Hub	Hämta Unity Hub
+Get a key at {name}	Skaffa en nyckel på {name}
+Get the Epic Games Launcher	Hämta Epic Games Launcher
+Get {name}	Hämta {name}
+Getting Ghidra	Hämtar Ghidra
+Getting Godot	Hämtar Godot
+Getting Unity Hub	Hämtar Unity Hub
+Getting the Epic Games Launcher	Hämtar Epic Games Launcher
+Ghidra	Ghidra
+Ghidra folder	Ghidra-mapp
+Ghidra is ready	Ghidra är redo
+Ghidra is ready. Deep mode uses it from now on.	Ghidra är redo. Djupläge använder det från och med nu.
+Ghidra isn't installed, so the built-in decompiler stands in. Get it in Settings → Engines.	Ghidra är inte installerat, så den inbyggda dekompilatorn hoppar in. Hämta det under Inställningar → Motorer.
+Ghidra isn't on this computer yet, so the built-in decompiler stands in.	Ghidra finns inte på den här datorn ännu, så den inbyggda dekompilatorn hoppar in.
+Ghidra will use half of this computer's memory (up to {gb} GB).	Ghidra använder hälften av datorns minne (upp till {gb} GB).
+Ghidra will use up to {gb} GB of memory.	Ghidra använder upp till {gb} GB minne.
+Ghidra, a free reverse-engineering tool from the NSA, gives Deep mode richer decompiled code and types.	Ghidra, ett kostnadsfritt verktyg för omvänd ingenjörskonst från NSA, ger djupläge mer detaljerad dekompilerad kod och fler typer.
+Go home	Gå hem
+Go program details	Detaljer om Go-program
+Go to address	Gå till adress
+Go to offset (0x…)	Gå till offset (0x…)
+Go to the project	Gå till projektet
+Good enough	Tillräckligt bra
+Got it	Uppfattat
+Graph	Graf
+Half of this computer's memory, up to {gb} GB.	Hälften av datorns minne, upp till {gb} GB.
+Here's a first look:	Här är en första titt:
+Here's what I found on that page:	Här är vad jag hittade på den sidan:
+Hex	Hex
+Hide pinned builds	Dölj fästa byggen
+Hide the answer	Dölj svaret
+Hide the console	Dölj konsolen
+High	Hög
+Home	Hem
+How alike a rebuild must look to the original before refining stops.	Hur likt ett återskapande måste se ut jämfört med originalet innan förfiningen slutar.
+How closely may Craft Anything look at it?	Hur noggrant får Craft Anything titta på det?
+How complete is the rebuild	Hur komplett är återskapandet
+How do I open an app?	Hur öppnar jag en app?
+How do the window and the page talk to each other?	Hur kommunicerar fönstret och sidan med varandra?
+How does the % key work?	Hur fungerar %-tangenten?
+How is this app built?	Hur är den här appen byggd?
+How is this app put together?	Hur är den här appen uppbyggd?
+How many projects may build at the same time. More wait their turn.	Hur många projekt som får byggas samtidigt. Fler får vänta på sin tur.
+How should the builder use them?	Hur ska byggaren använda dem?
+I have Ghidra	Jag har Ghidra
+I have permission	Jag har tillstånd
+I want to make things work together	Jag vill få saker att fungera ihop
+I'm checking whether it's safe	Jag kontrollerar om det är säkert
+I'm keeping old software alive	Jag håller gammal programvara vid liv
+I'm learning how things work	Jag lär mig hur saker fungerar
+I'm new to this	Jag är ny på det här
+ILSpy decompile	Dekompilera med ILSpy
+Ideas:	Idéer:
+Identify a Flutter build	Identifiera ett Flutter-bygge
+Import a source folder	Importera en källmapp
+Import evidence	Importera bevis
+Imports / Exports	Importer / Exporter
+In Deep mode this one takes a game's own files out after the study. Click to stop.	I djupläge tar den här ut ett spels egna filer efter undersökningen. Klicka för att stoppa.
+In Unity Hub: sign in (or make a free account) and accept the free Personal licence. Then open Installs, press Install Editor and choose the recommended version. About 10 GB.	I Unity Hub: logga in (eller skapa ett gratiskonto) och godkänn den kostnadsfria Personal-licensen. Öppna sedan Installs, tryck på Install Editor och välj den rekommenderade versionen. Cirka 10 GB.
+In the launcher: sign in, open Unreal Engine, then Library, and press + next to Engine Versions to install one. About 60 GB.	I startprogrammet: logga in, öppna Unreal Engine, sedan Library och tryck på + bredvid Engine Versions för att installera en version. Cirka 60 GB.
+In use	Används
+Inside	Inuti
+Inspect a Dart AOT snapshot	Inspektera en Dart AOT-snapshot
+Inspect a network recording	Inspektera en nätverksinspelning
+Inspect a web page	Inspektera en webbsida
+Inspect an Electron page	Inspektera en Electron-sida
+Inspect data	Inspektera data
+Inspect instruction	Inspektera instruktion
+Inspector	Inspektor
+Install Rust	Installera Rust
+Install Unity Hub	Installera Unity Hub
+Install Visual Studio Community (free) and tick "Game development with C++".	Installera Visual Studio Community (gratis) och kryssa i "Game development with C++".
+Install Xcode	Installera Xcode
+Install an app	Installera en app
+Install an engine	Installera en motor
+Install the launcher	Installera startprogrammet
+Installed	Installerat
+Installed apps	Installerade appar
+Inter-process communication: how two parts of an app (or two apps) send messages to each other.	Interprocesskommunikation: hur två delar av en app (eller två appar) skickar meddelanden till varandra.
+Interface Builder documents	Interface Builder-dokument
+Interrupted	Avbrutet
+Inventory an archive or app bundle	Inventera ett arkiv eller app-paket
+Investigating	Undersöker
+Investigation so far	Undersökning hittills
+Is Apktool available?	Är Apktool tillgängligt?
+Is adb available?	Är adb tillgängligt?
+Is an asset key set up?	Är en resursnyckel konfigurerad?
+Is anything in here a program?	Är något här inne ett program?
+Is anything sensitive saved in plain text?	Är något känsligt sparat i klartext?
+Is it safe to look inside programs?	Är det säkert att titta inuti program?
+Is it safe to run?	Är det säkert att köra?
+Is there any readable text inside?	Finns det någon läsbar text inuti?
+Is this file safe to open?	Är den här filen säker att öppna?
+It closed straight away.	Det stängdes direkt.
+It closed straight away. It said:	Det stängdes direkt. Det skrev:
+It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	Det finns inte på den här datorn ännu. Craft Anything kan ladda ner Ghidra {version} och den Java-körtid som behövs (cirka {mb} MB), kontrollera båda mot utgivarnas kontrollsummor och konfigurera dem i en egen mapp. Inget annat på datorn ändras.
+It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	Det finns inte på den här datorn ännu. Installera Ghidra {version} från utgåvesidan för Ghidra och välj sedan dess mapp.
+It's already open.	Den är redan öppen.
+It's already open. Right-click it to open another copy.	Den är redan öppen. Högerklicka på den för att öppna en till kopia.
+It's done	Det är klart
+It's mine, or I'm allowed to look	Det är mitt, eller så får jag titta
+Its copy is deleted, with anything it saved there. The project itself stays as it is.	Kopian tas bort, tillsammans med allt den sparat där. Själva projektet finns kvar som det är.
+Its folder is deleted with everything in it: what was built, the checks and the conversation.	Mappen tas bort med allt i den: det som byggts, kontrollerna och konversationen.
+Its own code	Dess egen kod
+Its own sign-in, settings and conversations: another folder is another account. Empty: its usual folder.	Egen inloggning, inställningar och konversationer: en annan mapp är ett annat konto. Tomt: den vanliga mappen.
+Java archive overview	Översikt över Java-arkiv
+Java class	Java-klass
+Java method bytecode and pseudo-Java	Bytekod för Java-metod och pseudo-Java
+Java program code (one class)	Java-programkod (en klass)
+Java programs	Java-program
+Java runtime	Java-körtid
+Jobs	Jobb
+Jobs ({n_jobs})	Jobb ({n_jobs})
+Jobs ({n})	Jobb ({n})
+Just a question: nothing was changed. Answered by	Bara en fråga: inget ändrades. Besvarat av
+Just ask	Bara fråga
+Just look inside	Bara titta inuti
+Work on my project	Arbeta på mitt projekt
+Work on a project you already have	Arbeta på ett projekt du redan har
+Pick its folder, say what you want, then press Start.	Välj dess mapp, säg vad du vill ha och tryck sedan på Starta.
+Where is your project?	Var ligger ditt projekt?
+Choose your project's folder…	Välj projektets mapp…
+For example: add a dark mode	Till exempel: lägg till mörkt läge
+Pick your project's folder first.	Välj projektets mapp först.
+Pick your project's folder	Välj projektets mapp
+That folder is empty. Pick the folder your project's files are in.	Den mappen är tom. Välj mappen där ditt projekts filer ligger.
+Keep going without asking	Fortsätt utan att fråga
+Keep it	Behåll
+Keep it in the sidebar to open any time, whatever later builds change.	Behåll det i sidopanelen för att öppna när som helst, oavsett vad senare byggen ändrar.
+Keep the build as it is and stop offering to carry on.	Behåll bygget som det är och sluta erbjuda att fortsätta.
+Keep this version in the sidebar to open any time.	Behåll den här versionen i sidopanelen för att öppna när som helst.
+Keeps this version exactly as it is now. Later builds can't change or break it, and anything it saves stays with the copy.	Behåller den här versionen exakt som den är nu. Senare byggen kan inte ändra eller förstöra den, och allt den sparar stannar i kopian.
+Key saved	Nyckel sparad
+Keyed archive	Keyed archive
+Kind	Typ
+Language	Språk
+Last: {what}	Senast: {what}
+Launch an app	Starta en app
+Leave a few GB for the rest of your computer.	Lämna några GB åt resten av datorn.
+Leave a path empty to use the managed install. We never need environment variables.	Lämna en sökväg tom för att använda den hanterade installationen. Vi behöver aldrig miljövariabler.
+Leave empty to use the one Craft Anything sets up.	Lämna tomt för att använda den som Craft Anything konfigurerar.
+Let a project generate assets	Låt ett projekt generera resurser
+Let's go	Nu kör vi
+Lets the builder make realistic 3D models and textures for games, {model} a model, with a {budget} budget per project.	Låter byggaren skapa realistiska 3D-modeller och texturer för spel, {model} per modell, med en budget på {budget} per projekt.
+Library resolution	Biblioteksupplösning
+Light copy: shares big files with the project	Lätt kopia: delar stora filer med projektet
+Likeness	Likhet
+Line up code and behaviour	Stäm av kod mot beteende
+Line up source with the bundle	Stäm av källkod mot paketet
+List Electron pages	Lista Electron-sidor
+List JEB units	Lista JEB-enheter
+List JS runtime targets	Lista JS-körtidsmål
+List a Unity assets file	Lista en Unity-resursfil
+List a Unity bundle	Lista en Unity-bundle
+List a game's archives	Lista ett spels arkiv
+List a node's event listeners	Lista händelselyssnare för en nod
+List an AI's models	Lista modeller för en AI
+List an Unreal IoStore container	Lista en Unreal IoStore-container
+List an Unreal pak	Lista en Unreal pak-fil
+List bookmarks	Lista bokmärken
+List browser pages	Lista webbläsarsidor
+List documents	Lista dokument
+List engines	Lista motorer
+List functions	Lista funktioner
+List names	Lista namn
+List open targets	Lista öppna mål
+List pinned builds	Lista fästa byggen
+List plugins	Lista tillägg
+List project files	Lista projektfiler
+List projects	Lista projekt
+List questions about a build	Lista frågor om ett bygge
+List radio decoders	Lista radioavkodare
+List segments	Lista segment
+List shared Cutter sessions	Lista delade Cutter-sessioner
+List strings	Lista strängar
+Live: the project's latest build	Live: projektets senaste bygge
+Load a picture	Läs in en bild
+Load a screenshot	Läs in en skärmbild
+Load model options	Läs in modellalternativ
+Loading…	Laddar…
+Log	Logg
+Look again	Sök igen
+Look at a game	Titta på ett spel
+Look at a website	Titta på en webbplats
+Look at the game	Titta på spelet
+Look for AI on this computer	Sök efter AI på den här datorn
+Look for game engines	Sök efter spelmotorer
+Look for projects again	Sök efter projekt igen
+Looked at everything	Tittade på allt
+Looked at part of it	Tittade på en del av det
+Looked at {a} of {b}	Tittade på {a} av {b}
+Looking for AI on this computer…	Söker efter AI på den här datorn…
+Looking for game engines on this computer…	Söker efter spelmotorer på den här datorn…
+Looking for the game's files…	Söker efter spelets filer…
+Looking inside needs Deep mode	Att titta inuti kräver djupläge
+Looking inside software you own or are allowed to examine is normal and often protected (learning, compatibility, security). Saying why helps you keep to it; it stays on this computer.	Att titta inuti programvara du äger eller har tillstånd att undersöka är normalt och ofta skyddat (lärande, kompatibilitet, säkerhet). Att ange varför hjälper dig hålla dig till det; det stannar på den här datorn.
+Looking on this computer…	Söker på den här datorn…
+Low	Låg
+Mach-O structure	Mach-O-struktur
+Made a copy: {name}	Skapade en kopia: {name}
+Made with fal.ai and paid from your account: {model} a 3D model, {picture} a picture. Off, the game is built without them.	Skapas med fal.ai och betalas från ditt konto: {model} per 3D-modell, {picture} per bild. Av: spelet byggs utan dem.
+Made with {engine}	Skapat med {engine}
+Made without looking inside the original.	Skapat utan att titta inuti originalet.
+Make a game that plays like this	Gör ett spel som spelas så här
+Make a simpler version of this game	Gör en enklare version av det här spelet
+Make my own version	Skapa min egen version
+Make my own version of this app	Skapa min egen version av den här appen
+Making my own thing talk to something else.	Få min egen lösning att kommunicera med något annat.
+Many source files packed into one big file so an app or web page loads faster.	Många källfiler packade i en stor fil så att en app eller webbsida laddar snabbare.
+Map a HarmonyOS app	Kartlägg en HarmonyOS-app
+Map a page's module graph	Kartlägg en sidas modulgraf
+Map an Android app	Kartlägg en Android-app
+Map an Apple app	Kartlägg en Apple-app
+Markdown	Markdown
+Match functions between two builds	Matcha funktioner mellan två byggen
+Match my pictures	Matcha mina bilder
+Match static code to what ran	Matcha statisk kod mot det som kördes
+Maximise	Maximera
+May I run "{title}"?	Får jag köra "{title}"?
+May I {action}?	Får jag {action}?
+Measure which code ran	Mät vilken kod som kördes
+Medium	Medel
+Memory for Ghidra	Minne för Ghidra
+Minimise	Minimera
+Mode	Läge
+Text bigger or smaller: Ctrl/⌘ + and Ctrl/⌘ −. Ctrl/⌘ 0 resets it.	Större eller mindre text: Ctrl/⌘ + och Ctrl/⌘ −. Ctrl/⌘ 0 återställer.
+Model	Modell
+Model options	Modellalternativ
+Model: {model}	Modell: {model}
+Modules	Moduler
+More detail	Mer detaljer
+More makes a big program's first look faster.	Mer gör den första analysen av ett stort program snabbare.
+More memory makes Ghidra's first look at a big program faster; leave some for the rest of the computer. Used from the next time Ghidra starts.	Mer minne gör den första analysen i Ghidra av ett stort program snabbare; lämna lite kvar åt resten av datorn. Börjar gälla nästa gång Ghidra startar.
+Name (optional)	Namn (valfritt)
+Name an address	Namnge en adress
+Name at address	Namn vid adress
+Name many addresses	Namnge flera adresser
+Names the program's author gave to functions or variables that survived in the file.	Namn som programmets upphovsperson gav funktioner eller variabler och som finns kvar i filen.
+Needs a fal.ai key. Until then the game is built without them.	Kräver en fal.ai-nyckel. Tills dess byggs spelet utan dem.
+Needs you	Behöver dig
+Network	Nätverk
+New	Nytt
+New project	Nytt projekt
+New projects go in	Nya projekt sparas i
+Next address	Nästa adress
+No AI (built-in engines only)	Ingen AI (bara inbyggda motorer)
+No AI brain is set up, so answers come straight from the built-in engines. Add one any time for plain-words explanations.	Ingen AI-hjärna är konfigurerad, så svaren kommer direkt från de inbyggda motorerna. Lägg till en när som helst för förklaringar med enkla ord.
+No AI for now	Ingen AI just nu
+No AI is set up yet. The built-in engines still work; an AI adds plain-words answers.	Ingen AI är konfigurerad ännu. De inbyggda motorerna fungerar ändå; en AI ger svar med enkla ord.
+No Unreal or Unity archives were found. Pick the folder the game is installed in.	Inga Unreal- eller Unity-arkiv hittades. Välj mappen där spelet är installerat.
+No coding agent was found on this computer yet.	Ingen kodagent hittades på den här datorn ännu.
+No evidence yet	Inga bevis ännu
+No game files here	Inga spelfiler här
+No jobs yet. Long tasks show their progress here, and you can cancel them.	Inga jobb ännu. Långa uppgifter visar sitt förlopp här, och du kan avbryta dem.
+No matches	Inga träffar
+No open questions	Inga öppna frågor
+No plugins yet.	Inga tillägg ännu.
+No result yet	Inget resultat ännu
+No targets	Inga mål
+No tool named {tool}	Inget verktyg heter {tool}
+None	Ingen
+None yet. Screenshots help it look right.	Inga ännu. Skärmbilder hjälper det att se rätt ut.
+Not allowed	Inte tillåtet
+Not allowed.	Inte tillåtet.
+Not available yet	Inte tillgängligt ännu
+Not compared yet: {what}	Inte jämfört ännu: {what}
+Not installed	Inte installerat
+Not now	Inte nu
+Nothing allowed yet.	Inget tillåtet ännu.
+Nothing found	Inget hittades
+Nothing inside it is read.	Inget inuti det läses.
+Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.	Inget inuti det läses; Craft Anything arbetar utifrån det du kan se. Din version får egen grafik.
+Nothing inside the original is read: not its code, files or page source. Craft Anything works from what you can see: pictures, the page as a visitor sees it, and watching it run.	Inget inuti originalet läses: varken kod, filer eller sidkälla. Craft Anything arbetar utifrån det du kan se: bilder, sidan så som en besökare ser den och genom att titta när den körs.
+Nothing made yet. What you make shows up here.	Inget skapat ännu. Det du skapar visas här.
+Nothing matches the filter.	Inget matchar filtret.
+Nothing matches.	Inget matchar.
+Nothing new for {time}. Long steps can be quiet; if it stays like this, press Pause.	Inget nytt på {time}. Långa steg kan vara tysta; om det fortsätter så, tryck på Pausa.
+Nothing open	Inget öppet
+Nothing open yet	Inget öppet ännu
+Nothing selected	Inget markerat
+Nothing to show	Inget att visa
+Nothing uses it until it's on again; it keeps its key.	Inget använder den förrän den slås på igen; den behåller sin nyckel.
+Start fresh	Från grunden
+Now	Nu
+Now: {what} ({time})	Nu: {what} ({time})
+Objective-C classes	Objective-C-klasser
+Objective-C protocols	Objective-C-protokoll
+Observe a JS runtime	Observera en JS-körtid
+Of this, {cost} was charged to an API key.	Av detta debiterades {cost} på en API-nyckel.
+Off	Av
+Ollama or LM Studio on another computer, or any service that speaks the OpenAI API.	Ollama eller LM Studio på en annan dator, eller valfri tjänst som stöder OpenAI-API:et.
+On	På
+One line, in plain words. It stays on this computer and is never sent anywhere.	En rad med enkla ord. Den stannar på den här datorn och skickas aldrig någonstans.
+One-shot instrumentation	Engångsinstrumentering
+Only for Ghidra. Empty = managed.	Bara för Ghidra. Tomt = hanterad.
+Only its name changes; its folder stays where it is.	Bara namnet ändras; mappen ligger kvar där den är.
+Only take pictures out of games you made, or whose owner allows it. A game's art is usually protected by copyright and by the game's licence.	Ta bara ut bilder ur spel som du gjort själv eller vars ägare tillåter det. Ett spels grafik skyddas normalt av upphovsrätt och spelets licens.
+Only the pin goes; the project and its app stay as they are.	Bara fästet tas bort; projektet och dess app finns kvar som de är.
+Open	Öppna
+Open "Show me the proof" to see the exact code we found, and how sure we are.	Öppna "Visa bevisen" för att se exakt vilken kod vi hittade och hur säkra vi är.
+Open Ghidra's release page	Öppna utgåvesidan för Ghidra
+Open Unity Hub	Öppna Unity Hub
+Open a calculator app and find the code behind one button.	Öppna en kalkylatorapp och hitta koden bakom en knapp.
+Open a file in JEB	Öppna en fil i JEB
+Open a file or drop one here.	Öppna en fil eller släpp en här.
+Open a file…	Öppna en fil…
+Open a folder or app bundle	Öppna en mapp eller ett app-paket
+Open a folder or app bundle…	Öppna en mapp eller ett app-paket…
+Open a folder…	Öppna en mapp…
+Open a pinned build	Öppna ett fäst bygge
+Open a project's folder	Öppna ett projekts mapp
+Open a website	Öppna en webbplats
+Open an app or file	Öppna en app eller fil
+Open an engine's app	Öppna en motors app
+Open another copy	Öppna en till kopia
+Open another target	Öppna ett annat mål
+Open files, folders or apps; you can have several open at once.	Öppna filer, mappar eller appar; du kan ha flera öppna samtidigt.
+Open folder	Öppna mapp
+Open in the workbench	Öppna i arbetsbänken
+Open it	Öppna den
+Open log	Öppna logg
+Open one of the files inside it to see its bytes.	Öppna en av filerna inuti den för att se dess byte.
+Open questions	Öppna frågor
+Open something	Öppna något
+Open something first: drop a file or app here, or choose "Just look inside" on New project. Then I can look inside it.	Öppna något först: släpp en fil eller app här, eller välj "Bara titta inuti" under Nytt projekt. Sedan kan jag titta inuti det.
+Open something to start	Öppna något för att börja
+Open the Epic Games Launcher	Öppna Epic Games Launcher
+Open the app	Öppna appen
+Open the app you're curious about.	Öppna appen du är nyfiken på.
+Open the download page	Öppna nedladdningssidan
+Open the folder	Öppna mappen
+Open the installer app	Öppna installationsprogrammet
+Open the website	Öppna webbplatsen
+Open {name}	Öppna {name}
+Opened {name}	Öppnade {name}
+Opened {name}. Taking a first look…	Öppnade {name}. Tar en första titt…
+Opened {}	Öppnade {}
+Opening {name}…	Öppnar {name}…
+Open…	Öppna…
+Or type your answer…	Eller skriv ditt svar…
+Original	Original
+Other pages of a website studied and compared besides the one you gave.	Andra sidor på en webbplats som undersöktes och jämfördes utöver den du angav.
+Overview	Översikt
+Packet capture overview	Översikt över paketinspelning
+Packet fields	Paketfält
+Page through evidence	Bläddra bland bevis
+Part of the app got stuck, so it was stopped and the rest carried on. Your work is kept.	En del av appen fastnade, så den stoppades och resten fortsatte. Ditt arbete är sparat.
+Part of the app is stuck. Restarting clears it, and your work is kept.	En del av appen har fastnat. En omstart löser det, och ditt arbete är sparat.
+Part of this screen hit a bug and was skipped. Your work is safe.	En del av den här skärmen råkade ut för ett fel och hoppades över. Ditt arbete är säkert.
+Paste pictures	Klistra in bilder
+Paste your API key (kept in your system keychain)	Klistra in din API-nyckel (sparas i systemets nyckelring)
+Paste your {name} key	Klistra in din {name}-nyckel
+Path	Sökväg
+Pause	Pausa
+Pausing…	Pausar…
+Pause the build first, then delete the project.	Pausa bygget först och ta sedan bort projektet.
+Pause the build first.	Pausa bygget först.
+Paused	Pausat
+Paused.	Pausat.
+Pick a folder with projects in it	Välj en mapp med projekt i
+Pick a game's folder	Välj ett spels mapp
+Pick another folder…	Välj en annan mapp…
+Pick another game	Välj ett annat spel
+Pick something on the left	Välj något till vänster
+Pick the app or game folder	Välj mappen för appen eller spelet
+Pick the app, game or file to rebuild	Välj app, spel eller fil att återskapa
+Pick the folder for this project	Välj mappen för det här projektet
+Pick the game's folder	Välj spelets mapp
+Picture a program's window	Ta en bild av ett programs fönster
+Picture model	Bildmodell
+Pictures	Bilder
+Pictures can't be saved from IoStore containers yet; you can see what's inside.	Bilder kan inte sparas från IoStore-containrar ännu; du kan se vad som finns inuti.
+Pictures of the original	Bilder på originalet
+Pieces of text stored inside a program, like messages, web addresses or file names.	Textsnuttar lagrade i ett program, som meddelanden, webbadresser eller filnamn.
+Pin a build	Fäst ett bygge
+Pin a project's build	Fäst ett projekts bygge
+Pin it	Fäst
+Pin name	Fästets namn
+Pin removed.	Fästet togs bort.
+Pin this build	Fäst det här bygget
+Pinned	Fästa
+Pinned builds	Fästa byggen
+Pinned: {name}. Open it from the sidebar any time.	Fäst: {name}. Öppna det från sidopanelen när som helst.
+Plain words, big buttons, and I'll explain everything.	Enkla ord, stora knappar och jag förklarar allt.
+Plain words, short sentences, and every technical word explained.	Enkla ord, korta meningar och varje fackord förklarat.
+Plan	Plan
+Plan connecting agent apps	Planera anslutning av agentappar
+Play a project's result	Kör ett projekts resultat
+Play the game	Spela spelet
+Plugin added. Read its tools to start using them.	Tillägg tillagt. Läs in dess verktyg för att börja använda dem.
+Plugin arguments	Tilläggsargument
+Plugin command or address	Kommando eller adress för tillägg
+Plugin id	Tilläggs-ID
+Plugin removed.	Tillägget togs bort.
+Plugins	Tillägg
+Plugins add tools Craft Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	Tillägg lägger till verktyg som Craft Anything erbjuder som sina egna: MCP-servrar (ett kommando eller en adress; läs in deras verktyg efter att de lagts till) eller WebAssembly-komponenter (en .wasm-fil som varken kommer åt dina filer eller nätverket).
+Plugins added here always ask before each call.	Tillägg som läggs till här frågar alltid före varje anrop.
+Plugins read. Their new tools are offered from the next start.	Tillägg inlästa. Deras nya verktyg erbjuds från nästa start.
+Preserving software that's no longer supported.	Bevara programvara som inte längre har stöd.
+Preview a project's website	Förhandsgranska ett projekts webbplats
+Preview the website	Förhandsgranska webbplatsen
+Previous address	Föregående adress
+Program: found automatically	Program: hittades automatiskt
+Program: {path}	Program: {path}
+Programs (native code)	Program (nativ kod)
+Progress	Framsteg
+Project details	Projektdetaljer
+Project name	Projektnamn
+Projects	Projekt
+Projects and builds	Projekt och byggen
+Property list	Egenskapslista
+Pseudo-C	Pseudo-C
+Purpose	Syfte
+Raise the asset budget	Höj resursbudgeten
+Raise the budget by {amount}	Höj budgeten med {amount}
+Raw machine code	Rå maskinkod
+Read AI settings	Läs AI-inställningar
+Read a Unity game's IL2CPP metadata	Läs IL2CPP-metadata i ett Unity-spel
+Read a game's files	Läs ett spels filer
+Read a project file	Läs en projektfil
+Read a setting	Läs en inställning
+Read a text file	Läs en textfil
+Read an app's screen	Läs av skärmen i en app
+Read bytes	Läs byte
+Read comment	Läs kommentar
+Read inline comment	Läs radkommentar
+Read its tools	Läs in dess verktyg
+Read pinned builds	Läs fästa byggen
+Read projects	Läs projekt
+Read the journal	Läs journalen
+Read the plugin's tools	Läs in tilläggets verktyg
+Read the project	Läs projektet
+Reading what's inside…	Läser vad som finns inuti…
+Ready	Redo
+Ready: {what} is on this computer.	Redo: {what} finns på den här datorn.
+Reasoning	Resonemang
+Rebuild status	Återskapningsstatus
+Record a finding	Registrera ett fynd
+Record a hypothesis	Registrera en hypotes
+Record an open question	Registrera en öppen fråga
+Recover readable sources	Återställ läsbar källkod
+Recreate it with darker colours	Återskapa den med mörkare färger
+Recreate just its main feature	Återskapa bara dess huvudfunktion
+Recreate this website	Återskapa den här webbplatsen
+Recreated games are built with the original's own engine when it's here (Unity, Unreal or Godot), else Unity, and Rust as the last resort.	Återskapade spel byggs med originalets egen motor när den finns här (Unity, Unreal eller Godot), annars Unity och i sista hand Rust.
+References to a name	Referenser till ett namn
+Refining rounds	Förfiningsrundor
+Refresh plugins	Uppdatera tillägg
+Regions of a program file, each with one purpose: code, text, pictures, settings.	Områden i en programfil, vart och ett med sitt syfte: kod, text, bilder, inställningar.
+Reload	Läs in igen
+Remember permission	Kom ihåg tillstånd
+Remove	Ta bort
+Remove a pin	Ta bort ett fäste
+Remove a pinned build	Ta bort ett fäst bygge
+Remove a plugin	Ta bort ett tillägg
+Remove an AI	Ta bort en AI
+Remove an app	Ta bort en app
+Remove an asset key	Ta bort en resursnyckel
+Remove bookmark	Ta bort bokmärke
+Remove it	Ta bort den
+Remove it and its key	Ta bort den och dess nyckel
+Remove {name}	Ta bort {name}
+Remove {name}?	Ta bort {name}?
+Remove…	Ta bort…
+Rename	Byt namn
+Rename a pinned build	Byt namn på ett fäst bygge
+Rename a project	Byt namn på ett projekt
+Rename the pin	Byt namn på fästet
+Rename the project	Byt namn på projektet
+Rename…	Byt namn…
+Reset	Återställ
+Resolve a call	Lös ett anrop
+Resolved	Löst
+Resources	Resurser
+Restart	Starta om
+Restore	Återställ
+Result	Resultat
+Resume a Frida session	Återuppta en Frida-session
+Rizin command	Rizin-kommando
+Rizin debug command	Felsökningskommando i Rizin
+Rizin debug session status	Status för felsökningssession i Rizin
+Rough guide:	Grov riktlinje:
+Run	Kör
+Run a Frida script	Kör ett Frida-skript
+Run a build command	Kör ett byggkommando
+Run a scripted Electron session	Kör en skriptad Electron-session
+Run a scripted web session	Kör en skriptad webbsession
+Run a tool from the command palette (Ctrl/⌘ K), or pick a finding in the Evidence panel.	Kör ett verktyg från kommandopaletten (Ctrl/⌘ K) eller välj ett fynd i panelen Bevis.
+Run and watch a program	Kör och övervaka ett program
+Run to study	Kör för att undersöka
+Running	Körs
+Running processes	Pågående processer
+Running programs	Program som körs
+Running {id}	Kör {id}
+Runs its tools without asking	Kör sina verktyg utan att fråga
+Runs the first-run steps next time.	Kör stegen för första starten nästa gång.
+Rust program details	Detaljer om Rust-program
+SHA-256	SHA-256
+SQLite database contents	Innehåll i SQLite-databas
+Safety	Säkerhet
+Save	Spara
+Save a picture	Spara en bild
+Save a report	Spara en rapport
+Save an asset key	Spara en resursnyckel
+Save picture	Spara bild
+Save settings	Spara inställningar
+Save the key	Spara nyckeln
+Save the picture	Spara bilden
+Save the report	Spara rapporten
+Saved	Sparat
+Saved in	Sparat i
+Saves space: copies the program and code, and shares dependencies and media with the project. A shared file rewritten in place changes here too.	Sparar utrymme: kopierar programmet och koden samt delar beroenden och media med projektet. En delad fil som skrivs över på plats ändras här också.
+Say what you want	Säg vad du vill ha
+Say what you want first.	Säg vad du vill ha först.
+This applies once you choose something to recreate above.	Det här gäller när du har valt något att återskapa ovan.
+Say what you want to make, or drop an app or file on the window to look inside it. Everything runs in Clean room mode unless you switch on Deep.	Säg vad du vill skapa, eller släpp en app eller fil på fönstret för att titta inuti den. Allt körs i renrumsläge om du inte slår på djupläge.
+Screenshot	Skärmbild
+Screenshot a page	Ta skärmbild av en sida
+Screenshots of how it should look. The builder opens each one and matches it.	Skärmbilder på hur det ska se ut. Byggaren öppnar var och en och matchar den.
+Search for bytes	Sök efter byte
+Search functions	Sök funktioner
+Search strings	Sök strängar
+Sections	Sektioner
+Security research on software I'm allowed to examine.	Säkerhetsforskning på programvara jag har tillstånd att undersöka.
+See how a page is built: its layout, styles, scripts and the requests it makes.	Se hur en sida är byggd: layout, stilar, skript och anropen den gör.
+See how a program works: what it does, what it talks to, what's inside.	Se hur ett program fungerar: vad det gör, vad det kommunicerar med och vad som finns inuti.
+See what a game packs and save its pictures as PNG files. Only for games you made, or whose owner lets you.	Se vad ett spel innehåller och spara dess bilder som PNG-filer. Bara för spel du gjort själv eller vars ägare tillåter det.
+See what a game packs, and save its pictures as PNG files.	Se vad ett spel innehåller och spara dess bilder som PNG-filer.
+See what a stand-in was asked	Se vad en ersättningsbackend fick för frågor
+See which servers an app talks to, and what it says.	Se vilka servrar en app kommunicerar med och vad den skickar.
+Seen it	Sett det
+Seen it: read directly from the file, page or capture.	Sett det: läst direkt från filen, sidan eller inspelningen.
+Selected	Vald
+Selection	Markering
+Send	Skicka
+Send (Enter)	Skicka (Enter)
+Send now	Skicka nu
+Server address	Serveradress
+Session status	Sessionsstatus
+Set a project's asset budget	Ange ett projekts resursbudget
+Set an AI's folder	Ange mapp för en AI
+Set an AI's program	Ange program för en AI
+Set model options	Ange modellalternativ
+Set one up	Konfigurera en
+Set up a brain…	Konfigurera en AI-hjärna…
+Set up a builder	Konfigurera en byggare
+Settings	Inställningar
+Show a build's activity	Visa ett bygges aktivitet
+Show a project	Visa ett projekt
+Show folder	Visa mapp
+Show me everything	Visa mig allt
+Show me the proof	Visa bevisen
+Show model options	Visa modellalternativ
+Show pinned builds	Visa fästa byggen
+Show settings	Visa inställningar
+Show the answer	Visa svaret
+Show the console	Visa konsolen
+Show the folder	Visa mappen
+Show the ones that are met	Visa de som är uppfyllda
+Show the sidebar	Visa sidopanelen
+Show the welcome again	Visa välkomstguiden igen
+Sign in and add the Unity Editor	Logga in och lägg till Unity Editor
+Sign in and install Unreal Engine	Logga in och installera Unreal Engine
+Simple	Enkelt
+Simple: say what you want and it's handled for you. Advanced: every tool, the evidence and the logs.	Enkelt: säg vad du vill ha så sköts det åt dig. Avancerat: alla verktyg, bevisen och loggarna.
+Since Craft Anything opened.	Sedan Craft Anything öppnades.
+Size	Storlek
+Skip setup	Hoppa över guiden
+Smart contract interface	Gränssnitt för smart kontrakt
+Software I made, bought, or have permission to examine.	Programvara jag gjort, köpt eller har tillstånd att undersöka.
+Solana program (sBPF)	Solana-program (sBPF)
+Some plugins couldn't be read:	Vissa tillägg kunde inte läsas in:
+Something a program borrows from the operating system or a library, like "open a file".	Något ett program lånar från operativsystemet eller ett bibliotek, som "öppna en fil".
+Something a program or library offers for other programs to use.	Något ett program eller bibliotek erbjuder andra program att använda.
+Source	Källa
+Standard	Standard
+Start	Starta
+Start a Frida session	Starta en Frida-session
+Start a GDB session	Starta en GDB-session
+Start a Rizin debug session	Starta en felsökningssession i Rizin
+Start a rebuild	Starta ett återskapande
+Start a stand-in backend	Starta en ersättningsbackend
+Start an activity	Starta en aktivitet
+Start building	Börja bygga
+Start from them	Utgå från dem
+Start it	Starta den
+Start with Simple mode; you can set up AI later in Settings.	Börja med enkelt läge; du kan konfigurera AI senare i Inställningar.
+Starting…	Startar…
+Starting… it opens in its own window.	Startar… det öppnas i ett eget fönster.
+Still working. Bigger jobs can take a few minutes.	Arbetar fortfarande. Större jobb kan ta några minuter.
+Stop	Stoppa
+Stop a pinned build	Stoppa ett fäst bygge
+Stop a rebuild	Stoppa ett återskapande
+Stop a stand-in backend	Stoppa en ersättningsbackend
+Stop generated assets	Stoppa genererade resurser
+Stop listing {folder}	Sluta lista {folder}
+Stopped here	Stoppade här
+Stops the current step and sends your notes straight away.	Stoppar det aktuella steget och skickar dina anteckningar direkt.
+Strings	Strängar
+Studio	Studio
+Studio (dark)	Studio (mörkt)
+Studio Light	Studio ljust
+Study	Undersök
+Study apps by running them	Undersök appar genom att köra dem
+Studying	Undersöker
+Studying software to understand it.	Undersöker programvara för att förstå den.
+Summarise what changed	Sammanfatta vad som ändrades
+Swift types	Swift-typer
+Switch Beginner / Experienced	Växla Nybörjare / Erfaren
+Switch Clean room / Deep	Växla Renrum / Djup
+Switch light / dark theme	Växla ljust / mörkt tema
+Switch target	Byt mål
+System	System
+System services	Systemtjänster
+Take a texture out of an Unreal game	Hämta en textur ur ett Unreal-spel
+Take an asset out of a Unity game	Hämta en resurs ur ett Unity-spel
+Take back a note	Ta tillbaka en anteckning
+Take back: puts it in the box again	Ta tillbaka: lägger tillbaka den i fältet
+Take files out of an Unreal pak	Hämta filer ur en Unreal pak-fil
+Take out packed files	Hämta packade filer
+Target	Mål
+Targets	Mål
+That folder already has {names}, where Craft Anything keeps its own files. Pick another folder, or move those out first.	Den mappen innehåller redan {names}, där Craft Anything sparar sina egna filer. Välj en annan mapp eller flytta ut dem först.
+That folder is already a project, so it's open now.	Den mappen är redan ett projekt, så den är öppen nu.
+The Rust toolchain (rustup.rs).	Verktygskedjan för Rust (rustup.rs).
+The builder answers its own questions and says what it chose ("I decided: …"), so you can change it.	Byggaren besvarar sina egna frågor och talar om vad den valde ("Jag bestämde: …"), så att du kan ändra det.
+The builder makes the game's 3D models and textures from descriptions of original designs, paid from your fal.ai account. Models are low-poly so the game runs fast. A textured model costs {model} and a picture {picture}. Each project has a {budget} budget, and you're asked before it goes over. The key is kept in your system keychain.	Byggaren skapar spelets 3D-modeller och texturer utifrån beskrivningar av egna utformningar, och det betalas från ditt fal.ai-konto. Modellerna är lågpolygona så att spelet flyter snabbt. En texturerad modell kostar {model} och en bild {picture}. Varje projekt har en budget på {budget}, och du tillfrågas innan den överskrids. Nyckeln sparas i systemets nyckelring.
+The builder reads them (code, notes, pictures) and builds the app in a new app folder beside them. Your files stay as they are.	Byggaren läser dem (kod, anteckningar, bilder) och bygger appen i en ny appmapp bredvid dem. Dina filer finns kvar som de är.
+The builder will decide its questions and tell you what it chose.	Byggaren besvarar sina frågor själv och berättar vad den valde.
+The builder works on these files directly and keeps what works. Craft Anything adds a few records of its own beside them.	Byggaren arbetar direkt på de här filerna och behåller det som fungerar. Craft Anything lägger till några egna register bredvid dem.
+The builder's questions	Byggarens frågor
+The builder's questions come to you as cards, and it waits for your answer.	Byggarens frågor visas som kort för dig, och den väntar på ditt svar.
+The builder's questions will come to you.	Byggarens frågor skickas till dig.
+The built-in engines still show you everything they find.	De inbyggda motorerna visar dig ändå allt de hittar.
+The clipboard can't be read:	Det gick inte att läsa urklipp:
+The code	Koden
+The code format Android apps use.	Kodformatet som Android-appar använder.
+The coding agent's estimate at API prices, not your bill. A subscription isn't charged this.	Kodagentens uppskattning enligt API-priser, inte din faktura. Ett abonnemang debiteras inte detta.
+The download keeps going in the background.	Nedladdningen fortsätter i bakgrunden.
+The first instruction a program runs when it starts.	Den första instruktionen ett program kör när det startar.
+The full toolset, evidence and logs.	Alla verktyg, bevis och loggar.
+The installer is open. Follow its steps, then come back here.	Installationsprogrammet är öppet. Följ stegen och kom sedan tillbaka hit.
+The lowest-level human-readable form of machine code: one small instruction per line.	Den lägsta mänskligt läsbara formen av maskinkod: en liten instruktion per rad.
+The names were removed from the program before it was shipped, so we have to work them out.	Namnen togs bort från programmet innan det skickades ut, så vi måste räkna ut dem.
+The packed contents of an Electron app (a website inside a desktop app)	Det packade innehållet i en Electron-app (en webbplats inuti en datorapp)
+The pasted picture wasn't attached: another screen was opened meanwhile.	Den inklistrade bilden bifogades inte: en annan vy öppnades under tiden.
+The picture on the clipboard is too large.	Bilden i urklipp är för stor.
+The program's machine code written out as one tiny instruction per line.	Programmets maskinkod utskriven som en liten instruktion per rad.
+The project's name and round	Projektets namn och runda
+The raw result	Råresultatet
+The smallest unit of data in a file: a number from 0 to 255.	Den minsta enheten data i en fil: ett tal från 0 till 255.
+The smallest units of data in a file: numbers from 0 to 255.	De minsta enheterna data i en fil: tal från 0 till 255.
+The {name} view isn't available yet in this build.	Vyn "{name}" är inte tillgänglig i det här bygget ännu.
+The {} view isn't available yet in this build.	Vyn "{}" är inte tillgänglig i det här bygget ännu.
+Theme	Tema
+There's no /{name} command. You can use {commands}.	Det finns inget kommando /{name}. Du kan använda {commands}.
+There's no AI brain set up yet, so here's what the built-in engines found:	Ingen AI-hjärna är konfigurerad ännu, så här är vad de inbyggda motorerna hittade:
+There's no picture on the clipboard to paste.	Det finns ingen bild i urklipp att klistra in.
+They're my app: edit them in place	Det är min app: redigera dem på plats
+Things a program borrows from the operating system or libraries, like "open a file" or "draw a window".	Saker ett program lånar från operativsystemet eller bibliotek, som "öppna en fil" eller "rita ett fönster".
+Things a program or library offers for other programs to use.	Saker ett program eller bibliotek erbjuder andra program att använda.
+Things we couldn't establish yet are listed here, with what would settle them.	Det vi inte har kunnat fastställa ännu listas här, tillsammans med vad som skulle klargöra det.
+This answer won't be there after a restart:	Det här svaret finns inte kvar efter en omstart:
+This build stopped part-way	Det här bygget stoppade halvvägs
+This can't be undone.	Det här går inte att ångra.
+This folder already has files	Den här mappen innehåller redan filer
+This is a big one. You can leave this open and come back later.	Det här är ett stort jobb. Du kan låta det stå öppet och komma tillbaka senare.
+This is outside what the builder may do on its own. Nothing happens until you say so.	Det här ligger utanför vad byggaren får göra på egen hand. Inget händer förrän du säger till.
+This keeps going in the background, and each download is checked against its publisher's checksum before it's used.	Det här fortsätter i bakgrunden, och varje nedladdning kontrolleras mot utgivarens kontrollsumma innan den används.
+This project is waiting its turn. Send your message once it starts.	Det här projektet väntar på sin tur. Skicka ditt meddelande när det har startat.
+This runs code from the target or changes a device. Clicking Run is your OK.	Det här kör kod från målet eller ändrar en enhet. Genom att klicka på Kör godkänner du det.
+This runs code from the target or changes a device. Nothing runs until you say so.	Det här kör kod från målet eller ändrar en enhet. Inget körs förrän du säger till.
+This tool takes no settings.	Det här verktyget har inga inställningar.
+This updates by itself when it's done.	Det här uppdateras automatiskt när det är klart.
+This view arrives with the next engines. The Hex and Result views work today.	Den här vyn kommer med nästa motorer. Vyerna Hex och Resultat fungerar redan i dag.
+Those aren't pictures we can use (PNG, JPEG, WebP or GIF, up to 20 MB).	Det där är inte bilder vi kan använda (PNG, JPEG, WebP eller GIF, upp till 20 MB).
+Time spent	Tidsåtgång
+Tip: press Ctrl/⌘ K to run any tool.	Tips: tryck på Ctrl/⌘ K för att köra vilket verktyg som helst.
+Tokens	Tokens
+Tools may now run code from what you open without asking. Turn this back on unless you're sure.	Verktyg får nu köra kod från det du öppnar utan att fråga. Slå på det här igen om du inte är säker.
+Tools that run code from a target or change a phone always ask first, unless you allowed them for a project.	Verktyg som kör kod från ett mål eller ändrar en telefon frågar alltid först, om du inte har tillåtit dem för ett projekt.
+Trace a UI action	Spåra en gränssnittsåtgärd
+Trace a feature	Spåra en funktion
+Try again	Försök igen
+Try asking	Prova att fråga
+Try it out, then ask below for any changes.	Prova det och be om eventuella ändringar nedan.
+Turn a program's machine code back into something that reads like source code. It's a reconstruction, not the original.	Omvandla ett programs maskinkod tillbaka till något som läses som källkod. Det är en rekonstruktion, inte originalet.
+Turn off	Stäng av
+Turn off an AI	Stäng av en AI
+Turn on	Slå på
+Turn on Deep mode	Slå på djupläge
+Turn on an AI	Slå på en AI
+Turning a plugin on or off takes effect from the next start.	Att slå på eller stänga av ett tillägg börjar gälla vid nästa start.
+Type a command or tool…	Skriv ett kommando eller verktyg…
+Type the website's address:	Skriv webbplatsens adress:
+Type your question after /btw.	Skriv din fråga efter /btw.
+Unity assets	Unity-resurser
+Unity bundle	Unity-bundle
+Unity's own installer. It only opens if Unity's signature checks out.	Det egna installationsprogrammet från Unity. Det öppnas bara om signaturen från Unity stämmer.
+Unknown	Okänt
+Unknown: we couldn't establish this yet.	Okänt: vi har inte kunnat fastställa det här ännu.
+Unknowns	Okända
+Unload a Frida script	Lasta ur ett Frida-skript
+Unreal IoStore	Unreal IoStore
+Unreal builds games with Apple's Xcode, free in the App Store.	Unreal bygger spel med Xcode från Apple, gratis i App Store.
+Unreal is here, but it also needs Visual Studio's C++ tools.	Unreal finns här, men det kräver också C++-verktygen för Visual Studio.
+Unreal pak	Unreal pak
+Update a finding	Uppdatera ett fynd
+Update a hypothesis	Uppdatera en hypotes
+Update an open question	Uppdatera en öppen fråga
+Update the checklist	Uppdatera checklistan
+Update the plan	Uppdatera planen
+Use	Använd
+Use an API key…	Använd en API-nyckel…
+Use as a goal	Använd som mål
+Use the projects folder	Använd projektmappen
+Use this	Använd den här
+Use {name}	Använd {name}
+Value flow	Värdeflöde
+About	Om
+Version	Version
+Waiting	Väntar
+Waiting for another build to finish: this one starts next.	Väntar på att ett annat bygge ska bli klart: det här startar härnäst.
+Waiting for other builds to finish: {n} in line.	Väntar på att andra byggen ska bli klara: {n} i kö.
+Waiting: the builder reads it at its next step. Up arrow to edit.	Väntar: byggaren läser det i sitt nästa steg. Pil upp för att redigera.
+Waiting: the builder reads these at its next step. Up arrow to edit the last.	Väntar: byggaren läser de här i sitt nästa steg. Pil upp för att redigera den senaste.
+Want answers in plain words?	Vill du ha svar med enkla ord?
+Watch a Mac app's calls	Övervaka anrop i en Mac-app
+Watch a page over time	Övervaka en sida över tid
+We didn't find an AI on this computer yet	Vi hittade ingen AI på den här datorn ännu
+We list the web addresses and messages we can see inside it. Watching it live needs your OK first.	Vi listar de webbadresser och meddelanden vi kan se inuti den. Att övervaka den i realtid kräver ditt godkännande först.
+We only read it; nothing runs. Every answer shows how sure we are.	Vi läser det bara; inget körs. Varje svar visar hur säkra vi är.
+WebAssembly module	WebAssembly-modul
+WebAssembly: fast compiled code that runs inside web browsers.	WebAssembly: snabb kompilerad kod som körs i webbläsare.
+Website address	Webbadress
+Website pages	Webbplatssidor
+Websites	Webbplatser
+Welcome	Välkommen
+What a new game may spend on generated pictures and 3D models before you're asked. Each project keeps its own.	Hur mycket ett nytt spel får lägga på genererade bilder och 3D-modeller innan du tillfrågas. Varje projekt har en egen.
+What a program exports	Vad ett program exporterar
+What a program imports	Vad ett program importerar
+What are its main parts?	Vilka är dess huvuddelar?
+What brings you here?	Vad för dig hit?
+What can Craft Anything do?	Vad kan Craft Anything göra?
+What data was sent?	Vilka data skickades?
+What do you want to look inside?	Vad vill du titta inuti?
+What do you want to make?	Vad vill du skapa?
+What do you want to recreate?	Vad vill du återskapa?
+What does it need from the page?	Vad behöver det från sidan?
+What does it send over the internet?	Vad skickar det över internet?
+What does this app do?	Vad gör den här appen?
+What does this app store?	Vad lagrar den här appen?
+What does this contract do?	Vad gör det här kontraktet?
+What does this module do?	Vad gör den här modulen?
+What does this program do?	Vad gör det här programmet?
+What does {what} do?	Vad gör {what}?
+What happened in this build	Vad som hände i det här bygget
+What is it	Vad är det
+What is this?	Vad är det här?
+What it calls	Vad den anropar
+What kind of file is this?	Vilken typ av fil är det här?
+What permissions does it ask for?	Vilka behörigheter ber den om?
+What pictures and textures are made with.	Vad bilder och texturer skapas med.
+What settings are in here?	Vilka inställningar finns här inne?
+What tables are in here?	Vilka tabeller finns här inne?
+What we couldn't check	Vad vi inte kunde kontrollera
+What would you like to find out?	Vad vill du ta reda på?
+What would you like to know about {name}?	Vad vill du veta om {name}?
+What's at this address	Vad som finns på den här adressen
+What's in this folder?	Vad finns i den här mappen?
+What's inside this archive?	Vad finns inuti det här arkivet?
+Whatever Settings → AI builds with.	Det som Inställningar → AI bygger med.
+When a folder you pick has files	När en mapp du väljer har filer
+When the builder needs a choice made: show it to you and wait, or let it decide and say what it chose. Each project can choose for itself under its prompt box.	När byggaren behöver ett beslut: visa det för dig och vänta, eller låt den bestämma och tala om vad den valde. Varje projekt kan välja själv under sitt inmatningsfält.
+When you rebuild an app or game, start it once to picture its window and compare the rebuild with it. It runs that program.	När du återskapar en app eller ett spel startas det en gång för att ta en bild av fönstret och jämföra återskapandet med det. Då körs programmet.
+Where am I	Var är jag
+Where is Ghidra installed?	Var är Ghidra installerat?
+Where is the program?	Var finns programmet?
+Where should new projects go?	Var ska nya projekt sparas?
+Where we found it	Var vi hittade det
+Whether they're the app to edit in place, or material the app starts from beside them.	Om det är appen som ska redigeras på plats, eller material som appen utgår från bredvid dem.
+Which AI answers your questions	Vilken AI som svarar på dina frågor
+Which file is the main program?	Vilken fil är huvudprogrammet?
+Which files does it read or write?	Vilka filer läser eller skriver det?
+Which function is this in	Vilken funktion det här ligger i
+Which servers does it talk to?	Vilka servrar kommunicerar det med?
+Which servers were contacted?	Vilka servrar kontaktades?
+Which websites does it load?	Vilka webbplatser läser det in?
+Who builds what you make	Vem som bygger det du skapar
+Who calls it	Vem som anropar den
+Who can move funds?	Vem kan flytta medel?
+Who signed this Windows program	Vem som signerade det här Windows-programmet
+Who uses this Android class?	Vem använder den här Android-klassen?
+Who uses this Java class?	Vem använder den här Java-klassen?
+Why we ask	Varför vi frågar
+Window / focus info	Fönster- och fokusinformation
+Windows resources	Windows-resurser
+Wireshark tools check	Kontroll av Wireshark-verktyg
+Without it, Deep mode uses Craft Anything's own decompiler, which is rougher.	Utan det använder djupläge den egna dekompilatorn i Craft Anything, som är mer grovkornig.
+Work out a copy's size	Räkna ut en kopias storlek
+Work out what an installed app is built on	Ta reda på vad en installerad app är byggd med
+Workbench	Arbetsbänk
+Worked it out	Räknat ut det
+Worked it out: computed step by step from things we saw.	Räknat ut det: beräknat steg för steg utifrån det vi sett.
+Worked through {n} steps	Gick igenom {n} steg
+Working on it	Arbetar på det
+Working on your answer	Arbetar på ditt svar
+Working out how much space a copy takes…	Räknar ut hur mycket utrymme en kopia tar…
+Working…	Arbetar…
+Working… ({n} steps so far)	Arbetar… ({n} steg hittills)
+Write a project file	Skriv en projektfil
+Write a readable report	Skriv en läsbar rapport
+Write comment	Skriv kommentar
+Write inline comment	Skriv radkommentar
+Write pseudo-C to a folder	Skriv pseudo-C till en mapp
+Write the brief	Skriv uppdragsbeskrivningen
+Write the handoff	Skriv överlämningen
+Wrote {what} to {}	Skrev {what} till {}
+You answered: {a}	Du svarade: {a}
+You chose:	Du valde:
+You're all set	Allt är klart
+Your app is ready	Din app är klar
+Your brains	Dina AI-hjärnor
+Your fal.ai key	Din fal.ai-nyckel
+Your game is ready	Ditt spel är klart
+Your message wasn't sent: another project was opened while its pictures were copied.	Ditt meddelande skickades inte: ett annat projekt öppnades medan bilderna kopierades.
+Your own tool installs (optional)	Dina egna verktygsinstallationer (valfritt)
+Your project starts as soon as it's done.	Ditt projekt startar så snart det är klart.
+Your version	Din version
+Your website is ready	Din webbplats är klar
+a new folder in {dir}	en ny mapp i {dir}
+a picture	en bild
+about ${n}	cirka ${n}
+address, e.g. http://192.168.1.20:11434/v1	adress, t.ex. http://192.168.1.20:11434/v1
+and {n} more	och {n} till
+arguments (optional)	argument (valfritt)
+call graph	anropsgraf
+clean room	renrum
+command, https:// address or .wasm file	kommando, https://-adress eller .wasm-fil
+deep mode	djupläge
+entry point	startpunkt
+files	filer
+findings	fynd
+first run	första starten
+found on this computer; set up when you start	hittad på den här datorn; konfigureras när du startar
+from the builder's own memory of the build	från byggarens eget minne av bygget
+from the project's files	från projektets filer
+id, e.g. docs	ID, t.ex. docs
+is required	är obligatoriskt
+isn't available yet	är inte tillgängligt ännu
+job result	jobbresultat
+job {title} panicked: {what}	jobbet {title} kraschade: {what}
+just now	nyss
+managed	hanterad
+model (optional)	modell (valfritt)
+must be a number	måste vara ett tal
+must be a whole number	måste vara ett heltal
+name, e.g. Studio box	namn, t.ex. Studiodator
+number	tal
+objdump output	utdata från objdump
+or start with /btw to just ask	eller börja med /btw för att bara fråga
+pinned builds couldn't be read: {}	det gick inte att läsa fästa byggen: {}
+say how to use the files there	ange hur filerna där ska användas
+scene	scen
+scenes	scener
+source map	source map
+start page	startsida
+the app is built beside your files, starting from them	appen byggs bredvid dina filer och utgår från dem
+the built-in engines	de inbyggda motorerna
+the prompt box changed height	inmatningsfältet ändrade höjd
+title bar	namnlist
+under $0.01	under $0.01
+yesterday	i går
+your files there are the app, edited in place	dina filer där är appen och redigeras på plats
+{:.1} GB	{:.1} GB
+{:.1}M	{:.1}M
+{backend}: {input_tokens} in / {output_tokens} out{cost}	{backend}: {input_tokens} in / {output_tokens} ut{cost}
+{cost} (estimate)	{cost} (uppskattning)
+{c} · {size}	{c} · {size}
+{done} of {all} done	{done} av {all} klart
+{gb} GB for bigger ones	{gb} GB för större
+{gb} GB for programs up to {size}	{gb} GB för program upp till {size}
+{gb} GB up to {size}	{gb} GB upp till {size}
+{held} of {n} requirements met	Uppfyllda krav: {held} av {n}
+{id} · {summary}	{id} · {summary}
+{in} in, {out} out.	{in} in, {out} ut.
+{k}: {s}	{k}: {s}
+{lbl}  {}	{lbl}  {}
+{line}, and {n} more	{line} och {n} till
+{mb} MB	{mb} MB
+{name} builds what you make.	{name} bygger det du skapar.
+{name} builds what you make; answers come from {brain}.	{name} bygger det du skapar; svaren kommer från {brain}.
+{name} can't be attached: a message takes pictures up to 20 MB.	{name} kan inte bifogas: ett meddelande tar emot bilder upp till 20 MB.
+{name} can't be attached: it isn't a PNG, JPEG, GIF or WebP picture.	{name} kan inte bifogas: det är inte en PNG-, JPEG-, GIF- eller WebP-bild.
+{name} can't be kept to only reading, so it isn't asked questions. Ask with Claude Code, or with an AI that has an API key.	{name} kan inte begränsas till att bara läsa och får därför inga frågor. Fråga med Claude Code eller en AI med API-nyckel.
+{name} is ready	{name} är redo
+{name} is ready.	{name} är redo.
+{name} isn't available yet in this build.	{name} är inte tillgängligt i det här bygget ännu.
+{name} isn't on this computer yet.	{name} finns inte på den här datorn ännu.
+{name} key	{name}-nyckel
+{n} actions done so far	Åtgärder utförda hittills: {n}
+{n} days ago	för {n} dagar sedan
+{n} h ago	för {n} tim sedan
+{n} item(s)	{n} objekt
+{n} job(s) running	{n} jobb körs
+{n} min ago	för {n} min sedan
+{n} picture(s) to match.	{n} bild(er) att matcha.
+{n} step(s) didn't work and were retried or skipped.	{n} steg fungerade inte och försöktes igen eller hoppades över.
+{n} tokens	{n} tokens
+{n} · ${spent:.2} of ${budget:.2}	{n} · ${spent:.2} av ${budget:.2}
+{n} · ${spent} of ${budget}	{n} · ${spent} av ${budget}
+{scenes} {}	{scenes} {}
+{text}, {}	{text}, {}
+{title} hit a bug and stopped safely. ({what})	{title} råkade ut för ett fel och stoppades säkert. ({what})
+{title} {id}	{title} {id}
+{title} · {:.0}%	{title} · {:.0} %
+{tool} finished	{tool} slutfördes
+{tool}: {}	{tool}: {}
+{what} panicked: {msg}	{what} kraschade: {msg}
+{} GB	{} GB
+{} isn't available yet in this build.	{} är inte tillgängligt i det här bygget ännu.
+{} item(s)	{} objekt
+{} key	{}-nyckel
+{} report.md	{}-rapport.md
+{} {name}	{} {name}
+{} {said}	{} {said}
+{} {then}	{} {then}
+{} {v}	{} {v}
+{} {why}	{} {why}
+{} {} · {}{cost}	{} {} · {}{cost}
+{} · {mode}	{} · {mode}
+{}: {e}	{}: {e}
+{}: {some}{more}.	{}: {some}{more}.
+{}: {state}	{}: {state}
+{}h {:02}m	{}h {:02}m
+{}m {:02}s	{}m {:02}s
+Showing {n}. Use the filter to find the rest.	Visar {n}. Använd filtret för att hitta resten.
+… {n} more	… {n} till
+… {n} older	… {n} äldre
+… {} more	… {} till
+… {} older	… {} äldre
+← Back	← Tillbaka
+↑↓ to move · Enter to run · Esc to close	↑↓ för att flytta · Enter för att köra · Esc för att stänga
+Providers	Leverantörer
+Nothing of this kind was found.	Inget av den här typen hittades.
+Another model	Annan modell
+Fold a project's plan	Fäll ihop ett projekts plan
+Fold the plan	Fäll ihop planen
+The Claude desktop app is installed, but building needs Claude Code, its separate command-line tool. Install Claude Code, sign in to it once in a terminal, then look again.	Skrivbordsappen för Claude är installerad, men för att bygga krävs Claude Code, dess separata kommandoradsverktyg. Installera Claude Code, logga in i det en gång i en terminal och sök sedan igen.
+Unreal is here, but its bundled Clang C++ toolchain wasn't found.	Unreal finns här, men den medföljande Clang C++-verktygskedjan hittades inte.
+Add Unreal's Linux C++ toolchain	Lägg till C++-verktygskedjan för Linux i Unreal
+Run Engine/Build/BatchFiles/Linux/SetupToolchain.sh in the engine folder to install its bundled Clang toolchain. If you built Unreal from source, Setup.sh downloads the native toolchain instead. A system Clang may not match the engine's version.	Kör Engine/Build/BatchFiles/Linux/SetupToolchain.sh i motormappen för att installera den medföljande Clang-verktygskedjan. Om du har byggt Unreal från källkod laddar Setup.sh ner den nativa verktygskedjan i stället. En systeminstallerad Clang kanske inte matchar motorns version.
+Unreal is here, but it also needs Xcode.	Unreal finns här, men det kräver också Xcode.
+About 60 GB, an Epic Games account, and Xcode.	Cirka 60 GB, ett Epic Games-konto och Xcode.
+File	Arkiv
+View	Visa
+Window	Fönster
+Help	Hjälp
+Command palette	Kommandopalett
+Craft Anything on GitHub	Craft Anything på GitHub
+Report a problem…	Rapportera ett problem…
+Quit Craft Anything	Avsluta Craft Anything
+About Craft Anything	Om Craft Anything
+Services	Tjänster
+Hide Craft Anything	Dölj Craft Anything
+Hide others	Dölj övriga
+Show all	Visa alla
+Close window	Stäng fönster
+Full screen	Helskärm
+Zoom	Zooma
+Bring all to front	Lägg alla överst
+Drag to give the plan more or less room; double-click to reset	Dra för att ge planen mer eller mindre utrymme; dubbelklicka för att återställa
+Copy the message	Kopiera meddelandet
+Copy the version	Kopiera versionen
+Choose what the builder's approvals get	Välj hur byggarens godkännanden hanteras
+Reading the web	Läsa webben
+Other commands	Andra kommandon
+Files outside the project	Filer utanför projektet
+Pushing and publishing	Skicka (push) och publicera
+Deleting outside the project	Ta bort utanför projektet
+System changes	Systemändringar
+Other tools	Andra verktyg
+Allow	Tillåt
+Ask	Fråga
+Refuse	Neka
+After /approvals, type a kind and allow, ask, refuse or default, like /approvals publish ask. Kinds: {kinds}.	Efter /approvals, skriv en typ samt allow, ask, refuse eller default, till exempel /approvals publish ask. Typer: {kinds}.
+There's no kind called {name}. Kinds: {kinds}.	Det finns ingen typ som heter {name}. Typer: {kinds}.
+Approvals	Godkännanden
+In this project, {kind}: {choice}.	I det här projektet, {kind}: {choice}.
+Couldn't change the approvals:	Det gick inte att ändra godkännandena:
+What the builder may do without asking you, in this project.	Vad byggaren får göra i det här projektet utan att fråga dig.
+Default follows Auto mode: with it on, what can be undone goes ahead and the rest is refused; with it off, the builder asks.	Standard följer autoläget: när det är på genomförs det som kan ångras och resten nekas; när det är av frågar byggaren.
+Connecting to {name}… {seconds} s	Ansluter till {name}… {seconds} s
+Stopped adding {name}.	Avbröt tillägg av {name}.
+It isn't there any more, so {program} runs in its place.	Den finns inte kvar längre, så {program} körs i stället.
+Use it	Använd den
+
+# Native update checks and verified installation.
+ArtCraft Launcher manages this app's version. Change its version there.	ArtCraft Launcher hanterar den här appens version. Ändra versionen där.
+Check again	Kontrollera igen
+Check for Updates	Sök efter uppdateringar
+Check for Updates…	Sök efter uppdateringar…
+Checking for updates…	Söker efter uppdateringar…
+Couldn't check for updates: {error}	Det gick inte att söka efter uppdateringar: {error}
+Downloading and verifying the update…	Laddar ner och verifierar uppdateringen…
+No installer is available for this platform.	Inget installationsprogram finns tillgängligt för den här plattformen.
+Releases	Utgåvor
+Save your work and stop running tasks before installing an update.	Spara ditt arbete och stoppa pågående uppgifter innan du installerar en uppdatering.
+The update failed: {error}	Uppdateringen misslyckades: {error}
+The update worker stopped unexpectedly. Try checking again.	Uppdateringsprocessen stoppades oväntat. Försök söka efter uppdateringar igen.
+This installation is managed externally. Update it with its package manager or open Releases.	Den här installationen hanteras externt. Uppdatera den med pakethanteraren eller öppna Utgåvor.
+Update and restart	Uppdatera och starta om
+Update ready. Restarting…	Uppdatering redo. Startar om…
+Updated to {version}.	Uppdaterad till {version}.
+Use Releases or your package manager to update this installation.	Använd Utgåvor eller din pakethanterare för att uppdatera den här installationen.
+You're up to date.	Du har den senaste versionen.
+{version} is available.	{version} finns tillgänglig.
+
+Custom endpoint	Egen slutpunkt
+Custom LLM endpoint	Egen LLM-slutpunkt
+Any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	Alla motorer som stöder OpenAI-API:et, som llama.cpp, eller en molntjänst med nyckel.
+Service	Tjänst
+Name	Namn
+Address	Adress
+e.g. Home server	t.ex. Hemserver
+e.g. http://192.168.1.20:8080/v1	t.ex. http://192.168.1.20:8080/v1
+if it needs one	om det behövs
+model name	modellnamn
+Custom model	Egen modell
+Custom model or alias…	Egen modell eller alias…
+Looking for models…	Söker efter modeller…
+{n} models found	{n} modeller hittades
+1 model found	1 modell hittades
+It lists no models yet.	Den listar inga modeller ännu.
+Testing… a model that isn't loaded yet can take a minute	Testar… en modell som inte är inläst ännu kan ta en minut
+Answered in {seconds} s	Svarade på {seconds} s
+Answered in {seconds} s: {reply}	Svarade på {seconds} s: {reply}
+Installed: {reply}	Installerat: {reply}
+Test	Testa
+Testing…	Testar…
+Test an AI	Testa en AI
+Anthropic API	Anthropic API
+OpenAI API	OpenAI API
+OpenRouter	OpenRouter
+Gemini API	Gemini API
+Coding agent	Kodagent
+You can add a Claude, ChatGPT or OpenRouter key, a local model (llama.cpp, LM Studio) or an agent you already use, later in Settings → AI. A server by its address goes on the Custom endpoint tab.	Du kan lägga till en nyckel för Claude, ChatGPT eller OpenRouter, en lokal modell (llama.cpp, LM Studio) eller en agent du redan använder senare under Inställningar → AI. En server via adress läggs till på fliken Egen slutpunkt.
+Checkpoint	Checkpoint
+Workflow	Arbetsflöde
+ComfyUI address	ComfyUI-adress
+ComfyUI workflow	ComfyUI-arbetsflöde
+e.g. http://192.168.1.20:8188	t.ex. http://192.168.1.20:8188
+API-format workflow JSON, optional	Arbetsflödes-JSON i API-format, valfritt
+on your server	på din server
+No key needed; pictures are made on your server.	Ingen nyckel behövs; bilderna skapas på din server.
+Test ComfyUI	Testa ComfyUI
+Looking for checkpoints…	Söker efter checkpoints…
+{n} checkpoints found	{n} checkpoints hittades
+1 checkpoint found	1 checkpoint hittades
+Needs a ComfyUI address and checkpoint in Settings → Builds. Until then the game is built without them.	Kräver en ComfyUI-adress och checkpoint under Inställningar → Byggen. Tills dess byggs spelet utan dem.
+Forget a website sign-in	Glöm inloggning för en webbplats
+Sign in to a website	Logga in på en webbplats
+Some shared files could not be hard-linked and were copied instead ({size}).	Vissa delade filer kunde inte hårdlänkas och kopierades i stället ({size}).
+This server lists several chat models. Choose one:	Den här servern listar flera chattmodeller. Välj en:
+Choose a model	Välj en modell
+Ghidra is analysing the original. Pausing doesn't stop it, so nothing is lost.	Ghidra analyserar originalet. Att pausa stoppar inte analysen, så inget går förlorat.
+Stop the analysis	Stoppa analysen
+Ghidra stays off for this project until your next request, which starts it again from the beginning. Until then, decompiling uses the built-in engine.	Ghidra förblir avstängt för det här projektet fram till din nästa begäran, då analysen startar om från början. Tills dess använder dekompileringen den inbyggda motorn.
+Stop Ghidra's analysis	Stoppa analysen i Ghidra
+
+# Saved-builder notice: English until native-speaker review.
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.

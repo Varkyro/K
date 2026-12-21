@@ -47,6 +47,7 @@ pub static LANGUAGES: &[LangInfo] = &[
     LangInfo { code: "tr", name: "Türkçe", source: catalog!("tr") },
     LangInfo { code: "th", name: "ไทย", source: catalog!("th") },
     LangInfo { code: "et", name: "Eesti", source: catalog!("et") },
+    LangInfo { code: "sv", name: "Svenska", source: catalog!("sv") },
 ];
 
 /// Match a locale to a registered UI language. An explicit script wins over the region.
@@ -167,8 +168,12 @@ mod tests {
         assert_eq!(language_from_tag("de_AT.UTF-8"), Some("de"));
         assert_eq!(language_from_tag("es-ES"), Some("es"));
         assert_eq!(language_from_tag("es-MX"), Some("es"));
-        assert_eq!(language_from_tag("sv-SE"), None);
-        assert_eq!(preferred_language(["sv-SE", "zh-HK", "en-US"]), "zh-hant");
+        assert_eq!(language_from_tag("sv"), Some("sv"));
+        assert_eq!(language_from_tag("sv-SE"), Some("sv"));
+        assert_eq!(language_from_tag("sv_SE.UTF-8"), Some("sv"));
+        assert_eq!(preferred_language(["sv-SE", "zh-HK", "en-US"]), "sv");
+        assert_eq!(language_from_tag("fi-FI"), None);
+        assert_eq!(preferred_language(["fi-FI", "zh-HK", "en-US"]), "zh-hant");
         assert_eq!(language_from_tag("vi-VN"), Some("vi"));
         assert_eq!(language_from_tag("vi_VN.UTF-8"), Some("vi"));
         assert_eq!(language_from_tag("pt_BR.UTF-8"), Some("pt-br"));
@@ -177,9 +182,9 @@ mod tests {
         assert_eq!(language_from_tag("th-TH"), Some("th"));
         assert_eq!(language_from_tag("th_TH.UTF-8"), Some("th"));
         assert_eq!(preferred_language(["de-DE", "zh-HK"]), "de");
-        assert_eq!(preferred_language(["sv-SE", "vi-VN", "en-US"]), "vi");
+        assert_eq!(preferred_language(["fi-FI", "vi-VN", "en-US"]), "vi");
         assert_eq!(preferred_language(["en-US", "zh-CN"]), "en");
-        assert_eq!(preferred_language(["sv-SE"]), "en");
+        assert_eq!(preferred_language(["fi-FI"]), "en");
         assert_eq!(preferred_language(std::iter::empty::<&str>()), "en");
     }
 
@@ -195,7 +200,7 @@ mod tests {
         let mut catalogs = Vec::new();
         for lang in LANGUAGES
             .iter()
-            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et"))
+            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et" | "sv"))
         {
             let mut keys = std::collections::BTreeSet::new();
             for (i, line) in lang.source.lines().enumerate() {

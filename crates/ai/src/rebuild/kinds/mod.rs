@@ -60,6 +60,45 @@ fn is_site_word(w: &str) -> bool {
     (w.starts_with("veebileh") || w.starts_with("koduleh") || w.starts_with("veebisai")) && !w.starts_with("veebilehitseja")
 }
 
+/// Swedish website words (*webbplats*, *webbsida*, *hemsida*, *landningssida*) with their
+/// inflected and genitive forms. Whole-word matching excludes *webbapp* and *webbläsare*.
+fn is_swedish_site_word(w: &str) -> bool {
+    matches!(
+        w,
+        "webbplats"
+            | "webbplatsen"
+            | "webbplatsens"
+            | "webbplatser"
+            | "webbplatsers"
+            | "webbplatserna"
+            | "webbplatsernas"
+            | "webbsida"
+            | "webbsidas"
+            | "webbsidan"
+            | "webbsidans"
+            | "webbsidor"
+            | "webbsidors"
+            | "webbsidorna"
+            | "webbsidornas"
+            | "hemsida"
+            | "hemsidas"
+            | "hemsidan"
+            | "hemsidans"
+            | "hemsidor"
+            | "hemsidors"
+            | "hemsidorna"
+            | "hemsidornas"
+            | "landningssida"
+            | "landningssidas"
+            | "landningssidan"
+            | "landningssidans"
+            | "landningssidor"
+            | "landningssidors"
+            | "landningssidorna"
+            | "landningssidornas"
+    )
+}
+
 /// Whether an Estonian word is in a case that marks a complement (source, means, place or topic)
 /// rather than the head of a noun phrase: elative (-st), comitative (-ga), adessive (-l),
 /// allative (-le), ablative (-lt), inessive (-s), illative (-sse), translative (-ks),

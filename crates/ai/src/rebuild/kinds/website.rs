@@ -218,6 +218,7 @@ impl TargetKind for WebsiteKind {
             "网页",
             "網頁",
         ]) || says_site_in_estonian(cx)
+            || says_site_in_swedish(cx)
         {
             Some(50)
         } else if matches!(cx.target, TargetRef::None) && stacks::get(cx.stack).is_some_and(|s| s.site) {
@@ -597,6 +598,12 @@ fn rgba(c: &str) -> Option<[u8; 4]> {
 /// newlines into spaces, so a cue after them still counts.
 fn says_site_in_estonian(cx: &DetectCx) -> bool {
     cx.words.split_whitespace().any(is_site_word)
+}
+
+/// Whether the request names a website in Swedish (*webbplats*, *webbsida*, *hemsida*,
+/// *landningssida* and their inflected/genitive forms).
+fn says_site_in_swedish(cx: &DetectCx) -> bool {
+    cx.words.split_whitespace().any(is_swedish_site_word)
 }
 
 /// The same colour to the eye: each channel within 3 (rounding in the browser), or the same text.

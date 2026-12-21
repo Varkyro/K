@@ -102,6 +102,7 @@ impl TargetKind for GameKind {
             ])
             || says_game_in_spanish(cx)
             || says_game_in_estonian(cx)
+            || says_game_in_swedish(cx)
         {
             Some(60)
         } else {
@@ -211,6 +212,188 @@ impl Check for CreditsCheck {
 fn says_game_in_spanish(cx: &DetectCx) -> bool {
     let tool_set = cx.says(&["juego de herramienta"]);
     (cx.says(&[" juego", " juegos"]) && !tool_set) || cx.says(&["jugabilidad", "videojuego"])
+}
+
+/// Swedish for "game" is *spel* (definite *spelet*, *spelen*), which also appears in hyphenated
+/// compounds like *Snake-spel* (split into separate words by `DetectCx::words`) and game compounds
+/// like *datorspel*. Matching whole words in the main clause avoids false positives on English
+/// *spell*/*spelling*, *gospel*, Swedish *spelare* (media player) or the verb *spelar*, and keeps
+/// websites whose topic or name mentions *spel* (*Skapa en webbplats där man kan köpa spel*,
+/// *Create a website called Spel*) classified as websites.
+fn says_game_in_swedish(cx: &DetectCx) -> bool {
+    let words = swedish_main_clause_words(cx);
+    let game_at = |slice: &[&str]| slice.iter().position(|w| is_swedish_game_word(w));
+    let site_at = |slice: &[&str]| (0..slice.len()).find(|&i| is_site_cue_at(slice, i));
+    let Some(g) = game_at(&words) else {
+        return false;
+    };
+    let Some(s) = site_at(&words) else {
+        return true;
+    };
+    // "Gör om X till Y" (even when X itself mentions both kinds, e.g.
+    // "Gör om webbplatsen för mitt spel till ett spel"): the cue after "till" names the destination.
+    if let Some(after) = swedish_conversion_destination(&words, g.min(s)) {
+        return match (game_at(after), site_at(after)) {
+            (Some(_), None) => true,
+            (None, Some(_)) => false,
+            (Some(ag), Some(as_)) => ag < as_,
+            (None, None) => false,
+        };
+    }
+    // Prefer a non-genitive head noun over a genitive modifier ("Spelets webbplats" -> website,
+    // "Webbplatsens spel" -> game); otherwise the first cue in the main clause is the head.
+    let head_game = words.iter().position(|w| is_swedish_game_word(w) && !is_swedish_game_genitive(w));
+    let head_site = (0..words.len()).find(|&i| is_site_cue_at(&words, i) && !is_swedish_site_genitive(words[i]));
+    match (head_game, head_site) {
+        (Some(hg), Some(hs)) => hg < hs,
+        (Some(_), None) => true,
+        (None, Some(_)) => false,
+        (None, None) => g < s,
+    }
+}
+
+/// Destination slice after a conversion `"till"` (e.g. *Gör om webbplatsen för mitt spel till ett
+/// spel* -> `["ett", "spel"]`), while ignoring recipient uses like *En webbplats till mitt spel*.
+fn swedish_conversion_destination<'a>(words: &'a [&'a str], from: usize) -> Option<&'a [&'a str]> {
+    for rel in (from..words.len()).rev() {
+        if words[rel] != "till" {
+            continue;
+        }
+        let after = &words[rel + 1..];
+        let has_cue = after.iter().enumerate().any(|(i, w)| is_swedish_game_word(w) || is_site_cue_at(after, i));
+        if !has_cue {
+            continue;
+        }
+        let has_conversion_cue = words[..rel].iter().any(|w| matches!(*w, "om" | "konvertera" | "förvandla" | "omvandla" | "ändra" | "från"));
+        let starts_indefinite = matches!(after.first().copied(), Some("en" | "ett"));
+        if has_conversion_cue || starts_indefinite {
+            return Some(after);
+        }
+    }
+    None
+}
+
+/// Words of the main clause, skipping any introductory comma segment that names no project kind
+/// (e.g. *Hej, skapa ett spel*) and stopping before relative/naming clauses (`där`, `heter`,
+/// `namnet`, `called`, `named`, or relative `som`) while keeping comparative `som` phrases such as
+/// *Återskapa detta som ett spel*.
+fn swedish_main_clause_words<'a>(cx: &'a DetectCx) -> Vec<&'a str> {
+    let all_words: Vec<&str> = cx.words.split_whitespace().collect();
+    let mut offset = 0;
+    for segment in cx.request.split(',') {
+        let count = segment.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).count();
+        let end = (offset + count).min(all_words.len());
+        let mut words = all_words[offset..end].to_vec();
+        offset = end;
+        if let Some(at) = words
+            .iter()
+            .enumerate()
+            .position(|(i, w)| matches!(*w, "där" | "heter" | "namnet" | "called" | "named") || (*w == "som" && !is_comparative_som(&words, i)))
+        {
+            words.truncate(at);
+        }
+        let has_kind_cue = words.iter().enumerate().any(|(i, w)| is_swedish_game_word(w) || is_site_cue_at(&words, i) || is_swedish_app_cue(w));
+        if has_kind_cue {
+            return words;
+        }
+    }
+    Vec::new()
+}
+
+/// Comparative `som` ("as a game" / "as a website", e.g. *som ett spel*, *som ett enkelt spel*,
+/// *som brädspel*) rather than a relative/naming clause (*som heter Spel*, *som säljer spel*).
+fn is_comparative_som(words: &[&str], at: usize) -> bool {
+    let rest = &words[at + 1..];
+    match rest.first().copied() {
+        Some(w) if is_swedish_game_word(w) || is_site_cue_at(rest, 0) => true,
+        Some("en" | "ett") => rest.iter().skip(1).take(2).enumerate().any(|(offset, w)| is_swedish_game_word(w) || is_site_cue_at(rest, offset + 1)),
+        _ => false,
+    }
+}
+
+fn is_swedish_app_cue(w: &str) -> bool {
+    matches!(
+        w,
+        "app"
+            | "appen"
+            | "appar"
+            | "applikation"
+            | "applikationen"
+            | "program"
+            | "programmet"
+            | "verktyg"
+            | "verktyget"
+            | "webbapp"
+            | "webbappen"
+            | "webbläsare"
+            | "webbläsaren"
+            | "application"
+            | "tool"
+            | "browser"
+    )
+}
+
+fn is_swedish_game_word(w: &str) -> bool {
+    matches!(
+        w,
+        "spel"
+            | "spelet"
+            | "spelen"
+            | "spels"
+            | "spelets"
+            | "dataspel"
+            | "dataspelet"
+            | "datorspel"
+            | "datorspelet"
+            | "videospel"
+            | "videospelet"
+            | "brädspel"
+            | "brädspelet"
+            | "kortspel"
+            | "kortspelet"
+            | "pusselspel"
+            | "pusselspelet"
+            | "plattformsspel"
+            | "plattformsspelet"
+            | "arkadspel"
+            | "arkadspelet"
+            | "mobilspel"
+            | "mobilspelet"
+            | "rollspel"
+            | "rollspelet"
+    )
+}
+
+fn is_swedish_game_genitive(w: &str) -> bool {
+    matches!(w, "spels" | "spelets")
+}
+
+fn is_swedish_site_genitive(w: &str) -> bool {
+    matches!(
+        w,
+        "webbplatsens"
+            | "webbplatsers"
+            | "webbplatsernas"
+            | "webbsidas"
+            | "webbsidans"
+            | "webbsidors"
+            | "webbsidornas"
+            | "hemsidas"
+            | "hemsidans"
+            | "hemsidors"
+            | "hemsidornas"
+            | "landningssidas"
+            | "landningssidans"
+            | "landningssidors"
+            | "landningssidornas"
+    )
+}
+
+fn is_site_cue_at(words: &[&str], i: usize) -> bool {
+    let w = words[i];
+    is_swedish_site_word(w)
+        || matches!(w, "website" | "websites" | "webpage" | "webpages" | "site" | "sites")
+        || (matches!(w, "web" | "landing") && matches!(words.get(i + 1), Some(&"page" | &"pages")))
 }
 
 /// Estonian for "game" is *mäng*: its noun forms end in *mäng* or one of its case endings

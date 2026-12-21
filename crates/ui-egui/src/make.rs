@@ -753,6 +753,8 @@ mod tests {
         assert!(is_game(&kinds, &own(None, "Fix my game")), "nothing read from the folder: the words decide");
         let start_from = MakeDraft { existing: Some(ExistingFiles::StartFrom), ..own(Some("Python"), "Fix my game") };
         assert!(is_game(&kinds, &start_from), "material to start from doesn't decide");
+        assert!(is_game(&kinds, &MakeDraft { request: "Ett enkelt Snake-spel".into(), ..Default::default() }), "Swedish game chip shows game-engine controls");
+        assert!(!is_game(&kinds, &MakeDraft { request: "En webbplats för mitt bageri".into(), ..Default::default() }), "Swedish website chip stays a website");
     }
 
     #[test]
