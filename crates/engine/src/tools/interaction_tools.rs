@@ -993,6 +993,10 @@ fn publishes_with(program: &str, rest: &[&str]) -> bool {
             // here, lower-cased) take a value.
             let mut j = 0;
             while let Some(o) = rest.get(j).filter(|o| o.starts_with('-')) {
+                // `-c alias.p=push` (or `--config-env=alias.p=VAR`) makes `p` run a push, so an alias defined here counts as publishing.
+                if o.starts_with("--config-env=alias.") || (*o == "-c" && rest.get(j + 1).is_some_and(|v| v.starts_with("alias."))) {
+                    return true;
+                }
                 j += if *o == "-c" { 2 } else { 1 };
             }
             rest.get(j) == Some(&"push")
@@ -2404,6 +2408,9 @@ mod tests {
             "cd app && git push -u origin feat/x 2>&1 | tail -4",
             "git -C app push",
             "git -c core.hooksPath=x push --tags",
+            "git -c alias.p=push p",
+            "git -c user.name=x -c alias.p=push p origin",
+            "git --config-env=alias.p=PUSH_ALIAS p",
             "ANICRAFT_FIRST_PUBLISH=1 git push origin main v0.1.0",
             "/usr/bin/git push",
             "npm publish --access public",
@@ -2451,6 +2458,7 @@ mod tests {
             "git ls-remote origin",
             "git log --oneline -5",
             "git status",
+            "git -c user.name=x status",
             "npm run publish-docs",
             "gh repo clone storytold/craft-anything",
             "gh pr checkout 12",
